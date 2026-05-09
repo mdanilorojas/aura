@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vuelta 2 — Master Visual · Product Research</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #4338ca;
+  --ink: #0a0a0a;
+  --muted: #666;
+  --light: #f5f5f7;
+  --border: #e5e5e7;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --bg: #fafafb;
+}
+body {
+  font-family: -apple-system, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+.nav-wrapper {
+  position: sticky;
+  top: 0;
+  background: rgba(250,250,251,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  padding: 12px 24px;
+}
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  font-size: 13px;
+  font-weight: 500;
+}
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+.nav a:hover { color: var(--primary); }
+.nav-brand { font-weight: 700; color: var(--ink); margin-right: 8px; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 80px 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+  scroll-margin-top: 80px;
+}
+h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 32px 0 12px;
+}
+h4 { font-size: 1.1rem; font-weight: 600; margin: 20px 0 8px; color: #2a2a2a; }
+p { margin-bottom: 14px; color: #2a2a2a; }
+ul, ol { margin: 12px 0 18px 24px; }
+ul li, ol li { margin-bottom: 8px; color: #2a2a2a; }
+strong { font-weight: 700; color: var(--ink); }
+em { color: #444; font-style: italic; }
+a { color: var(--primary); }
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 780px;
+  margin-bottom: 40px;
+}
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  margin: 24px 0;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.card-primary {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+  color: white;
+  border: none;
+}
+.card-primary h2, .card-primary h3, .card-primary p, .card-primary strong { color: white; }
+.card-primary p { color: rgba(255,255,255,0.92); }
+.card-warning {
+  background: #fef3c7;
+  border-left: 4px solid var(--warning);
+}
+.card-success {
+  background: #dcfce7;
+  border-left: 4px solid var(--success);
+}
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.badge-primary { background: #eef0fe; color: var(--primary); }
+.badge-success { background: #dcfce7; color: #166534; }
+.badge-warning { background: #fef3c7; color: #78350f; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+.badge-muted { background: #f5f5f7; color: var(--muted); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.9rem;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: #fafafb;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #444;
+  letter-spacing: 0.03em;
+}
+tr:last-child td { border-bottom: none; }
+td.green { background: #dcfce7; }
+td.yellow { background: #fef3c7; }
+td.red { background: #fee2e2; }
+td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+td.center { text-align: center; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.5rem; }
+  table { font-size: 0.75rem; }
+  th, td { padding: 8px 10px; }
+}
+
+/* Decision tree grid */
+.decision-tree {
+  display: grid;
+  grid-template-columns: 140px repeat(3, 1fr);
+  gap: 8px;
+  margin: 24px 0;
+}
+.dt-header {
+  background: var(--ink);
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.dt-row-label {
+  background: #1a1a1a;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.dt-cell {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.dt-cell.winner { border-color: var(--success); background: #f0fdf4; }
+.dt-cell.caution { border-color: var(--warning); background: #fffbeb; }
+.dt-cell.danger { border-color: var(--danger); background: #fef2f2; }
+.dt-cell strong { color: var(--ink); display: block; margin-bottom: 4px; }
+
+/* Matrix table */
+.matrix td.score-10, .matrix td.score-9 { background: #dcfce7; font-weight: 700; color: #166534; }
+.matrix td.score-8, .matrix td.score-7 { background: #f0fdf4; color: #166534; }
+.matrix td.score-6 { background: #fef3c7; color: #78350f; }
+.matrix td.score-5, .matrix td.score-4 { background: #fed7aa; color: #78350f; }
+.matrix td.score-3, .matrix td.score-2, .matrix td.score-1 { background: #fee2e2; color: #991b1b; }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 10px 16px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Accordion */
+details {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 12px 0;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  list-style: none;
+  padding-right: 30px;
+  position: relative;
+}
+details summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  font-size: 1.4rem;
+  color: var(--muted);
+  line-height: 1;
+}
+details[open] summary::after { content: '−'; }
+details summary::-webkit-details-marker { display: none; }
+details > div { margin-top: 16px; }
+
+.key-insight {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  padding: 20px 24px;
+  border-radius: 12px;
+  border-left: 4px solid var(--warning);
+  margin: 24px 0;
+}
+.key-insight strong { color: #78350f; }
+
+.quote {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #444;
+  padding: 20px 24px;
+  background: #fafafb;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.score-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+}
+.score-high { background: #dcfce7; color: #166534; }
+.score-mid { background: #fef3c7; color: #78350f; }
+.score-low { background: #fee2e2; color: #991b1b; }
+
+.flow-diagram {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+.flow-svg {
+  min-width: 900px;
+  width: 100%;
+  height: auto;
+}
+
+/* Mockup embed */
+.mockup-wrap {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.tldr-box {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  padding: 28px;
+  border-radius: 16px;
+  margin: 32px 0;
+}
+.tldr-box h3 { color: #78350f; margin-top: 0; }
+.tldr-box ol { margin-left: 20px; }
+.tldr-box li { color: #451a03; }
+
+footer {
+  max-width: 1200px;
+  margin: 60px auto 40px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Scroll indicator */
+.scrollspy { position: fixed; right: 20px; top: 80px; display: none; }
+@media (min-width: 1200px) { .scrollspy { display: block; } }
+
+</style>
+</head>
+<body>
+
+<!-- Sticky nav -->
+<div class="nav-wrapper">
+  <div class="nav">
+    <span class="nav-brand">Vuelta 2 · Master</span>
+    <a href="#resumen">Resumen</a>
+    <a href="#evolucion">V1 → V2</a>
+    <a href="#matriz">Matriz</a>
+    <a href="#arbol">Árbol decisión</a>
+    <a href="#top3">Top 3</a>
+    <a href="#explicamelo">Explícamelo</a>
+    <a href="#mockups">Mockups</a>
+    <a href="#flujos">User flows</a>
+    <a href="#recomendacion">Recomendación</a>
+    <a href="#descartados">Descartados</a>
+    <a href="#v3">Insumos V3</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============================================================ -->
+  <!-- HERO + TLDR -->
+  <!-- ============================================================ -->
+  <section id="hero">
+    <span class="badge badge-primary">Vuelta 2 de 10 · Síntesis final</span>
+    <h1 style="margin-top: 16px;">Del Top 3 LATAM al Top 3 Global-USD</h1>
+    <p class="lead">Nueve iteraciones adversariales (V2-11 a V2-19) cambiaron el mapa. El Top 3 V1 quedó herido; tres nuevos candidatos emergieron como supervivientes del stress test. Pero todo depende de dos preguntas que el cliente debe responder antes de escribir código.</p>
+
+    <div class="tldr-box">
+      <h3>TL;DR en 1 minuto</h3>
+      <ol>
+        <li><strong>#1 V2:</strong> Proposal &amp; Scope AI para design/dev agencies USA/EU. Score 8.15. Fit cliente 10/10. Flat pricing workspace USD 99/mo como moat estratégico.</li>
+        <li><strong>#2 V2:</strong> PDF Generation API "React Email for PDFs". Score 7.35. Gap rare (taste designer + ejecución dev). USD global day 1.</li>
+        <li><strong>#3 V2:</strong> UX Critique Agent on PR preview. Score 7.15. Cero competencia directa. Primer mover.</li>
+        <li><strong>Descartado del Top 3 V1:</strong> Radar SRI standalone (Siigo probablemente ya copió la feature nativa en 2025-2026). Shopify→SRI y LOPDP DPOaaS heridos pero salvables con pivotes.</li>
+        <li><strong>Pregunta abierta crítica:</strong> ¿el cliente tiene audience digital global construida? Si sí, Proposal AI; si no, rotar a Combinación D (Shopify+Radar al contador flat-fee) o LOPDP triple-wedge.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- RESUMEN EJECUTIVO -->
+  <!-- ============================================================ -->
+  <section id="resumen">
+    <h2>Resumen ejecutivo</h2>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-danger">Hallazgo 1</span>
+        <h3 style="margin-top: 8px;">El Top 3 V1 está herido (no muerto)</h3>
+        <p>LOPDP DPOaaS herido por pricing 40-60% inflado vs 3 DPOs simulados, tarpit 7/8, CAE obligatorio, seguro E&amp;O no modelado. Shopify→SRI herido por TAM 3-5x menor y contador como enemigo económico disfrazado. Radar SRI <strong>cayó a MUERTO standalone</strong>: Siigo probablemente ya lanzó alertas nativas de anulación entre nov-2025 y mar-2026.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-success">Hallazgo 2</span>
+        <h3 style="margin-top: 8px;">Tres candidatos globales USD emergieron top</h3>
+        <p><strong>Proposal &amp; Scope AI</strong> (score 8.15), <strong>PDF Generation API</strong> (7.35), <strong>UX Critique Agent</strong> (7.15). Los tres son global-USD día uno, 0 dependencias humanas (sin abogados, contadores, gobierno), distribución owned (Twitter, HN, PH, marketplace Anthropic). Marketplace oficial Anthropic tiene auto-update a 10M+ users y plugin #1 (Frontend Design) acumula 662K installs.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-primary">Hallazgo 3</span>
+        <h3 style="margin-top: 8px;">Combinación D es el único platform play real</h3>
+        <p>Shopify+Radar al contador flat-fee (score 8.8). Meta-lección: los mejores platform plays no son "junta cosas buenas" sino "desegmenta una persona que el producto-thinking original dividió artificialmente". Al contador flat-fee, Shopify es diferenciador y Radar es volumen que amortiza.</p>
+      </div>
+    </div>
+
+    <h3>Cuatro hallazgos secundarios con peso</h3>
+    <ol>
+      <li><strong>Designer Claude Code Pack</strong> como hedge asimétrico con fit 10/10. Free plugin en marketplace + paid expansion USD 29-49/mo. Downside 30-40h trabajo, upside si Anthropic activa paid plugins en 6-12 meses.</li>
+      <li><strong>LATAM multi-país</strong> (Iter 16) multiplicó TAM 5-75x. Triple-wedge LOPDP EC+PE+CL (PE cronograma DPO nov-2026, CL Ley 21.719 dic-2026 multas USD 1.58M). Tiendanube 180K tiendas LATAM vs 3-8K Shopify EC.</li>
+      <li><strong>Escenarios de runway</strong> (Iter 18) reordenan el Top 3 determinantemente: en A (&lt;6sem) consultoría gana, en B Radar/Shopify-contador, en C el plan V1, en D triple-wedge o Compliance 360, en E Enregla Farma.</li>
+      <li><strong>Cobro anual adelantado</strong> con 15-20% descuento es el mecanismo más subestimado: 3 clientes Pro anuales = USD 30K cash = 20+ semanas runway extra.</li>
+    </ol>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- EVOLUCIÓN V1 → V2 -->
+  <!-- ============================================================ -->
+  <section id="evolucion">
+    <h2>Evolución V1 → V2</h2>
+    <p class="lead">Cómo cada candidato del Top 3 V1 mutó o murió, y qué nuevos emergieron.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Candidato V1</th>
+          <th>Score V1</th>
+          <th>Estado V2</th>
+          <th>Razón</th>
+          <th>Rank V2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>#1 LOPDP DPOaaS USD 1,499</strong></td>
+          <td class="center num">7.7</td>
+          <td><span class="badge badge-warning">HERIDO</span></td>
+          <td>Pricing 40-60% inflado vs 3 DPOs simulados; tarpit 7/8; CAE obligatorio (no CIPP); seguro E&amp;O USD 3-8K/año no modelado</td>
+          <td class="center num">#7 (#5 con pivotes)</td>
+        </tr>
+        <tr>
+          <td><strong>#2 Shopify→SRI sync</strong></td>
+          <td class="center num">6.8</td>
+          <td><span class="badge badge-warning">HERIDO</span></td>
+          <td>Buyer real = contador flat-fee (no merchant); TAM real 3-5x menor; ToS Shopify violation con Stripe cobro</td>
+          <td class="center num">#6 (#1 combinado)</td>
+        </tr>
+        <tr>
+          <td><strong>#3 Radar SRI standalone</strong></td>
+          <td class="center num">6.5</td>
+          <td><span class="badge badge-danger">MUERTO standalone</span></td>
+          <td>Siigo probablemente ya lanzó alertas nativas 2025-2026; out-group friction cliente no-contador; moat técnico 2-3 semanas copy; economía del contador no cierra</td>
+          <td class="center num">#10 (#1 combinado)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Nuevos candidatos V2 que superaron al Top 3 V1</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Candidato V2 nuevo</th>
+          <th>Origen</th>
+          <th>Score</th>
+          <th>Rank V2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Proposal &amp; Scope AI agencies USA/EU</strong></td>
+          <td>Iter 15 (eje agencies, no explorado V1)</td>
+          <td class="center"><span class="score-pill score-high">8.15</span></td>
+          <td class="center num"><strong>#1</strong></td>
+        </tr>
+        <tr>
+          <td><strong>PDF Generation API "React Email for PDFs"</strong></td>
+          <td>Iter 14 (primitivas Resend)</td>
+          <td class="center"><span class="score-pill score-high">7.35</span></td>
+          <td class="center num"><strong>#2</strong></td>
+        </tr>
+        <tr>
+          <td><strong>UX critique agent PR preview</strong></td>
+          <td>Iter 13 (AI-native dev tools)</td>
+          <td class="center"><span class="score-pill score-high">7.15</span></td>
+          <td class="center num"><strong>#3</strong></td>
+        </tr>
+        <tr>
+          <td>Designer Claude Code Pack</td>
+          <td>Iter 13 (marketplace 662K installs)</td>
+          <td class="center"><span class="score-pill score-high">7.00</span></td>
+          <td class="center num">#4 hedge</td>
+        </tr>
+        <tr>
+          <td>Compliance 360 (Enregla + LOPDP)</td>
+          <td>Iter 17 (combinaciones)</td>
+          <td class="center"><span class="score-pill score-mid">6.75</span></td>
+          <td class="center num">#5 alternativo</td>
+        </tr>
+        <tr>
+          <td>Shopify+Radar contador flat-fee (Combinación D)</td>
+          <td>Iter 17 (re-identificación buyer)</td>
+          <td class="center"><span class="score-pill score-high">8.80</span></td>
+          <td class="center num">Alternativo LATAM</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- MATRIZ CONSOLIDADA -->
+  <!-- ============================================================ -->
+  <section id="matriz">
+    <h2>Matriz consolidada V2 — los 5 sobrevivientes</h2>
+    <p class="lead">Diez dimensiones aplicadas uniformemente a los 5 SOBREVIVIENTES del stress test Iter 19. Verde = fortaleza, amarillo = neutral, rojo = debilidad.</p>
+
+    <div style="overflow-x: auto;">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Dimensión</th>
+          <th>#1 Proposal AI</th>
+          <th>#2 PDF API</th>
+          <th>#3 UX Critique</th>
+          <th>#4 Designer Pack</th>
+          <th>#5 Compliance 360</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dolor</strong></td>
+          <td class="center score-8">8</td>
+          <td class="center score-6">6</td>
+          <td class="center score-6">6</td>
+          <td class="center score-6">6</td>
+          <td class="center score-8">8</td>
+        </tr>
+        <tr>
+          <td><strong>TTR (time-to-revenue)</strong></td>
+          <td class="center score-7">7 · 30-60d</td>
+          <td class="center score-9">9 · 1-7d</td>
+          <td class="center score-7">7 · 14-30d</td>
+          <td class="center score-8">8 · instantáneo</td>
+          <td class="center score-4">4 · 2-4 meses</td>
+        </tr>
+        <tr>
+          <td><strong>Moat defendible</strong></td>
+          <td class="center score-8">8</td>
+          <td class="center score-6">6</td>
+          <td class="center score-8">8</td>
+          <td class="center score-6">6</td>
+          <td class="center score-9">9</td>
+        </tr>
+        <tr>
+          <td><strong>Feasibility 12d</strong></td>
+          <td class="center score-9">9</td>
+          <td class="center score-8">8</td>
+          <td class="center score-8">8</td>
+          <td class="center score-10">10</td>
+          <td class="center score-7">7</td>
+        </tr>
+        <tr>
+          <td><strong>Explicabilidad (cliente)</strong></td>
+          <td class="center score-9">9</td>
+          <td class="center score-9">9</td>
+          <td class="center score-8">8</td>
+          <td class="center score-7">7</td>
+          <td class="center score-6">6</td>
+        </tr>
+        <tr>
+          <td><strong>Fit cliente UX designer</strong></td>
+          <td class="center score-10">10</td>
+          <td class="center score-10">10</td>
+          <td class="center score-10">10</td>
+          <td class="center score-10">10</td>
+          <td class="center score-6">6</td>
+        </tr>
+        <tr>
+          <td><strong>Savings-share viable</strong></td>
+          <td class="center score-5">5</td>
+          <td class="center score-2">2</td>
+          <td class="center score-3">3</td>
+          <td class="center score-1">1</td>
+          <td class="center score-8">8</td>
+        </tr>
+        <tr>
+          <td><strong>Runway mínimo</strong></td>
+          <td class="center">B-C</td>
+          <td class="center">B-C</td>
+          <td class="center">C</td>
+          <td class="center">A-B/C</td>
+          <td class="center">D</td>
+        </tr>
+        <tr>
+          <td><strong>TAM real direccionable</strong></td>
+          <td class="center" style="font-size: 0.78rem;">450K-800K agencies</td>
+          <td class="center" style="font-size: 0.78rem;">100-300K indie devs</td>
+          <td class="center" style="font-size: 0.78rem;">4-12K teams</td>
+          <td class="center" style="font-size: 0.78rem;">330-530K users</td>
+          <td class="center" style="font-size: 0.78rem;">75-250 empresas EC</td>
+        </tr>
+        <tr>
+          <td><strong>Score total</strong></td>
+          <td class="center"><span class="score-pill score-high">8.15</span></td>
+          <td class="center"><span class="score-pill score-high">7.35</span></td>
+          <td class="center"><span class="score-pill score-high">7.15</span></td>
+          <td class="center"><span class="score-pill score-high">7.00</span></td>
+          <td class="center"><span class="score-pill score-mid">6.75</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="card-warning card" style="margin-top: 24px;">
+      <h4 style="margin-top:0;">Observación clave</h4>
+      <p>Proposal AI lidera por <strong>fit cliente + TAM real + distribución owned</strong>, pero depende de audience pre-existente USA/EU. Sin audience, fit cliente 10 se degrada a 6-7 y el ranking cambia. PDF API tiene el mejor TTR (1-7 días). UX Critique tiene cero competencia directa. Designer Pack es apuesta asimétrica. Compliance 360 es el único anclado LATAM con moat 9/10 + savings-share 8/10 pero requiere runway D+.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ÁRBOL DE DECISIÓN -->
+  <!-- ============================================================ -->
+  <section id="arbol">
+    <h2>Árbol de decisión 3×3</h2>
+    <p class="lead">Dos preguntas críticas determinan qué producto construir. Eje X = <strong>audience digital global USA/EU</strong> del cliente. Eje Y = <strong>runway real</strong> (semanas de supervivencia financiera). Cada celda tiene recomendación específica.</p>
+
+    <div class="decision-tree">
+      <div class="dt-header"></div>
+      <div class="dt-header">Audience SÍ<br><span style="font-weight:400; font-size:0.75rem; opacity:0.8;">(5K+ followers engagement real)</span></div>
+      <div class="dt-header">Audience TENGO ALGO<br><span style="font-weight:400; font-size:0.75rem; opacity:0.8;">(LinkedIn EC + Twitter chico)</span></div>
+      <div class="dt-header">Audience NO<br><span style="font-weight:400; font-size:0.75rem; opacity:0.8;">(sin presencia internacional)</span></div>
+
+      <div class="dt-row-label">Runway Corto<br>&lt;6 sem</div>
+      <div class="dt-cell caution">
+        <strong>Consultoría productizada + side-project PDF API/Pack</strong>
+        Compliance-audit-week USD 1.5-2.5K × 2-3/mes. NO SaaS puro B2B. Aprovecha audience para side-project viral.
+      </div>
+      <div class="dt-cell caution">
+        <strong>Consultoría EC + Shopify contador flat-fee</strong>
+        Warm intros Enregla core. Construir audience 3 meses después.
+      </div>
+      <div class="dt-cell danger">
+        <strong>Consultoría EC + empleo UX backup</strong>
+        Aceptar: runway corto + sin audience = no es escenario de founder.
+      </div>
+
+      <div class="dt-row-label">Runway Medio<br>6-24 sem</div>
+      <div class="dt-cell winner">
+        <strong>#1 V2 Proposal AI</strong>
+        Ganador con caveat: buyer ideal, flat pricing moat, TTR 30-60d, distribución Twitter+PH+BoD. Alt #2 PDF API si PLG más rápido.
+      </div>
+      <div class="dt-cell winner">
+        <strong>Combinación D (Shopify+Radar contador flat-fee)</strong>
+        Ganador LATAM (8.8), warm list accesible, TTR 14-30d. Side-project PDF API o UX Critique en paralelo para construir audience.
+      </div>
+      <div class="dt-cell caution">
+        <strong>LOPDP DPOaaS pivoteado O Combinación D</strong>
+        Canal local EC warm list + LinkedIn DPOs. Proposal AI queda fuera (sin audience falla).
+      </div>
+
+      <div class="dt-row-label">Runway Largo<br>24+ sem</div>
+      <div class="dt-cell winner">
+        <strong>#1 V2 Proposal AI + #2 PDF API paralelo</strong>
+        Umbrella brand "Render"/"Paperplane". Apuntar YC S26/P26 + Antler mes 4-6 con USD 15-30K MRR.
+      </div>
+      <div class="dt-cell winner">
+        <strong>Proposal AI con audience building 3-6m + Compliance 360</strong>
+        Hedge dual: runway + diversificación portfolio. LATAM anchor + global upside.
+      </div>
+      <div class="dt-cell winner">
+        <strong>LOPDP triple-wedge EC+PE+CL O Compliance 360</strong>
+        Runway largo absorbe ciclo enterprise 2-4 meses. Setup humano USD 20-30K (abogados CAE + seguro E&amp;O). Aplicar Platzi/500 LatAm mes 3-4.
+      </div>
+    </div>
+
+    <div class="card-warning card">
+      <h4 style="margin-top:0;">Caso especial — Escenario E (side-project con empleo paralelo)</h4>
+      <p>Si el cliente acepta rol full/part-time remoto USA/EU (USD 4-8K/mes) como runway ilimitado, el producto ganador es <strong>Enregla Farma</strong> (Multi-Sede + ARCSA + Difare partnership). Low-touch post-implementación, cadencia lenta compatible con 10-15h/semana, moat regulatorio, canal owned (Difare). Plan B: <strong>Designer Claude Code Pack</strong> como apuesta asimétrica compatible con part-time.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TOP 3 CABEZA A CABEZA -->
+  <!-- ============================================================ -->
+  <section id="top3">
+    <h2>Top 3 cabeza a cabeza</h2>
+    <p class="lead">Comparativa lado-a-lado del Top 3 final V2.</p>
+
+    <div style="overflow-x: auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimensión</th>
+          <th>#1 Proposal AI</th>
+          <th>#2 PDF API</th>
+          <th>#3 UX Critique</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>One-liner</strong></td>
+          <td>AI-native proposal software + scope creep detection for design/dev agencies. Flat USD 99/mo workspace.</td>
+          <td>React Email for PDFs. Components Tailwind-native + template gallery premium. USD 19-399/mo usage-based.</td>
+          <td>AI agent que revisa PR preview deploys y comenta UX/a11y/copywriting feedback. USD 29-99/seat.</td>
+        </tr>
+        <tr>
+          <td><strong>Ticket</strong></td>
+          <td class="num">$39-499/mo workspace</td>
+          <td class="num">$19-399/mo usage</td>
+          <td class="num">$29-249/seat/mo</td>
+        </tr>
+        <tr>
+          <td><strong>Buyer primario</strong></td>
+          <td>Agency founder boutique 2-20 pers USA/EU</td>
+          <td>Indie dev / SMB SaaS global</td>
+          <td>Staff designer con dev team</td>
+        </tr>
+        <tr>
+          <td><strong>Ciclo venta</strong></td>
+          <td>7-30d (self-serve + PH + Twitter)</td>
+          <td>1-7d (self-serve PLG)</td>
+          <td>14-30d (self-serve + Vercel marketplace)</td>
+        </tr>
+        <tr>
+          <td><strong>TTR USD 3K MRR</strong></td>
+          <td>45-60d</td>
+          <td>30-60d</td>
+          <td>45-90d</td>
+        </tr>
+        <tr>
+          <td><strong>Scope 12d (horas)</strong></td>
+          <td class="num">~95h</td>
+          <td class="num">~106h</td>
+          <td class="num">~100h</td>
+        </tr>
+        <tr>
+          <td><strong>Riesgo técnico</strong></td>
+          <td>Slack OAuth verification 5-15d</td>
+          <td>Chromium cold starts serverless</td>
+          <td>Playwright + Claude vision cost</td>
+        </tr>
+        <tr>
+          <td><strong>Moat dominante</strong></td>
+          <td>Flat pricing estratégico + brand designer + agency-influencer partnerships</td>
+          <td>Template gallery designer-curated + OSS library + brand</td>
+          <td>Primer-mover categoría naciente + UX craft + integraciones</td>
+        </tr>
+        <tr>
+          <td><strong>Ventana competitiva</strong></td>
+          <td>12-18 meses (PandaDoc/HoneyBook lanza AI)</td>
+          <td>12-18m (Bannerbear copia) / 24m (Vercel bundlea)</td>
+          <td>12-18m (Vercel/Figma lanza)</td>
+        </tr>
+        <tr>
+          <td><strong>TAM direccionable</strong></td>
+          <td class="num">450-800K × 0.2% = 900-1,600 @ USD 120 = USD 1.3-2.3M ARR</td>
+          <td class="num">100-300K × 0.3% = 300-900 @ USD 60 = USD 215-650K ARR</td>
+          <td class="num">4-12K × 1% = 40-120 teams @ USD 400 = USD 190-575K ARR</td>
+        </tr>
+        <tr>
+          <td><strong>ARR 12m base/upside</strong></td>
+          <td class="num">$360K / $1.15M-1.9M</td>
+          <td class="num">$120K / $720K-1.7M</td>
+          <td class="num">$240K / $960K-1.9M</td>
+        </tr>
+        <tr>
+          <td><strong>Savings-share</strong></td>
+          <td>Parcial (5/10) — revenue recuperado scope creep</td>
+          <td>No (2/10) — infra usage-based</td>
+          <td>Parcial (3/10) — tiempo designer senior</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- EXPLÍCAMELO SIMPLE (#1) -->
+  <!-- ============================================================ -->
+  <section id="explicamelo">
+    <h2>Explícamelo simple — el #1 sin jerga</h2>
+
+    <div class="card card-primary">
+      <h3 style="margin-top:0;">La frase de una línea que tu mamá entiende</h3>
+      <p style="font-size: 1.15rem; line-height: 1.5;">Un software que le escribe propuestas comerciales a los dueños de estudios de diseño en Estados Unidos, con inteligencia artificial, y les detecta cuando un cliente les está pidiendo algo que no cobraron.</p>
+    </div>
+
+    <h3>Imagínate que Chris...</h3>
+    <p>Chris Howard, 38 años, Brooklyn. Dueño de <strong>Dusk Studio</strong> — 4 diseñadores, 12 años experiencia. Facturan <strong>USD 40,000/mes</strong> a startups SaaS como Stripe, Brex, Linear.</p>
+    <p>Cada viernes, Chris hace dos cosas:</p>
+    <ol>
+      <li><strong>Envía propuestas.</strong> Un cliente potencial (ej. Lisa de Acme SaaS) le pide cotización para rediseñar su onboarding. Chris abre Google Docs, copia una propuesta vieja, cambia nombres, agrega case studies, formatea. <strong>3-4 horas por propuesta.</strong> La hace 2-3 veces por semana.</li>
+      <li><strong>Ya firmó con Lisa.</strong> Semana 4 del proyecto, Lisa pregunta: "también necesitamos el mobile app, ¿estaba en el scope, no?". Chris no recuerda. Acepta gratis. <strong>Pierde USD 4,000 en trabajo extra regalado.</strong> Le pasa 3-5 veces al año. <strong>USD 12-20K anuales perdidos.</strong></li>
+    </ol>
+
+    <h3>Lo que pasa con nuestro producto</h3>
+    <ol>
+      <li><strong>Chris recibe el email de Lisa.</strong> Lo pega en Roll.</li>
+      <li><strong>Roll genera la propuesta en 90 segundos.</strong> Con diseño moderno, 3 case studies relevantes auto-seleccionados del portfolio de Chris, pricing basado en su rate card, e-signature inline.</li>
+      <li><strong>Chris revisa 10 min, ajusta 2 cosas, envía.</strong></li>
+      <li><strong>Lisa firma.</strong> Roll conecta al Slack del proyecto <code>#acme-redesign</code>.</li>
+      <li><strong>Semana 4:</strong> Lisa escribe en Slack pidiendo mobile app. Roll detecta que no estaba en scope firmado. Manda a Chris un modal privado: "Lisa acaba de pedir mobile app, no estaba en scope. Puedo generarte un change order por USD 4,500. ¿Lo envío?". Chris hace click. Change order sale con e-sign.</li>
+      <li><strong>Lisa firma el change order en 2 días sin fricción</strong> porque fue profesional, no una pelea.</li>
+      <li><strong>Chris recupera USD 4,500 que hubiera regalado.</strong></li>
+    </ol>
+
+    <h3>La matemática del ROI para Chris</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th>Antes (sin Roll)</th>
+          <th>Después (con Roll)</th>
+          <th>Diferencia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Horas Chris en ventas/semana</td>
+          <td class="num">2h</td>
+          <td class="num">0.5h</td>
+          <td class="num green">+1.5h liberadas</td>
+        </tr>
+        <tr>
+          <td>Qwilr subscription</td>
+          <td class="num">$316/mes</td>
+          <td class="num">$0 (cancela)</td>
+          <td class="num green">$+316/mes</td>
+        </tr>
+        <tr>
+          <td>Roll subscription (Studio)</td>
+          <td class="num">$0</td>
+          <td class="num">$99/mes</td>
+          <td class="num red">$-99/mes</td>
+        </tr>
+        <tr>
+          <td>Scope creep recuperado/año</td>
+          <td class="num">$0</td>
+          <td class="num">$18-27K</td>
+          <td class="num green">$+18-27K</td>
+        </tr>
+        <tr>
+          <td>Horas liberadas/año × billable</td>
+          <td class="num">$0</td>
+          <td class="num">$5,850 (78h × $75)</td>
+          <td class="num green">$+5,850</td>
+        </tr>
+        <tr style="background: #dcfce7;">
+          <td><strong>ROI anual neto</strong></td>
+          <td></td>
+          <td></td>
+          <td class="num" style="font-size: 1.1rem; font-weight: 700;">+$26,454 a $35,454/año</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card card-success">
+      <h4 style="margin-top:0;">ROI multiplier: 22-30x.</h4>
+      <p>Chris paga USD 99/mes = USD 1,188/año. Recupera USD 26-35K/año. <strong>Es obvio comercialmente.</strong></p>
+    </div>
+
+    <h3>Un día en la vida de Chris usando Roll (7 pasos)</h3>
+    <ol>
+      <li><strong>Lunes 9am café matutino:</strong> Chris abre dashboard Roll. Ve propuesta a Acme abierta 3 veces, Lisa pasó 4 min en pricing. Roll sugiere: "Send a follow-up today?"</li>
+      <li><strong>Martes 2pm:</strong> lead entra por form. Roll genera draft automáticamente y notifica.</li>
+      <li><strong>Miércoles 10am:</strong> Chris diseña en Figma. Slack: "Acme proposal opened 5th time by new viewer (CFO)". Sabe que viene decisión.</li>
+      <li><strong>Jueves 3pm:</strong> Lisa firma. Roll sugiere conectar Slack del proyecto. 30 seg.</li>
+      <li><strong>Mes 3 Viernes 5pm:</strong> Roll manda email resumen: "4 proposals sent, 2 signed ($35K), 2 change orders ($6K recovered). Utilización 73%. Top template: 'SaaS Redesign V2'."</li>
+      <li><strong>Trimestre siguiente:</strong> "Your renewal pipeline: 3 clients approaching expiry. Auto-generate renewals?"</li>
+      <li><strong>Anual:</strong> Roll genera reporte completo. Chris lo usa para pitch a potential acquirer o partner.</li>
+    </ol>
+
+    <h3>Pricing con ejemplo numérico real</h3>
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge badge-muted">Qwilr hoy</span>
+        <p style="font-size: 2rem; font-weight: 700; margin: 12px 0 4px;">$316/mes</p>
+        <p style="font-size: 0.9rem; color: var(--muted);">$79 × 4 personas. Sin AI draft. Sin scope detection. Templates 2019.</p>
+      </div>
+      <div class="card" style="border-color: var(--success); background: #f0fdf4;">
+        <span class="badge badge-success">Roll Studio</span>
+        <p style="font-size: 2rem; font-weight: 700; margin: 12px 0 4px; color: #166534;">$99/mes</p>
+        <p style="font-size: 0.9rem; color: #166534;">Flat. Unlimited seats. AI draft. Scope creep detection. Templates 2026.</p>
+      </div>
+    </div>
+
+    <h3>Pitch de 30 segundos (cocktail con un amigo)</h3>
+    <div class="quote">
+      "Bro, encontré un software de IA que me escribe las propuestas en 90 segundos. Sí, parece trampa pero se ven mejor que las que yo hacía. Y lo mejor: me conecto al Slack del proyecto y me avisa cuando el cliente está pidiendo cosas fuera del presupuesto. Ya recuperé USD 3K este mes. Cuesta 99 al mes, unlimited team. Mil veces mejor que Qwilr. Si te interesa te paso el link."
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- MOCKUPS EMBEDDED -->
+  <!-- ============================================================ -->
+  <section id="mockups">
+    <h2>Mockups del #1 — 5 pantallas SVG hand-rolled</h2>
+    <p class="lead">Las 5 pantallas principales del producto Proposal AI ("Roll"). Ver archivo separado <a href="./vuelta-02-mockups.html" target="_blank"><strong>vuelta-02-mockups.html</strong></a> para la versión completa con anotaciones, paleta de colores, y detalle de cada pantalla.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge badge-primary">Pantalla 1</span>
+        <h4>Dashboard principal</h4>
+        <p>Lunes 9am. Chris ve pipeline, stats del mes, alerta roja de scope creep, tabla de proposals activas con estado + valor + tracking.</p>
+        <a href="./vuelta-02-mockups.html#mockup-1" style="font-size: 0.9rem;">Ver detalle →</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-primary">Pantalla 2</span>
+        <h4>Proposal editor con AI draft</h4>
+        <p>Split screen: Notion-like editor izquierda, preview live PDF derecha. Botón AI draft. Templates, case studies auto-seleccionados.</p>
+        <a href="./vuelta-02-mockups.html#mockup-2" style="font-size: 0.9rem;">Ver detalle →</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-primary">Pantalla 3</span>
+        <h4>Scope creep alert (modal)</h4>
+        <p>El momento money-moving. Roll detecta mensaje en Slack, muestra el mensaje original, el análisis, y un change order pre-generado listo para enviar.</p>
+        <a href="./vuelta-02-mockups.html#mockup-3" style="font-size: 0.9rem;">Ver detalle →</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-primary">Pantalla 4</span>
+        <h4>Pricing page</h4>
+        <p>Landing público. 4 tiers (Solo/Studio/Agency/Enterprise). Studio featured dark. Comparativa explícita "$99 vs $260-316 per-seat en PandaDoc/Qwilr".</p>
+        <a href="./vuelta-02-mockups.html#mockup-4" style="font-size: 0.9rem;">Ver detalle →</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-primary">Pantalla 5</span>
+        <h4>Analytics per proposal</h4>
+        <p>Tracking granular: viewers identificados, tiempo por sección, sign probability predicted. Follow-up AI sugerido con mensaje pre-escrito.</p>
+        <a href="./vuelta-02-mockups.html#mockup-5" style="font-size: 0.9rem;">Ver detalle →</a>
+      </div>
+
+      <div class="card card-primary">
+        <h4 style="margin-top:0;">Paleta + Tipografía</h4>
+        <p>Azul/índigo #4338CA primary, ink #0A0A0A, success #10B981, warning #F59E0B, danger #EF4444. Background warm-gray #F5F5F7. Inter 700/600/400 + JetBrains Mono para data. Minimal, moderno, "premium studio design".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- USER FLOWS -->
+  <!-- ============================================================ -->
+  <section id="flujos">
+    <h2>User flows del Top 3</h2>
+    <p class="lead">Diagrama de flujo hand-rolled SVG para cada del Top 3. Entrada → pasos → éxito/fracaso.</p>
+
+    <div class="flow-diagram">
+      <h3>Flow #1 — Proposal AI: de lead a change order</h3>
+      <svg class="flow-svg" viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg">
+        <!-- Start -->
+        <rect x="20" y="180" width="140" height="60" rx="12" fill="#4338ca"/>
+        <text x="90" y="207" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Agency recibe</text>
+        <text x="90" y="225" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">email lead</text>
+
+        <!-- Arrow 1 -->
+        <line x1="165" y1="210" x2="195" y2="210" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="195,205 205,210 195,215" fill="#4338ca"/>
+
+        <!-- AI draft -->
+        <rect x="210" y="180" width="150" height="60" rx="12" fill="white" stroke="#4338ca" stroke-width="2"/>
+        <text x="285" y="207" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Roll genera AI</text>
+        <text x="285" y="225" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">draft en 90s</text>
+
+        <!-- Arrow 2 -->
+        <line x1="365" y1="210" x2="395" y2="210" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="395,205 405,210 395,215" fill="#4338ca"/>
+
+        <!-- Review + send -->
+        <rect x="410" y="180" width="150" height="60" rx="12" fill="white" stroke="#4338ca" stroke-width="2"/>
+        <text x="485" y="207" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Agency revisa,</text>
+        <text x="485" y="225" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">ajusta, envía</text>
+
+        <!-- Arrow 3 -->
+        <line x1="565" y1="210" x2="595" y2="210" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="595,205 605,210 595,215" fill="#4338ca"/>
+
+        <!-- Decision diamond -->
+        <polygon points="680,160 740,210 680,260 620,210" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+        <text x="680" y="207" fill="#78350f" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Cliente</text>
+        <text x="680" y="222" fill="#78350f" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">firma?</text>
+
+        <!-- Si branch -->
+        <line x1="745" y1="210" x2="775" y2="210" stroke="#10b981" stroke-width="2"/>
+        <polygon points="775,205 785,210 775,215" fill="#10b981"/>
+        <text x="760" y="205" fill="#10b981" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">SÍ</text>
+
+        <rect x="790" y="180" width="150" height="60" rx="12" fill="#10b981"/>
+        <text x="865" y="207" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Proyecto inicia,</text>
+        <text x="865" y="225" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Slack conectado</text>
+
+        <!-- Arrow loop to scope -->
+        <line x1="940" y1="210" x2="970" y2="210" stroke="#10b981" stroke-width="2"/>
+        <line x1="970" y1="210" x2="970" y2="330" stroke="#10b981" stroke-width="2"/>
+        <line x1="970" y1="330" x2="540" y2="330" stroke="#10b981" stroke-width="2"/>
+        <polygon points="540,325 530,330 540,335" fill="#10b981"/>
+
+        <!-- Scope detection -->
+        <rect x="350" y="300" width="180" height="60" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+        <text x="440" y="327" fill="#7f1d1d" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Roll detecta scope</text>
+        <text x="440" y="345" fill="#7f1d1d" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">creep en Slack</text>
+
+        <!-- Arrow to change order -->
+        <line x1="345" y1="330" x2="315" y2="330" stroke="#ef4444" stroke-width="2"/>
+        <polygon points="315,325 305,330 315,335" fill="#ef4444"/>
+
+        <rect x="140" y="300" width="160" height="60" rx="12" fill="#ef4444"/>
+        <text x="220" y="327" fill="white" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Change order</text>
+        <text x="220" y="345" fill="white" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">generated + signed</text>
+
+        <!-- No branch -->
+        <line x1="680" y1="265" x2="680" y2="385" stroke="#666" stroke-width="2" stroke-dasharray="4 4"/>
+        <polygon points="675,385 680,395 685,385" fill="#666"/>
+        <text x="695" y="330" fill="#666" font-family="Inter, sans-serif" font-size="11" font-weight="600">NO</text>
+
+        <rect x="600" y="395" width="160" height="25" rx="8" fill="#f5f5f7"/>
+        <text x="680" y="412" fill="#666" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Follow-up + tracking</text>
+      </svg>
+    </div>
+
+    <div class="flow-diagram" style="margin-top: 24px;">
+      <h3>Flow #2 — PDF API: de HN post a primer pago</h3>
+      <svg class="flow-svg" viewBox="0 0 1100 320" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="130" width="140" height="60" rx="12" fill="#4338ca"/>
+        <text x="90" y="157" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Dev ve HN post</text>
+        <text x="90" y="175" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">"React Email 4 PDFs"</text>
+
+        <line x1="165" y1="160" x2="195" y2="160" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="195,155 205,160 195,165" fill="#4338ca"/>
+
+        <rect x="210" y="130" width="140" height="60" rx="12" fill="white" stroke="#4338ca" stroke-width="2"/>
+        <text x="280" y="157" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Landing + Stripe</text>
+        <text x="280" y="175" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">signup en 2 min</text>
+
+        <line x1="355" y1="160" x2="385" y2="160" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="385,155 395,160 385,165" fill="#4338ca"/>
+
+        <rect x="400" y="130" width="140" height="60" rx="12" fill="white" stroke="#4338ca" stroke-width="2"/>
+        <text x="470" y="157" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Elige template</text>
+        <text x="470" y="175" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">+ customiza vars</text>
+
+        <line x1="545" y1="160" x2="575" y2="160" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="575,155 585,160 575,165" fill="#4338ca"/>
+
+        <rect x="590" y="130" width="140" height="60" rx="12" fill="white" stroke="#4338ca" stroke-width="2"/>
+        <text x="660" y="157" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">API call</text>
+        <text x="660" y="175" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">deploy + SDK</text>
+
+        <line x1="735" y1="160" x2="765" y2="160" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="765,155 775,160 765,165" fill="#4338ca"/>
+
+        <rect x="780" y="130" width="140" height="60" rx="12" fill="#10b981"/>
+        <text x="850" y="157" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Free tier → $49</text>
+        <text x="850" y="175" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">primer pagador</text>
+
+        <line x1="925" y1="160" x2="955" y2="160" stroke="#10b981" stroke-width="2"/>
+        <polygon points="955,155 965,160 955,165" fill="#10b981"/>
+
+        <rect x="970" y="130" width="120" height="60" rx="12" fill="#0a0a0a"/>
+        <text x="1030" y="157" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Twitter</text>
+        <text x="1030" y="175" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">shoutout → viral</text>
+
+        <!-- Fallback paths -->
+        <text x="550" y="260" fill="#666" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Si free tier no convierte → email drip onboarding → cancela o conversión mes 2</text>
+      </svg>
+    </div>
+
+    <div class="flow-diagram" style="margin-top: 24px;">
+      <h3>Flow #3 — UX Critique Agent: PR lifecycle</h3>
+      <svg class="flow-svg" viewBox="0 0 1100 320" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="130" width="140" height="60" rx="12" fill="#4338ca"/>
+        <text x="90" y="157" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Dev crea PR con</text>
+        <text x="90" y="175" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">UI changes</text>
+
+        <line x1="165" y1="160" x2="195" y2="160" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="195,155 205,160 195,165" fill="#4338ca"/>
+
+        <rect x="210" y="130" width="140" height="60" rx="12" fill="white" stroke="#4338ca" stroke-width="2"/>
+        <text x="280" y="157" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Vercel genera</text>
+        <text x="280" y="175" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">preview URL</text>
+
+        <line x1="355" y1="160" x2="385" y2="160" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="385,155 395,160 385,165" fill="#4338ca"/>
+
+        <rect x="400" y="130" width="140" height="60" rx="12" fill="white" stroke="#4338ca" stroke-width="2"/>
+        <text x="470" y="157" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Webhook Roll</text>
+        <text x="470" y="175" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Playwright snap</text>
+
+        <line x1="545" y1="160" x2="575" y2="160" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="575,155 585,160 575,165" fill="#4338ca"/>
+
+        <rect x="590" y="130" width="150" height="60" rx="12" fill="white" stroke="#4338ca" stroke-width="2"/>
+        <text x="665" y="157" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Claude vision +</text>
+        <text x="665" y="175" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">style guide check</text>
+
+        <line x1="745" y1="160" x2="775" y2="160" stroke="#4338ca" stroke-width="2"/>
+        <polygon points="775,155 785,160 775,165" fill="#4338ca"/>
+
+        <rect x="790" y="130" width="150" height="60" rx="12" fill="#10b981"/>
+        <text x="865" y="157" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Comment en PR</text>
+        <text x="865" y="175" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">con feedback</text>
+
+        <!-- Feedback loop -->
+        <line x1="865" y1="195" x2="865" y2="250" stroke="#666" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="865" y1="250" x2="90" y2="250" stroke="#666" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="90" y1="250" x2="90" y2="195" stroke="#666" stroke-width="2"/>
+        <polygon points="85,195 90,185 95,195" fill="#666"/>
+        <text x="470" y="240" fill="#666" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Dev itera según feedback → nuevo commit → loop</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- RECOMENDACIÓN HONESTA -->
+  <!-- ============================================================ -->
+  <section id="recomendacion">
+    <h2>Recomendación #1 con honestidad</h2>
+
+    <div class="card card-primary">
+      <h3 style="margin-top:0;">Mi recomendación #1 V2 es Proposal &amp; Scope AI para design/dev agencies USA/EU.</h3>
+      <p>Score adversarial más alto (8.15), fit cliente 10/10, flat pricing workspace como moat estratégico, TTR 30-60d, feasibility 9/10, ventana 12-18m, TAM real USD 1.3-2.3M ARR. Pero tengo tres honestidades incómodas que compartir.</p>
+    </div>
+
+    <details open>
+      <summary>Honestidad 1 — Todo depende de una pregunta que el cliente debe responder antes de escribir código</summary>
+      <div>
+        <p>¿Tienes audience digital global construida en Twitter/LinkedIn USA-EU/PH/GitHub, o eres un UX/UI designer ecuatoriano local sin presencia internacional?</p>
+        <ul>
+          <li><strong>Si "sí" (5K+ followers engagement real):</strong> el plan GTM funciona en semanas 1-4. Proposal AI es el ganador claro.</li>
+          <li><strong>Si "tengo algo" (LinkedIn EC + Twitter pequeño):</strong> construir audience USA-EU toma 3-6 meses antes del primer pagador significativo. En ese tiempo el Claude Code Opus ilimitado ya se acabó. Rotar a <strong>Combinación D (Shopify+Radar al contador flat-fee)</strong> como candidato alternativo LATAM con warm list Enregla accesible.</li>
+          <li><strong>Si "no":</strong> el Top 3 V2 entero se degrada. Proposal AI gana solo en 2 celdas del árbol §5; en 7 celdas pierde contra alternativos LATAM.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Honestidad 2 — PandaDoc (USD 50M+ raised) y HoneyBook (USD 500M+ raised) pueden lanzar AI draft comparable en 6-12 meses</summary>
+      <div>
+        <p>El flat pricing es defensible (imposible de replicar sin canibalizar pricing per-seat), pero el AI layer no. La ventana es real pero más corta que los 18-24 meses que daría otra categoría menos saturada. El cliente debe ejecutar rápido y construir brand "designer-built" como moat secundario antes de que el AI sea commodity.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Honestidad 3 — Los 4 SOBREVIVIENTES asumen distribución dev/design Twitter + HN + PH + Anthropic marketplace como canal principal</summary>
+      <div>
+        <p>Si el cliente nunca construyó audience ahí, los 4 pierden simultáneamente. Esto NO es un problema aislado de Proposal AI; es sistémico. La pregunta audience es la carta más importante del juego.</p>
+      </div>
+    </details>
+
+    <div class="card card-success">
+      <h3 style="margin-top:0;">Recomendación condicional final</h3>
+      <ul>
+        <li>Si responde "Audience Sí + Runway Medio/Largo" → proceder con <strong>Proposal AI</strong> como #1.</li>
+        <li>Si responde "Audience Algo/No + cualquier runway" → rotar a <strong>Combinación D (Shopify+Radar al contador flat-fee)</strong> como #1 con warm list Enregla core como canal.</li>
+        <li>Si responde "Runway Corto + cualquier audience" → <strong>consultoría productizada one-shot</strong> primero, producto después.</li>
+      </ul>
+      <p>Las tres rutas son honestas, no defensivas. El Vuelta 3 debe empezar con las respuestas.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- DESCARTADOS -->
+  <!-- ============================================================ -->
+  <section id="descartados">
+    <h2>Descartados de V2 con razones</h2>
+    <p class="lead">Los 5 candidatos del shortlist adversarial Iter 19 que NO entraron al Top 3 final, con razones específicas. Tabs para navegación.</p>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="d1">Radar SRI standalone</div>
+      <div class="tab" data-tab="d2">Privacy-Ops regional</div>
+      <div class="tab" data-tab="d3">Contador Superpowers</div>
+      <div class="tab" data-tab="d4">Combinación A (PDF+LOPDP)</div>
+      <div class="tab" data-tab="d5">Combinación G (AI APIs bundle)</div>
+    </div>
+
+    <div class="tab-content active" data-tab-content="d1">
+      <div class="card">
+        <span class="badge badge-danger">MUERTO</span> <span class="score-pill score-low">6.35</span>
+        <h3>Radar SRI standalone</h3>
+        <p><strong>Razón insalvable:</strong> probabilidad alta de que Siigo ya lanzó alertas de anulación nativas entre nov-2025 y mar-2026 (3-9 meses tras resolución NAC-DGERCGC25-00000017 de jul-2025). Verificable en 2-3 horas de research. Si se confirma, el producto compite contra "gratis-integrado en Siigo" no contra "Excel".</p>
+        <ul>
+          <li>Moat técnico 2-3 semanas de copy.</li>
+          <li>Cliente no-contador tiene out-group friction masivo en grupos FB.</li>
+          <li>Economía del contador revenue-share no cierra (30-50% adopción upsell real, no 100%).</li>
+        </ul>
+        <p><strong>Se resucita solo en Combinación D</strong> (Shopify+Radar al contador flat-fee) donde es módulo, no producto standalone.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" data-tab-content="d2">
+      <div class="card">
+        <span class="badge badge-warning">HERIDO condicional</span> <span class="score-pill score-mid">6.10</span>
+        <h3>Privacy-Ops regional LATAM 6-país</h3>
+        <p><strong>Razón insalvable para 12 días:</strong> requiere 24-36 semanas execution multi-país + USD 50-100K capital upfront para 3-6 abogados advisors + 6 contractors DPO + country leads PE/CL/MX/CO/AR + coordinación institucional.</p>
+        <p>No es producto de 12 días Claude Code de un solista; es producto Seed Series A con equipo 5-10 personas. TAM agregado LATAM atractivo (USD 6-24M ARR 36m) pero fricción operacional incompatible.</p>
+        <p><strong>Se resucita solo con seed USD 150-300K + expansión gradual EC→PE→CL en 18-24 meses.</strong></p>
+      </div>
+    </div>
+
+    <div class="tab-content" data-tab-content="d3">
+      <div class="card">
+        <span class="badge badge-danger">MUERTO como Top 3</span> <span class="score-pill score-mid">6.10</span>
+        <h3>Contador Superpowers (Twin Radar+Dashboard+ATS)</h3>
+        <p><strong>Razón insalvable:</strong> Iter 17 le asignó score 9.4 bajo la asunción errada de que Siigo no competía. Con corrección del ataque Iter 12 (Siigo Contador tier ya existe con 43K usuarios + 30 años relación + probablemente feature nativo de anulaciones lanzado 2025-2026), el bundle se posiciona como "wannabe de Siigo Contador" desde día 1.</p>
+        <ul>
+          <li>Posicionamiento frontal competitive con incumbente.</li>
+          <li>El bundle NO resuelve los problemas estructurales del Radar standalone; los hereda con mayor ARPU pero mismo moat frágil (2-3 semanas copy).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" data-tab-content="d4">
+      <div class="card">
+        <span class="badge badge-danger">INFERIOR al unitario</span> <span class="score-pill score-low">3.4</span>
+        <h3>Combinación A (PDF API + LOPDP generator)</h3>
+        <p><strong>Razón:</strong> buyers opuestos (dev indie USA/EU vs DPO EC), canales opuestos (HN/Twitter dev vs LinkedIn DPOs EC), cross-sell &lt;5%, scope 12d imposible para ambos (200h vs 90h disponibles), mensaje schizofrénico en launch.</p>
+        <p>El LOPDP como "primer vertical del PDF API" no agrega credibilidad al PDF API (dev de HN no mira casos ecuatorianos) y distrae al LOPDP de su GTM real.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" data-tab-content="d5">
+      <div class="card">
+        <span class="badge badge-muted">IGUAL al unitario</span> <span class="score-pill score-mid">6.9</span>
+        <h3>Combinación G (Status + Changelog + Docs AI APIs)</h3>
+        <p><strong>Razón:</strong> sub-nicho AI API companies muy estrecho (500-1K globales), Mintlify domina Docs hosting con 10/10 UX y Series A (imposible pelear en 12 días), TAM agregado insuficiente (USD 60K-1.2M ARR 24m).</p>
+        <p>Mejor ejecutar Changelog standalone como hedge + olvidar Docs sub-nicho.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- INSUMOS V3 -->
+  <!-- ============================================================ -->
+  <section id="v3">
+    <h2>Insumos para Vuelta 3</h2>
+    <p class="lead">Qué debe re-cuestionar V3 antes de proceder a build. La Vuelta 3 es la PRÓXIMA ACCIÓN INMEDIATA, no fase lejana.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>¿Son realmente los Top 3 o perdimos algo por sesgo hacia global USD?</h3>
+        <p>V2 rotó a global USD day-1 por los 4 candidatos nuevos (Proposal AI, PDF API, UX Critique, Designer Pack). El sesgo podría ser real: los 4 asumen distribución dev/design Twitter + HN + PH como canal primario, que es exactamente el mundo en el que un Claude Code researcher habita y valoriza.</p>
+        <p><strong>V3 debe re-cuestionar:</strong></p>
+        <ul>
+          <li>¿Combinación D (8.8) merece ser #1 si cliente no tiene audience?</li>
+          <li>¿Compliance 360 (6.75) merece más que #5 si runway D+?</li>
+          <li>¿LOPDP triple-wedge puede saltar a #1 con setup humano USD 20-30K + modelo DPOnet Brasil?</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Evidencia primaria faltante</h3>
+        <p>V2 hizo 3 entrevistas simuladas + análisis de reviews públicos. Sin evidencia primaria real.</p>
+        <p><strong>V3 debe hablar con:</strong></p>
+        <ul>
+          <li><strong>3 agency founders USA/EU</strong> (Bureau of Digital, Dribbble Pro, Brennan Dunn network). Validar WTP USD 99 flat + AI draft + scope creep.</li>
+          <li><strong>3 indie devs</strong> (Stack Overflow, Twitter). Validar WTP USD 49 por PDF API vs Puppeteer DIY.</li>
+          <li><strong>3 staff designers con dev teams</strong> (SF/NY/Berlín LinkedIn). Validar WTP USD 29-99/seat UX Critique.</li>
+          <li><strong>3 DPOs EC</strong> (sectores salud/educativo/financiero). Validar pricing USD 99-899 escalonado LOPDP.</li>
+          <li><strong>3 contadores flat-fee EC</strong> con 20-50 tiendas Shopify. Validar Combinación D.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Hitos día 1-3 antes de commit 12d</h3>
+        <p>V3 debe definir validación antes de escribir código:</p>
+        <ul>
+          <li><strong>Día 1:</strong> landing + pricing + waitlist. Target 20-50 signups en 48h. Si &lt;20, señal roja, pivote.</li>
+          <li><strong>Día 2:</strong> 3 llamadas reales con buyers target. Target 2 de 3 confirman pain + WTP.</li>
+          <li><strong>Día 3:</strong> demo video 60s. Target 100+ views + 10+ engagement comments.</li>
+        </ul>
+        <p>Si los 3 hitos dan verde, proceder. Si amarillo/rojo, pivote en 48h antes de quemar 12 días.</p>
+      </div>
+
+      <div class="card">
+        <h3>¿Los mockups despiertan dudas?</h3>
+        <p>V3 debe revisar archivo <a href="./vuelta-02-mockups.html" target="_blank">vuelta-02-mockups.html</a> y responder:</p>
+        <ul>
+          <li>¿El producto se ve demasiado simple (commodity sensation)?</li>
+          <li>¿Demasiado complejo (no self-serve)?</li>
+          <li>¿El pricing tiene sentido visualmente?</li>
+          <li>¿El onboarding es confuso?</li>
+        </ul>
+        <p>Si los mockups del #1 despiertan dudas de ejecutabilidad o UX, forzar re-diseño antes de escribir código.</p>
+      </div>
+    </div>
+
+    <div class="key-insight">
+      <strong>La pregunta meta para V3:</strong> ¿Quién es REALMENTE el cliente? Años de experiencia, stack técnico real, experiencia SaaS previa, red local EC, red global, runway en semanas específicas, familia/dependientes, preferencia de dominio, tolerancia al riesgo. Sin estas respuestas, V2 es teóricamente correcto pero operacionalmente incierto.
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Vuelta 2 de 10 · Documento Maestro Visual · Producto Research · 2026-05-08<br>
+  Archivos complementarios: <a href="./vuelta-02-master.md">vuelta-02-master.md</a> ·
+  <a href="./vuelta-02-top3-deep-dive.md">deep-dive-top3.md</a> ·
+  <a href="./vuelta-02-mockups.html">mockups.html</a>
+</footer>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const group = tab.parentElement;
+    const id = tab.dataset.tab;
+    group.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const contents = group.parentElement.querySelectorAll('.tab-content');
+    contents.forEach(c => c.classList.remove('active'));
+    group.parentElement.querySelector(`[data-tab-content="${id}"]`).classList.add('active');
+  });
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>

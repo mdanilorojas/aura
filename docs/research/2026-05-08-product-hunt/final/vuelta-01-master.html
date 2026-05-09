@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vuelta 1 de 10 — Síntesis y Top 3 | Research Product Hunt 2026-05-08</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-2: #f4f4f5;
+    --border: #e4e4e7;
+    --border-strong: #d4d4d8;
+    --text: #18181b;
+    --text-muted: #52525b;
+    --text-subtle: #71717a;
+    --accent: #4338ca;
+    --accent-soft: #eef2ff;
+    --accent-strong: #3730a3;
+    --good: #15803d;
+    --good-soft: #dcfce7;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --bad: #b91c1c;
+    --bad-soft: #fee2e2;
+    --neutral: #3f3f46;
+    --mono: ui-monospace, "SF Mono", "Menlo", Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.02);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.55;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+  }
+  header.hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+  header.hero .eyebrow {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    margin-bottom: 16px;
+  }
+  header.hero h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  header.hero .subtitle {
+    color: var(--text-muted);
+    font-size: 17px;
+    max-width: 780px;
+  }
+  header.hero .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text-subtle);
+  }
+  header.hero .meta span strong { color: var(--text); font-weight: 600; }
+
+  h2.section {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 56px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--text);
+  }
+  h2.section .num {
+    color: var(--accent);
+    margin-right: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 650;
+    margin: 28px 0 12px;
+  }
+  h4 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin: 20px 0 10px;
+  }
+
+  p { margin: 0 0 12px; }
+
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+
+  code, pre, .mono { font-family: var(--mono); font-size: 13px; }
+  code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card.emph {
+    border-left: 4px solid var(--accent);
+    background: #fbfbfe;
+  }
+  .card.warning {
+    border-left: 4px solid var(--warn);
+    background: #fffdf7;
+  }
+  .card.danger {
+    border-left: 4px solid var(--bad);
+    background: #fefafa;
+  }
+  .card.good {
+    border-left: 4px solid var(--good);
+    background: #f7fbf8;
+  }
+
+  /* Grid */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 900px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .page { padding: 32px 20px 64px; }
+    header.hero h1 { font-size: 26px; }
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  thead th {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  tbody td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafafa; }
+  td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
+  .score {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12.5px;
+    min-width: 30px;
+    text-align: center;
+  }
+  .score.s-9, .score.s-10 { background: #dcfce7; color: #14532d; }
+  .score.s-7, .score.s-8 { background: #ecfccb; color: #365314; }
+  .score.s-5, .score.s-6 { background: #fef3c7; color: #78350f; }
+  .score.s-3, .score.s-4 { background: #fed7aa; color: #7c2d12; }
+  .score.s-1, .score.s-2 { background: #fecaca; color: #7f1d1d; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .badge.sobrevive { background: var(--good-soft); color: #14532d; }
+  .badge.herido   { background: var(--warn-soft); color: #78350f; }
+  .badge.muerto   { background: var(--bad-soft); color: #7f1d1d; }
+  .badge.si       { background: var(--good-soft); color: #14532d; }
+  .badge.parcial  { background: var(--warn-soft); color: #78350f; }
+  .badge.no       { background: var(--bad-soft); color: #7f1d1d; }
+
+  /* Top 3 cards */
+  .top3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .top3-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .top3-card.featured {
+    border: 2px solid var(--accent);
+    background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+    box-shadow: var(--shadow-lg);
+  }
+  .top3-card .rank {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .top3-card .rank .num-circle {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .top3-card h3.product {
+    font-size: 19px;
+    margin: 0;
+    line-height: 1.3;
+  }
+  .top3-card .oneliner {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-style: italic;
+  }
+  .top3-card h4 {
+    margin: 12px 0 4px;
+  }
+  .top3-card .kv {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 4px 12px;
+    font-size: 13px;
+    padding: 10px 0;
+    border-top: 1px dashed var(--border);
+  }
+  .top3-card .kv dt {
+    color: var(--text-subtle);
+    font-weight: 600;
+  }
+  .top3-card .kv dd { margin: 0; }
+  .top3-card ul { padding-left: 18px; font-size: 13.5px; }
+  @media (max-width: 1000px) {
+    .top3 { grid-template-columns: 1fr; }
+  }
+
+  /* Collapsible */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  details[open] { box-shadow: var(--shadow-sm); }
+  details > summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-weight: 600;
+    background: var(--surface-2);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before {
+    content: "▸";
+    color: var(--text-subtle);
+    transition: transform 0.15s;
+    font-size: 10px;
+  }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > .content { padding: 14px 20px 18px; }
+
+  /* User flow (SVG wrapper) */
+  .flow-wrap {
+    background: #fdfdfd;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 10px;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  .flow-wrap svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+  .flow-wrap .flow-caption {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-subtle);
+    margin-top: 8px;
+  }
+
+  /* Callout boxes */
+  .callout {
+    margin: 20px 0;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .callout.warn { background: #fffaf0; border-color: #fde68a; }
+  .callout.accent { background: var(--accent-soft); border-color: #c7d2fe; }
+  .callout.danger { background: #fef2f2; border-color: #fecaca; }
+  .callout h4 { margin-top: 0; margin-bottom: 6px; color: var(--text); letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 650; }
+
+  /* Descartados accordion with badges */
+  .descartes {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .descartes .descarte {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--bad);
+  }
+  .descartes .descarte .idx {
+    color: var(--bad);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+  }
+  .descartes .descarte strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 14px; }
+  .descartes .descarte span { font-size: 13px; color: var(--text-muted); }
+
+  .foot {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-subtle);
+    font-size: 12.5px;
+  }
+  .toc {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 32px;
+  }
+  .toc h4 { margin: 0 0 8px; }
+  .toc ol { margin: 0; padding-left: 22px; font-size: 14px; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <span class="eyebrow">Research Product Hunt · Vuelta 1 de 10</span>
+  <h1>Síntesis de 9 iteraciones y Top 3 para re-desafío en Vuelta 2</h1>
+  <p class="subtitle">Documento maestro visual. De 13 candidatos iniciales, el stress test dejó 3 supervivientes con pivote obligatorio. Este es el input de Vuelta 2, no el plan final.</p>
+  <div class="meta">
+    <span><strong>Cliente:</strong> Danilo — UX/UI designer · Ecuador · 12 días Claude Code Opus ilimitado</span>
+    <span><strong>Stack:</strong> React + TS + Supabase (compartido con Enregla)</span>
+    <span><strong>Fecha:</strong> 2026-05-08</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="toc">
+  <h4>Contenido</h4>
+  <ol>
+    <li><a href="#resumen">Resumen ejecutivo</a></li>
+    <li><a href="#universe">Universo inicial · 13 candidatos</a></li>
+    <li><a href="#matriz">Tabla matriz consolidada</a></li>
+    <li><a href="#top3">Los 3 supervivientes (Top 3)</a></li>
+    <li><a href="#flows">User flows de los 3 finalistas</a></li>
+    <li><a href="#cabeza">Comparación cabeza a cabeza</a></li>
+    <li><a href="#recomendacion">Recomendación #1 de Vuelta 1</a></li>
+    <li><a href="#descartados">Descartados (8 muertos)</a></li>
+    <li><a href="#pregunta">Pregunta incómoda pendiente</a></li>
+    <li><a href="#vuelta2">Insumos para Vuelta 2</a></li>
+  </ol>
+</nav>
+
+<!-- SECTION 1: Resumen -->
+<section id="resumen">
+  <h2 class="section"><span class="num">1.</span>Resumen ejecutivo</h2>
+  <p>Durante 9 iteraciones se mapearon 48 oportunidades verticales EC/LATAM, 50+ categorías globales B2B SaaS, la superficie completa de APIs estatales ecuatorianas y seis adyacencias naturales a Enregla. De ese barrido emergieron 13 candidatos priorizables. Cada uno fue sometido secuencialmente a validación de dolor + pricing, análisis de competencia + moat, feasibility técnica, hunt de competencia oculta, diseño de GTM, y stress test adversarial.</p>
+  <div class="callout warn">
+    <h4>Conclusión brutal del stress test</h4>
+    <p><strong>Ninguno de los 13 candidatos sobrevive sin pivotear el framing original.</strong> Ocho fueron declarados MUERTOS; cinco quedaron HERIDOS con pivote claro. El Top 3 son los tres HERIDOS con mejor balance de ejecutabilidad en 12 días + GTM en 45-90 días + defensibilidad a 12-24 meses.</p>
+  </div>
+
+  <div class="grid-3" style="margin-top: 24px;">
+    <div class="card emph">
+      <h4 style="color:var(--accent)">Top 3 de Vuelta 1</h4>
+      <ol>
+        <li><strong>LOPDP DPO-as-a-Service</strong> para sujetos obligados (salud, financieras, educación privada, sector público)</li>
+        <li><strong>Shopify → SRI sync</strong> en modo private app + pivote Siigo-only inicial</li>
+        <li><strong>Radar preventivo SRI</strong> distribuido por contadores a USD 9/empresa</li>
+      </ol>
+    </div>
+    <div class="card good">
+      <h4 style="color:var(--good)">Recomendado #1</h4>
+      <p style="font-size:15px;"><strong>LOPDP DPO-as-a-Service.</strong> Tres razones: feasibility técnica superior (&gt;90% prob. shipping día 12), ticket alto (USD 999-1,499/mes) resuelve runway con solo 3-5 clientes, ventana regulatoria 2026-2028 + dolor personal del DPO + moat de content legal local.</p>
+    </div>
+    <div class="card warning">
+      <h4 style="color:var(--warn)">Pregunta incómoda pendiente</h4>
+      <p style="font-size:15px;"><strong>¿Cuántas semanas de runway real tiene el cliente?</strong> Todas las iteraciones asumieron 3-6 meses sin validarlo. Si es &lt;3 meses, la respuesta no es elegir candidato: es aceptar consultoría para extender runway.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: Universe inicial -->
+<section id="universe">
+  <h2 class="section"><span class="num">2.</span>Universo inicial — los 13 candidatos</h2>
+  <p>Set completo emergido de las iteraciones de amplitud (iter 1-3). Cada uno fue tracking hasta el final para no perder investigación, incluso los que murieron temprano.</p>
+  <table>
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Candidato</th>
+        <th>One-liner</th>
+        <th>Origen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td><strong>LOPDP-in-a-box</strong></td><td>Compliance LOPDP Ecuador: registro de actividades, DPIAs, contratos con encargados, inbox ARCO+, notificación brechas.</td><td>iter-02 §3 · iter-03 §C.4</td></tr>
+      <tr><td class="num">2</td><td><strong>Enregla Multi-Sede</strong></td><td>Extensión de Enregla a cadenas con 5-500 sedes: permisos gob (LUAE, ARCSA, bomberos) por sede.</td><td>iter-03 §C.1</td></tr>
+      <tr><td class="num">3</td><td><strong>Dashboard obligaciones PyME</strong></td><td>Panel único con vencimientos SRI + IESS + LOPDP + Supercias + ARCSA + MDT + municipal.</td><td>iter-02 oportunidad 46</td></tr>
+      <tr><td class="num">4</td><td><strong>Radar SRI / ATS-as-a-Service</strong></td><td>Alertas preventivas de anulación día 7 (post NAC-DGERCGC25-00000017) + generación ATS automática.</td><td>iter-02 op. 1 · iter-03 §B.2</td></tr>
+      <tr><td class="num">5</td><td><strong>ARCSA farmacias</strong></td><td>Reporte mensual ARCSA-DE-2025-001-DASP + inventario controlados + alertas registros sanitarios.</td><td>iter-02 §7 · iter-03 §B.10</td></tr>
+      <tr><td class="num">6</td><td><strong>Third-party risk UAFE</strong></td><td>Monitoreo continuo proveedores/clientes para sujetos obligados: Supercias + SRI + IESS + PEP/OFAC.</td><td>iter-03 §C.2</td></tr>
+      <tr><td class="num">7</td><td><strong>Shopify → SRI sync</strong></td><td>App en Shopify App Store que sincroniza cada pedido como factura SRI en Siigo/Alegra.</td><td>iter-02 §18 · iter-04 §C.6</td></tr>
+      <tr><td class="num">8</td><td><strong>Voice AI español LATAM</strong></td><td>Recepcionista AI 24/7 en español para talleres/vets/dentistas + integración Vapi/Retell.</td><td>iter-01 §5.5 · iter-04</td></tr>
+      <tr><td class="num">9</td><td><strong>Facturador RIMPE móvil</strong></td><td>App WhatsApp-first de facturación SRI para vendedores IG/TikTok RIMPE Emprendedor.</td><td>iter-02 op. 45</td></tr>
+      <tr><td class="num">10</td><td><strong>IESS Auto-Aviso</strong></td><td>Bot que automatiza aviso entrada/salida IESS con certificado P12 del cliente.</td><td>iter-02 op. 5</td></tr>
+      <tr><td class="num">11</td><td><strong>Ecuador Inc. (Stripe Atlas EC)</strong></td><td>Constitución SAS + RUC + firma + cuenta bancaria en flujo 72h.</td><td>iter-02 §14 · iter-03 §B.6</td></tr>
+      <tr><td class="num">12</td><td><strong>Inbound email API</strong></td><td>"Resend para inbound": recibir email → parsear → webhook estructurado + SDKs.</td><td>iter-01 §2.4</td></tr>
+      <tr><td class="num">13</td><td><strong>Property management LATAM</strong></td><td>SaaS para administradores conjuntos residenciales con alícuotas + factura electrónica + bot propietario.</td><td>iter-02 §4</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SECTION 3: Matriz -->
+<section id="matriz">
+  <h2 class="section"><span class="num">3.</span>Tabla matriz consolidada de evaluación</h2>
+  <p>Cada columna integra un score de una iteración específica. Dolor, WTP, Urgencia, TAMs, Defensibilidad, Saturación inversa (10=desierto), Feasibility 12d, Riesgo invertido (10=bajo), GTM 45d en escala 1-10. Stress test en SOBREVIVE/HERIDO/MUERTO. Score compuesto es promedio ponderado.</p>
+  <table>
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Candidato</th>
+        <th class="num">Dolor</th>
+        <th class="num">WTP</th>
+        <th class="num">Urg.</th>
+        <th class="num">TAM EC</th>
+        <th class="num">TAM Glb.</th>
+        <th class="num">Def.</th>
+        <th class="num">Sat.inv.</th>
+        <th class="num">Feas.</th>
+        <th class="num">Riesgo inv.</th>
+        <th class="num">GTM 45d</th>
+        <th>Stress</th>
+        <th>Savings</th>
+        <th class="num">Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td><strong>LOPDP-in-a-box</strong></td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-10">10</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-7">7</span></td><td><span class="badge herido">HERIDO</span></td><td><span class="badge parcial">Parcial</span></td><td class="num"><strong>7.7</strong></td></tr>
+      <tr><td class="num">2</td><td><strong>Enregla Multi-Sede</strong></td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-10">10</span></td><td class="num"><span class="score s-10">10</span></td><td class="num"><span class="score s-10">10</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-3">3</span></td><td><span class="badge herido">HERIDO</span></td><td><span class="badge si">Sí</span></td><td class="num"><strong>7.8</strong></td></tr>
+      <tr><td class="num">3</td><td>Dashboard obligaciones PyME</td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-3">3</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-9">9</span></td><td><span class="badge muerto">MUERTO</span></td><td><span class="badge no">No</span></td><td class="num">5.4</td></tr>
+      <tr><td class="num">4</td><td><strong>Radar SRI / ATS</strong></td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-8">8</span></td><td><span class="badge herido">HERIDO</span></td><td><span class="badge si">Sí</span></td><td class="num"><strong>6.5</strong></td></tr>
+      <tr><td class="num">5</td><td>ARCSA farmacias</td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-3">3</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-5">5</span></td><td><span class="badge muerto">MUERTO*</span></td><td><span class="badge parcial">Parcial</span></td><td class="num">5.9</td></tr>
+      <tr><td class="num">6</td><td>Third-party risk UAFE</td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-3">3</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-2">2</span></td><td><span class="badge muerto">MUERTO</span></td><td><span class="badge parcial">Parcial</span></td><td class="num">5.8</td></tr>
+      <tr><td class="num">7</td><td><strong>Shopify → SRI sync</strong></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-6">6</span></td><td><span class="badge herido">HERIDO</span></td><td><span class="badge parcial">Parcial</span></td><td class="num"><strong>6.8</strong></td></tr>
+      <tr><td class="num">8</td><td>Voice AI español LATAM</td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-3">3</span></td><td class="num"><span class="score s-1">1</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-4">4</span></td><td><span class="badge muerto">MUERTO</span></td><td><span class="badge parcial">Parcial</span></td><td class="num">5.4</td></tr>
+      <tr><td class="num">9</td><td>Facturador RIMPE móvil</td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-3">3</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-5">5</span></td><td><span class="badge muerto">MUERTO</span></td><td><span class="badge no">No</span></td><td class="num">4.0</td></tr>
+      <tr><td class="num">10</td><td>IESS Auto-Aviso</td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-3">3</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-1">1</span></td><td class="num"><span class="score s-3">3</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-6">6</span></td><td><span class="badge muerto">MUERTO</span></td><td><span class="badge parcial">Parcial</span></td><td class="num">4.5</td></tr>
+      <tr><td class="num">11</td><td>Ecuador Inc.</td><td class="num"><span class="score s-9">9</span></td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-5">5</span></td><td><span class="badge muerto">MUERTO</span></td><td><span class="badge no">No</span></td><td class="num">5.0</td></tr>
+      <tr><td class="num">12</td><td>Inbound email API</td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-1">1</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-5">5</span></td><td><span class="badge muerto">MUERTO</span></td><td><span class="badge no">No</span></td><td class="num">4.0</td></tr>
+      <tr><td class="num">13</td><td>Property mgmt LATAM</td><td class="num"><span class="score s-8">8</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-3">3</span></td><td class="num"><span class="score s-6">6</span></td><td class="num"><span class="score s-4">4</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-2">2</span></td><td class="num"><span class="score s-5">5</span></td><td class="num"><span class="score s-7">7</span></td><td class="num"><span class="score s-4">4</span></td><td><span class="badge muerto">MUERTO</span></td><td><span class="badge no">No</span></td><td class="num">4.8</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--text-subtle);">* ARCSA farmacias muere como standalone pero sobrevive fusionado con Enregla Multi-Sede vía canal Difare.</p>
+</section>
+
+<!-- SECTION 4: Top 3 cards -->
+<section id="top3">
+  <h2 class="section"><span class="num">4.</span>Los 3 supervivientes (Top 3)</h2>
+  <p>Los tres HERIDOS con pivote claro. El #1 tiene borde destacado.</p>
+  <div class="top3">
+
+    <!-- #1 LOPDP -->
+    <article class="top3-card featured">
+      <div class="rank"><span class="num-circle">1</span> Recomendado #1</div>
+      <h3 class="product">LOPDP DPO-as-a-Service para sujetos obligados</h3>
+      <div class="oneliner">SaaS vertical de compliance LOPDP + DPO humano asignado como servicio híbrido, para sectores donde la ley obliga designar DPO.</div>
+
+      <h4>Tesis de inversión</h4>
+      <p style="font-size:13.5px;">Ventana regulatoria 2026-2028 (SPDP fiscaliza) + dolor personal del DPO (responde con su firma) + feasibility técnica limpia (pure code, sin scraping) + ticket alto USD 999-1,499 resuelve runway con solo 3-5 clientes.</p>
+
+      <dl class="kv">
+        <dt>Buyer</dt><dd>DPO designado (salud, financieras, aseguradoras, educación privada)</dd>
+        <dt>Pricing</dt><dd>Growth USD 499 · Pro USD 999 · DPOaaS USD 1,499 · Enterprise 2.5-5K</dd>
+        <dt>GTM #1</dt><dd>Partnerships con 3-5 estudios jurídicos LOPDP (Orizontel, In-Iure, Bustamante Fabara) revenue-share 20%</dd>
+        <dt>Scope 12d</dt><dd>~94h · Supabase + Anthropic API + React-PDF · Entra con buffer</dd>
+        <dt>Ventana</dt><dd>18-24 meses antes de Vanta</dd>
+        <dt>ARR 12m</dt><dd>Base USD 500K · Upside USD 2.2M (con expansión CO/PE)</dd>
+      </dl>
+
+      <h4>Pivote obligatorio</h4>
+      <p style="font-size:13.5px;">NO construir "LOPDP horizontal" — construir vertical <strong>DPO-as-a-Service</strong>. Target inicial: clínicas &gt;50 empleados, colegios bilingües, financieras no bancarias, aseguradoras, cooperativas segmento 1-2.</p>
+
+      <h4>Refutación stress test</h4>
+      <ul>
+        <li>"Solo 2 sanciones en 5 meses" → DPO tiene responsabilidad <strong>personal</strong>, no solo empresa</li>
+        <li>"Abogado es canal + competencia" → Revenue-share 20% lo alinea</li>
+        <li>"iubenda/Termly a USD 27" → Ellos son docs-only, no workflow + DPO humano</li>
+      </ul>
+
+      <h4>Riesgos vivos</h4>
+      <ul>
+        <li>Vanta en 2027-2028 (moat local acumulable)</li>
+        <li>Reclutamiento de 1-2 DPOs humanos certificados IAPP</li>
+      </ul>
+    </article>
+
+    <!-- #2 Shopify -->
+    <article class="top3-card">
+      <div class="rank"><span class="num-circle">2</span> Finalista</div>
+      <h3 class="product">Shopify → SRI sync (private app + Siigo-only v1)</h3>
+      <div class="oneliner">App oficial del Shopify App Store que sincroniza cada pedido como factura SRI en Siigo/Alegra. V1 como private app; listing oficial en mes 2-3 como canal de escala.</div>
+
+      <h4>Tesis de inversión</h4>
+      <p style="font-size:13.5px;">Hueco de distribución verificado (0 apps oficiales Alegra/Contifico/Siigo en Shopify App Store) + dolor diario cuantificable + único candidato con expansión LATAM paralela desde mes 3 (DIAN CO, SAT MX, SUNAT PE).</p>
+
+      <dl class="kv">
+        <dt>Buyer</dt><dd>Dueño e-commerce Shopify EC, 100-500 pedidos/mes</dd>
+        <dt>Pricing</dt><dd>Starter USD 29 · Growth USD 79 · Scale USD 199 · Enterprise 399+</dd>
+        <dt>GTM #1</dt><dd>Private app + Shopify App Store listing en mes 2-3 + partnerships con agencias Shopify Partners EC</dd>
+        <dt>Scope 12d</dt><dd>~85h · Shopify OAuth + Siigo API + Uanataca API (firma remota)</dd>
+        <dt>Ventana</dt><dd>6-12 meses antes de Synder LATAM</dd>
+        <dt>ARR 12m</dt><dd>Base USD 100K · Upside USD 1.8M (con CO + MX mes 6-9)</dd>
+      </dl>
+
+      <h4>Pivote obligatorio</h4>
+      <p style="font-size:13.5px;">V1 como <strong>private app</strong> con billing Stripe directo (no App Store review). Usar <strong>API Uanataca</strong> para firma XAdES-BES remota. V1 solo Shopify + Siigo + consumidor final + factura simple.</p>
+
+      <h4>Refutación stress test</h4>
+      <ul>
+        <li>"App Store review 15 días" → Private app bypassa el review</li>
+        <li>"Freelancers EC cubren el gap" → Onboardear contadores e-commerce como canal 20% rev-share</li>
+        <li>"Firma XAdES-BES infernal" → Uanataca API resuelve (dependencia externa aceptable)</li>
+      </ul>
+
+      <h4>Riesgos vivos</h4>
+      <ul>
+        <li>Synder entra LATAM en 6-12 meses</li>
+        <li>Siigo partnership onboarding 2-3 semanas (v1 ya tiene plan B con Alegra)</li>
+      </ul>
+    </article>
+
+    <!-- #3 Radar SRI -->
+    <article class="top3-card">
+      <div class="rank"><span class="num-circle">3</span> Finalista</div>
+      <h3 class="product">Radar preventivo SRI per-empresa (distribuido por contadores)</h3>
+      <div class="oneliner">Dashboard que alerta a contadores sobre comprobantes pendientes de anular antes del día 7, a USD 9/empresa. Contadores revenden a clientes como "monitoreo premium" USD 15 con margen USD 6.</div>
+
+      <h4>Tesis de inversión</h4>
+      <p style="font-size:13.5px;">Regulatoria fresca y mensual (NAC-DGERCGC25-00000017 bajó ventana a día 7) + wedge ultra-acotado (no ATS generator, solo radar) + distribución peer-to-peer orgánica en grupos FB contadores (15-20K miembros).</p>
+
+      <dl class="kv">
+        <dt>Buyer</dt><dd>Contador CPA independiente con 20-80 empresas cliente</dd>
+        <dt>Pricing</dt><dd>USD 9/empresa · Pack 10 USD 49 · Pack 30 USD 99 · +WhatsApp +5</dd>
+        <dt>GTM #1</dt><dd>Posts útiles en grupo FB "Contadores Públicos Autorizados del Ecuador" (15-20K) + YouTubers contabilidad</dd>
+        <dt>Scope 12d</dt><dd>~66h · Parser CSV/XML Alegra + dashboard + email · Entra cómodo</dd>
+        <dt>Ventana</dt><dd>9-12 meses antes de que Siigo copie</dd>
+        <dt>ARR 12m</dt><dd>Base USD 325K · Upside USD 3.6M (con 2 YouTubers + 1 post viral)</dd>
+      </dl>
+
+      <h4>Pivote obligatorio</h4>
+      <p style="font-size:13.5px;">NO construir ATS generator (commoditizado). Solo <strong>radar preventivo del día 7</strong>. Pricing <strong>per-empresa-monitoreada USD 9</strong>, no per-contador flat. Contador revende con margen.</p>
+
+      <h4>Refutación stress test</h4>
+      <ul>
+        <li>"Contador no tiene budget USD 49/mes" → Cobra al cliente, no de su margen</li>
+        <li>"Siigo copia en 9 meses" → Acumular moat de distribución (grupos FB + YouTubers)</li>
+        <li>"Dolor decae en 6 meses" → Expandir a radar LOPDP + IESS + Supercias</li>
+      </ul>
+
+      <h4>Riesgos vivos</h4>
+      <ul>
+        <li>Siigo copia feature (ventana 9 meses)</li>
+        <li>Partnership Siigo API puede tardar 2-3 semanas (v1 ya tiene plan B con Alegra + CSV)</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- SECTION 5: Flows SVG -->
+<section id="flows">
+  <h2 class="section"><span class="num">5.</span>User flows de los 3 finalistas</h2>
+  <p>Cómo interactúa el usuario con cada producto: entrada, caminos alternativos, éxito/fracaso, salida. Renderizados como SVG inline para evitar dependencias.</p>
+
+  <!-- FLOW #1 LOPDP -->
+  <h3>Flow #1 — LOPDP DPO-as-a-Service</h3>
+  <div class="flow-wrap">
+    <svg viewBox="0 0 1120 640" xmlns="http://www.w3.org/2000/svg" width="1120" height="640">
+      <defs>
+        <marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#4338ca"/>
+        </marker>
+        <marker id="arrowGood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/>
+        </marker>
+        <marker id="arrowBad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/>
+        </marker>
+        <style>
+          .nd { fill: #ffffff; stroke: #4338ca; stroke-width: 1.5; rx: 10; }
+          .nd-start { fill: #eef2ff; stroke: #4338ca; stroke-width: 2; }
+          .nd-decision { fill: #fffbeb; stroke: #b45309; stroke-width: 1.5; }
+          .nd-end-good { fill: #dcfce7; stroke: #15803d; stroke-width: 2; }
+          .nd-end-bad { fill: #fee2e2; stroke: #b91c1c; stroke-width: 2; }
+          .nd-upsell { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.5; }
+          .lbl { font-family: var(--sans); font-size: 13px; fill: #18181b; }
+          .lbl-small { font-family: var(--sans); font-size: 11px; fill: #52525b; }
+          .ln { stroke: #4338ca; stroke-width: 1.5; fill: none; }
+          .ln-good { stroke: #15803d; stroke-width: 1.8; fill: none; }
+          .ln-bad { stroke: #b91c1c; stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+        </style>
+      </defs>
+
+      <!-- Start -->
+      <rect class="nd nd-start" x="30" y="20" width="220" height="60" rx="10" />
+      <text class="lbl" x="140" y="48" text-anchor="middle" font-weight="600">DPO designado lee</text>
+      <text class="lbl" x="140" y="66" text-anchor="middle">sobre sanción LIGAPRO</text>
+
+      <!-- Entry -->
+      <rect class="nd" x="320" y="20" width="220" height="60" rx="10" />
+      <text class="lbl" x="430" y="48" text-anchor="middle" font-weight="600">Visita landing</text>
+      <text class="lbl" x="430" y="66" text-anchor="middle">(LinkedIn, estudio jurídico)</text>
+
+      <!-- Decision: trial vs bounce -->
+      <rect class="nd nd-decision" x="610" y="10" width="220" height="80" rx="10" />
+      <text class="lbl" x="720" y="40" text-anchor="middle" font-weight="600">¿Inicia trial 14 días?</text>
+      <text class="lbl-small" x="720" y="58" text-anchor="middle">Con tarjeta no requerida</text>
+      <text class="lbl-small" x="720" y="74" text-anchor="middle">Entrevista guiada 15 preg.</text>
+
+      <!-- Bounce path -->
+      <rect class="nd nd-end-bad" x="900" y="20" width="200" height="60" rx="10" />
+      <text class="lbl" x="1000" y="48" text-anchor="middle" font-weight="600">Bounce / retargeting</text>
+      <text class="lbl" x="1000" y="66" text-anchor="middle">Email nurture 30 días</text>
+
+      <!-- Onboarding -->
+      <rect class="nd" x="320" y="140" width="220" height="60" rx="10" />
+      <text class="lbl" x="430" y="168" text-anchor="middle" font-weight="600">Completa onboarding</text>
+      <text class="lbl" x="430" y="186" text-anchor="middle">(15-20 preguntas)</text>
+
+      <!-- Generated artifacts -->
+      <rect class="nd" x="30" y="260" width="220" height="80" rx="10" />
+      <text class="lbl" x="140" y="290" text-anchor="middle" font-weight="600">Registro Actividades</text>
+      <text class="lbl-small" x="140" y="308" text-anchor="middle">PDF + CSV editable</text>
+      <text class="lbl-small" x="140" y="324" text-anchor="middle">Auto-generado</text>
+
+      <rect class="nd" x="280" y="260" width="220" height="80" rx="10" />
+      <text class="lbl" x="390" y="290" text-anchor="middle" font-weight="600">Avisos de Privacidad</text>
+      <text class="lbl-small" x="390" y="308" text-anchor="middle">HTML embebible</text>
+      <text class="lbl-small" x="390" y="324" text-anchor="middle">Con variables empresa</text>
+
+      <rect class="nd" x="530" y="260" width="220" height="80" rx="10" />
+      <text class="lbl" x="640" y="290" text-anchor="middle" font-weight="600">Contratos Encargados</text>
+      <text class="lbl-small" x="640" y="308" text-anchor="middle">12 plantillas PDF</text>
+      <text class="lbl-small" x="640" y="324" text-anchor="middle">Google, AWS, Meta...</text>
+
+      <rect class="nd" x="780" y="260" width="220" height="80" rx="10" />
+      <text class="lbl" x="890" y="290" text-anchor="middle" font-weight="600">Widget ARCO+ inbox</text>
+      <text class="lbl-small" x="890" y="308" text-anchor="middle">JS embebible en web</text>
+      <text class="lbl-small" x="890" y="324" text-anchor="middle">Timer 15 días activo</text>
+
+      <!-- Dashboard -->
+      <rect class="nd" x="280" y="400" width="460" height="60" rx="10" />
+      <text class="lbl" x="510" y="428" text-anchor="middle" font-weight="600">Dashboard compliance (score, vencimientos, próximos DPIAs)</text>
+      <text class="lbl" x="510" y="446" text-anchor="middle">+ Cronómetro de brecha 5/3/2 días si ocurre</text>
+
+      <!-- Decision: upgrade or stay -->
+      <rect class="nd nd-decision" x="280" y="500" width="460" height="80" rx="10" />
+      <text class="lbl" x="510" y="528" text-anchor="middle" font-weight="600">¿Necesita DPO humano en el loop?</text>
+      <text class="lbl-small" x="510" y="548" text-anchor="middle">Obligación LOPDP para sujetos obligados:</text>
+      <text class="lbl-small" x="510" y="564" text-anchor="middle">salud, financieras, aseguradoras, educación privada</text>
+
+      <!-- Paths -->
+      <rect class="nd nd-end-good" x="30" y="500" width="220" height="80" rx="10" />
+      <text class="lbl" x="140" y="528" text-anchor="middle" font-weight="600">Growth USD 499/mes</text>
+      <text class="lbl-small" x="140" y="546" text-anchor="middle">PyME con datos sensibles</text>
+      <text class="lbl-small" x="140" y="562" text-anchor="middle">Sin DPO obligatorio</text>
+
+      <rect class="nd nd-upsell" x="770" y="500" width="220" height="80" rx="10" />
+      <text class="lbl" x="880" y="528" text-anchor="middle" font-weight="600">DPOaaS USD 1,499/mes</text>
+      <text class="lbl-small" x="880" y="546" text-anchor="middle">SaaS + DPO humano asignado</text>
+      <text class="lbl-small" x="880" y="562" text-anchor="middle">Quarterly report a junta</text>
+
+      <!-- Arrows -->
+      <path class="ln" d="M250 50 L320 50" marker-end="url(#arrowA)" />
+      <path class="ln" d="M540 50 L610 50" marker-end="url(#arrowA)" />
+      <path class="ln-bad" d="M830 50 L900 50" marker-end="url(#arrowBad)" />
+      <path class="ln" d="M720 90 L720 110 L430 110 L430 140" marker-end="url(#arrowA)" />
+      <text class="lbl-small" x="730" y="105" text-anchor="start">Sí</text>
+
+      <!-- Onboarding to artifacts -->
+      <path class="ln" d="M430 200 L430 230 L140 230 L140 260" marker-end="url(#arrowA)" />
+      <path class="ln" d="M430 200 L430 260" marker-end="url(#arrowA)" />
+      <path class="ln" d="M430 200 L430 230 L640 230 L640 260" marker-end="url(#arrowA)" />
+      <path class="ln" d="M430 200 L430 230 L890 230 L890 260" marker-end="url(#arrowA)" />
+
+      <!-- Artifacts to dashboard -->
+      <path class="ln" d="M140 340 L140 380 L510 380 L510 400" marker-end="url(#arrowA)" />
+      <path class="ln" d="M390 340 L390 380 L510 380 L510 400" marker-end="url(#arrowA)" />
+      <path class="ln" d="M640 340 L640 380 L510 380 L510 400" marker-end="url(#arrowA)" />
+      <path class="ln" d="M890 340 L890 380 L510 380 L510 400" marker-end="url(#arrowA)" />
+
+      <!-- Dashboard to decision -->
+      <path class="ln" d="M510 460 L510 500" marker-end="url(#arrowA)" />
+
+      <!-- Decision branches -->
+      <path class="ln-good" d="M280 540 L250 540" marker-end="url(#arrowGood)" />
+      <text class="lbl-small" x="275" y="555" text-anchor="end" fill="#15803d">No</text>
+      <path class="ln-good" d="M740 540 L770 540" marker-end="url(#arrowGood)" />
+      <text class="lbl-small" x="745" y="555" text-anchor="start" fill="#15803d">Sí</text>
+    </svg>
+    <div class="flow-caption">Flow #1 — DPO entra vía content/referencia → trial → onboarding guiado → genera 4 artefactos → dashboard → decisión de upgrade a DPOaaS.</div>
+  </div>
+
+  <!-- FLOW #2 Shopify -->
+  <h3>Flow #2 — Shopify → SRI sync</h3>
+  <div class="flow-wrap">
+    <svg viewBox="0 0 1120 540" xmlns="http://www.w3.org/2000/svg" width="1120" height="540">
+      <defs>
+        <marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#4338ca"/>
+        </marker>
+      </defs>
+      <rect class="nd nd-start" x="30" y="20" width="220" height="60" rx="10" />
+      <text class="lbl" x="140" y="48" text-anchor="middle" font-weight="600">Dueño Shopify EC</text>
+      <text class="lbl" x="140" y="66" text-anchor="middle">recibe 100-500 pedidos/mes</text>
+
+      <rect class="nd" x="320" y="20" width="220" height="60" rx="10" />
+      <text class="lbl" x="430" y="48" text-anchor="middle" font-weight="600">Instala vía link privado</text>
+      <text class="lbl" x="430" y="66" text-anchor="middle">(bypass App Store review)</text>
+
+      <rect class="nd" x="610" y="20" width="220" height="60" rx="10" />
+      <text class="lbl" x="720" y="48" text-anchor="middle" font-weight="600">OAuth Shopify</text>
+      <text class="lbl" x="720" y="66" text-anchor="middle">Concede permisos</text>
+
+      <rect class="nd" x="900" y="20" width="200" height="60" rx="10" />
+      <text class="lbl" x="1000" y="48" text-anchor="middle" font-weight="600">Conecta Siigo/Alegra</text>
+      <text class="lbl" x="1000" y="66" text-anchor="middle">API key</text>
+
+      <rect class="nd nd-decision" x="320" y="130" width="460" height="80" rx="10" />
+      <text class="lbl" x="550" y="158" text-anchor="middle" font-weight="600">Mapea productos: SKU Shopify → código contable Siigo</text>
+      <text class="lbl-small" x="550" y="178" text-anchor="middle">UI de drag-and-drop con auto-match sugerencias</text>
+      <text class="lbl-small" x="550" y="194" text-anchor="middle">Defaults: consumidor final (RUC 9999999999001)</text>
+
+      <rect class="nd" x="30" y="260" width="260" height="80" rx="10" />
+      <text class="lbl" x="160" y="290" text-anchor="middle" font-weight="600">Webhook Shopify</text>
+      <text class="lbl-small" x="160" y="308" text-anchor="middle">orders/create dispara sync</text>
+      <text class="lbl-small" x="160" y="324" text-anchor="middle">Retry exponencial si falla</text>
+
+      <rect class="nd" x="320" y="260" width="260" height="80" rx="10" />
+      <text class="lbl" x="450" y="290" text-anchor="middle" font-weight="600">Firma remota XAdES-BES</text>
+      <text class="lbl-small" x="450" y="308" text-anchor="middle">via Uanataca/Eclipsoft API</text>
+      <text class="lbl-small" x="450" y="324" text-anchor="middle">XSD 2.32 SRI</text>
+
+      <rect class="nd" x="610" y="260" width="260" height="80" rx="10" />
+      <text class="lbl" x="740" y="290" text-anchor="middle" font-weight="600">Envío WSDL SRI</text>
+      <text class="lbl-small" x="740" y="308" text-anchor="middle">Recepción + Autorización</text>
+      <text class="lbl-small" x="740" y="324" text-anchor="middle">Poll hasta autorizado</text>
+
+      <rect class="nd nd-end-good" x="900" y="260" width="200" height="80" rx="10" />
+      <text class="lbl" x="1000" y="290" text-anchor="middle" font-weight="600">Factura creada</text>
+      <text class="lbl-small" x="1000" y="308" text-anchor="middle">En Siigo + Shopify</text>
+      <text class="lbl-small" x="1000" y="324" text-anchor="middle">+ PDF enviado al cliente</text>
+
+      <rect class="nd nd-decision" x="320" y="380" width="460" height="80" rx="10" />
+      <text class="lbl" x="550" y="410" text-anchor="middle" font-weight="600">Dashboard: ¿hay errores?</text>
+      <text class="lbl-small" x="550" y="430" text-anchor="middle">RUC inválido · producto sin código · cliente sin datos</text>
+      <text class="lbl-small" x="550" y="446" text-anchor="middle">Botón "replay" manual + alerta email</text>
+
+      <rect class="nd nd-end-bad" x="30" y="380" width="260" height="80" rx="10" />
+      <text class="lbl" x="160" y="410" text-anchor="middle" font-weight="600">Error: pedido fallido</text>
+      <text class="lbl-small" x="160" y="428" text-anchor="middle">Usuario corrige mapeo</text>
+      <text class="lbl-small" x="160" y="444" text-anchor="middle">Re-sync manual</text>
+
+      <rect class="nd nd-end-good" x="810" y="380" width="260" height="80" rx="10" />
+      <text class="lbl" x="940" y="410" text-anchor="middle" font-weight="600">Todo sync'd</text>
+      <text class="lbl-small" x="940" y="428" text-anchor="middle">Mensual: reporte de ahorro</text>
+      <text class="lbl-small" x="940" y="444" text-anchor="middle">"X horas contador ahorradas"</text>
+
+      <!-- Arrows -->
+      <path class="ln" d="M250 50 L320 50" marker-end="url(#arrowB)"/>
+      <path class="ln" d="M540 50 L610 50" marker-end="url(#arrowB)"/>
+      <path class="ln" d="M830 50 L900 50" marker-end="url(#arrowB)"/>
+      <path class="ln" d="M1000 80 L1000 110 L550 110 L550 130" marker-end="url(#arrowB)"/>
+      <path class="ln" d="M420 210 L420 230 L160 230 L160 260" marker-end="url(#arrowB)"/>
+      <path class="ln" d="M550 210 L550 230 L450 230 L450 260" marker-end="url(#arrowB)"/>
+      <path class="ln" d="M290 300 L320 300" marker-end="url(#arrowB)"/>
+      <path class="ln" d="M580 300 L610 300" marker-end="url(#arrowB)"/>
+      <path class="ln" d="M870 300 L900 300" marker-end="url(#arrowB)"/>
+      <path class="ln" d="M1000 340 L1000 360 L550 360 L550 380" marker-end="url(#arrowB)"/>
+      <path class="ln-bad" d="M320 420 L290 420" marker-end="url(#arrowBad)"/>
+      <text class="lbl-small" x="315" y="412" text-anchor="end" fill="#b91c1c">Sí</text>
+      <path class="ln-good" d="M780 420 L810 420" marker-end="url(#arrowGood)"/>
+      <text class="lbl-small" x="785" y="412" text-anchor="start" fill="#15803d">No</text>
+    </svg>
+    <div class="flow-caption">Flow #2 — Merchant instala como private app → OAuth → conecta Siigo → mapea productos → cada pedido dispara firma + envío SRI → dashboard muestra errores + reporte de ahorro mensual.</div>
+  </div>
+
+  <!-- FLOW #3 Radar SRI -->
+  <h3>Flow #3 — Radar preventivo SRI</h3>
+  <div class="flow-wrap">
+    <svg viewBox="0 0 1120 560" xmlns="http://www.w3.org/2000/svg" width="1120" height="560">
+      <defs>
+        <marker id="arrowC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#4338ca"/>
+        </marker>
+      </defs>
+      <rect class="nd nd-start" x="30" y="20" width="260" height="60" rx="10" />
+      <text class="lbl" x="160" y="48" text-anchor="middle" font-weight="600">Contador CPA</text>
+      <text class="lbl" x="160" y="66" text-anchor="middle">lee post en grupo FB contadores</text>
+
+      <rect class="nd" x="340" y="20" width="260" height="60" rx="10" />
+      <text class="lbl" x="470" y="48" text-anchor="middle" font-weight="600">Free tier: 1 empresa</text>
+      <text class="lbl" x="470" y="66" text-anchor="middle">Alertas email básicas</text>
+
+      <rect class="nd nd-decision" x="650" y="10" width="260" height="80" rx="10" />
+      <text class="lbl" x="780" y="40" text-anchor="middle" font-weight="600">¿Funciona? ¿Quiere más?</text>
+      <text class="lbl-small" x="780" y="58" text-anchor="middle">Descubre valor en primer mes</text>
+      <text class="lbl-small" x="780" y="74" text-anchor="middle">Con cliente de prueba</text>
+
+      <rect class="nd nd-end-bad" x="960" y="20" width="140" height="60" rx="10" />
+      <text class="lbl" x="1030" y="48" text-anchor="middle" font-weight="600">Churn</text>
+      <text class="lbl" x="1030" y="66" text-anchor="middle">No convierte</text>
+
+      <rect class="nd" x="340" y="130" width="260" height="60" rx="10" />
+      <text class="lbl" x="470" y="158" text-anchor="middle" font-weight="600">Paga pack 30 empresas</text>
+      <text class="lbl" x="470" y="176" text-anchor="middle">USD 99/mes</text>
+
+      <rect class="nd" x="30" y="240" width="260" height="80" rx="10" />
+      <text class="lbl" x="160" y="270" text-anchor="middle" font-weight="600">Conecta Alegra API</text>
+      <text class="lbl-small" x="160" y="288" text-anchor="middle">o sube CSV del mes</text>
+      <text class="lbl-small" x="160" y="304" text-anchor="middle">(fallback universal)</text>
+
+      <rect class="nd" x="340" y="240" width="260" height="80" rx="10" />
+      <text class="lbl" x="470" y="270" text-anchor="middle" font-weight="600">Parser comprobantes</text>
+      <text class="lbl-small" x="470" y="288" text-anchor="middle">Normaliza formato</text>
+      <text class="lbl-small" x="470" y="304" text-anchor="middle">Calcula ventana día 7</text>
+
+      <rect class="nd" x="650" y="240" width="260" height="80" rx="10" />
+      <text class="lbl" x="780" y="270" text-anchor="middle" font-weight="600">Dashboard diario</text>
+      <text class="lbl-small" x="780" y="288" text-anchor="middle">"Cliente X: 12 por anular,</text>
+      <text class="lbl-small" x="780" y="304" text-anchor="middle">quedan 2 días"</text>
+
+      <rect class="nd nd-decision" x="340" y="380" width="260" height="80" rx="10" />
+      <text class="lbl" x="470" y="408" text-anchor="middle" font-weight="600">¿Factura "monitoreo premium"</text>
+      <text class="lbl" x="470" y="426" text-anchor="middle">a su cliente?</text>
+      <text class="lbl-small" x="470" y="444" text-anchor="middle">USD 15/empresa</text>
+
+      <rect class="nd nd-upsell" x="30" y="380" width="260" height="80" rx="10" />
+      <text class="lbl" x="160" y="408" text-anchor="middle" font-weight="600">Solo uso personal</text>
+      <text class="lbl-small" x="160" y="426" text-anchor="middle">Contador absorbe USD 99</text>
+      <text class="lbl-small" x="160" y="442" text-anchor="middle">Ahorra tiempo propio</text>
+
+      <rect class="nd nd-end-good" x="650" y="380" width="260" height="80" rx="10" />
+      <text class="lbl" x="780" y="408" text-anchor="middle" font-weight="600">Gana USD 240 margen</text>
+      <text class="lbl-small" x="780" y="426" text-anchor="middle">(40 clientes × 6)</text>
+      <text class="lbl-small" x="780" y="442" text-anchor="middle">SaaS gana USD 99 estable</text>
+
+      <rect class="nd" x="300" y="490" width="540" height="50" rx="10" />
+      <text class="lbl" x="570" y="518" text-anchor="middle" font-weight="600">Mes 6: expande a radar LOPDP + IESS + Supercias como upsells</text>
+
+      <!-- Arrows -->
+      <path class="ln" d="M290 50 L340 50" marker-end="url(#arrowC)"/>
+      <path class="ln" d="M600 50 L650 50" marker-end="url(#arrowC)"/>
+      <path class="ln-bad" d="M910 50 L960 50" marker-end="url(#arrowBad)"/>
+      <text class="lbl-small" x="935" y="40" text-anchor="middle" fill="#b91c1c">No</text>
+      <path class="ln-good" d="M780 90 L780 110 L470 110 L470 130" marker-end="url(#arrowGood)"/>
+      <text class="lbl-small" x="790" y="105" text-anchor="start" fill="#15803d">Sí</text>
+      <path class="ln" d="M470 190 L470 220 L160 220 L160 240" marker-end="url(#arrowC)"/>
+      <path class="ln" d="M470 190 L470 240" marker-end="url(#arrowC)"/>
+      <path class="ln" d="M290 280 L340 280" marker-end="url(#arrowC)"/>
+      <path class="ln" d="M600 280 L650 280" marker-end="url(#arrowC)"/>
+      <path class="ln" d="M780 320 L780 350 L470 350 L470 380" marker-end="url(#arrowC)"/>
+      <path class="ln" d="M340 420 L290 420" marker-end="url(#arrowC)"/>
+      <text class="lbl-small" x="325" y="412" text-anchor="end">No</text>
+      <path class="ln-good" d="M600 420 L650 420" marker-end="url(#arrowGood)"/>
+      <text class="lbl-small" x="625" y="412" text-anchor="middle" fill="#15803d">Sí</text>
+      <path class="ln" d="M470 460 L470 475 L570 475 L570 490" marker-end="url(#arrowC)"/>
+      <path class="ln" d="M780 460 L780 475 L570 475 L570 490" marker-end="url(#arrowC)"/>
+    </svg>
+    <div class="flow-caption">Flow #3 — Contador descubre via FB → free tier 1 empresa → paga pack 30 → conecta Alegra/CSV → dashboard diario → decide si factura "monitoreo premium" al cliente → expansión a LOPDP/IESS como upsells.</div>
+  </div>
+</section>
+
+<!-- SECTION 6: Cabeza a cabeza -->
+<section id="cabeza">
+  <h2 class="section"><span class="num">6.</span>Comparación cabeza a cabeza</h2>
+  <p>Diez dimensiones · tres candidatos · qué gana cada uno.</p>
+  <table>
+    <thead>
+      <tr><th>Dimensión</th><th>#1 LOPDP DPOaaS</th><th>#2 Shopify → SRI</th><th>#3 Radar SRI</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Ticket mensual</strong></td><td>USD 499-1,499</td><td>USD 29-199</td><td>USD 9/empresa</td></tr>
+      <tr><td><strong>Buyer primario</strong></td><td>DPO designado</td><td>Dueño e-commerce</td><td>Contador CPA</td></tr>
+      <tr><td><strong>Ciclo de venta</strong></td><td>3-8 semanas</td><td>3-14 días (self-serve)</td><td>1-7 días (viral)</td></tr>
+      <tr><td><strong>Time to USD 1K MRR</strong></td><td>45-60 días (1-3 clientes)</td><td>30-45 días</td><td>14-30 días</td></tr>
+      <tr><td><strong>Scope 12 días</strong></td><td>94h · pure code</td><td>85h · + Uanataca</td><td>66h · + Alegra/CSV</td></tr>
+      <tr><td><strong>Riesgo técnico</strong></td><td>Plantillas legales (humano)</td><td>XAdES-BES (mitigado)</td><td>Siigo partnership (v2)</td></tr>
+      <tr><td><strong>Defensibilidad</strong></td><td>Content legal + DPO humano</td><td>App Store + LATAM</td><td>Distribución owned</td></tr>
+      <tr><td><strong>Ventana</strong></td><td>18-24m (Vanta)</td><td>6-12m (Synder)</td><td>9-12m (Siigo)</td></tr>
+      <tr><td><strong>ARR 12m base / upside</strong></td><td><strong>USD 500K / 2.2M</strong></td><td>USD 100K / 1.8M</td><td>USD 325K / 3.6M</td></tr>
+      <tr><td><strong>Savings-share</strong></td><td>Parcial (reemplazo DPO)</td><td>Parcial (horas ahorradas)</td><td>Sí (tiempo + revenue)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout accent">
+    <h4>Observaciones</h4>
+    <ul>
+      <li><strong>Volatilidad:</strong> Radar SRI tiene mayor upside (USD 3.6M) pero también mayor riesgo de commoditización. LOPDP tiene upside más estable con el mejor moat. Shopify tiene el upside intermedio y la única expansión LATAM paralela clara.</li>
+      <li><strong>Time-to-revenue:</strong> Radar SRI gana (14-30d); Shopify intermedio (30-45d); LOPDP el más lento pero ticket alto compensa (45-60d × USD 999-1,499 = 1-3 clientes son suficientes para USD 1K MRR).</li>
+      <li><strong>Riesgo solo-founder:</strong> LOPDP es el más limpio (pure code + 1 bloqueador humano resoluble). Los tres comparten stack con Enregla.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 7: Recomendación -->
+<section id="recomendacion">
+  <h2 class="section"><span class="num">7.</span>Recomendación #1 de Vuelta 1</h2>
+  <div class="card good" style="padding: 28px;">
+    <h3 style="color: var(--good); margin-top:0;">El recomendado #1 es LOPDP DPO-as-a-Service</h3>
+    <p><strong>Razón 1 — Feasibility técnica superior + menor riesgo de no-shipping.</strong> De los tres, LOPDP es el más pure code: Supabase + Anthropic API + React-PDF + Resend + Stripe. No requiere scraping frágil, no requiere integración con el Estado, no requiere convenios bancarios ni hardware. El único bloqueador humano (4-6h de abogado LOPDP) se resuelve en paralelo desde día 1. Probabilidad de shipping día 12 con producto vendible: <strong>&gt;90% vs 75% Shopify y 85% Radar SRI</strong>.</p>
+    <p><strong>Razón 2 — Ticket alto resuelve runway con menos clientes.</strong> Con ticket USD 999-1,499/mes, <strong>solo 3-5 clientes = USD 3-7.5K MRR</strong>, factible en 60-90 días con partnerships con 2-3 estudios jurídicos + cold outreach a DPOs designados (~500 identificables en LinkedIn). Shopify requiere 50-100 clientes para el mismo MRR; Radar SRI requiere 300-500 empresas monitoreadas. Ambos factibles pero más lentos.</p>
+    <p><strong>Razón 3 — Ventana regulatoria + dolor personal del DPO + moat de content + humano en el loop.</strong> LOPDP es el único con ventana regulatoria cuantificada (2026-2028 SPDP fiscaliza, sanciones LIGAPRO/FEF USD 454K, obligación DPO res. SPDP-SPD-2025-0028-R). El DPO tiene dolor personal (responde con su firma). El moat se acumula en: plantillas validadas por advisor legal oficial, jurisprudencia SPDP documentada, red de DPOs humanos contractors, partnerships con estudios jurídicos con revenue-share 20% que convierte competencia en canal.</p>
+    <p><strong>Contra-argumento residual:</strong> Vanta puede entrar en 2027-2028. No es letal: requiere 18-24 meses de acumulación de moat local. El cliente ejecuta y captura 100-200 clientes en ese ventana.</p>
+  </div>
+</section>
+
+<!-- SECTION 8: Descartados -->
+<section id="descartados">
+  <h2 class="section"><span class="num">8.</span>Descartados de Vuelta 1</h2>
+  <details>
+    <summary>Ver los 8 candidatos MUERTOS + 2 pivots globales muertos (una frase por qué)</summary>
+    <div class="content">
+      <div class="descartes">
+        <div class="descarte"><span class="idx">3</span><div><strong>Dashboard obligaciones PyME EC</strong><span>El contador ya da el servicio gratis dentro de su retainer mensual; WTP bajo, ticket no sostiene CAC con churn 40%/año, Siigo copia en 6 meses con ventaja de distribución imposible de replicar.</span></div></div>
+        <div class="descarte"><span class="idx">6</span><div><strong>Third-party risk UAFE</strong><span>Ciclo B2B enterprise 3-8 meses incompatible con runway 3-6m + 5 scrapers frágiles (Supercias/SRI/IESS/RDEP/Superbancos) + riesgo legal LOPDP del scraping mismo + Plutto (YC) entrando con funding y equipo.</span></div></div>
+        <div class="descarte"><span class="idx">8</span><div><strong>Voice AI vertical español LATAM</strong><span>30+ competidores voice AI globales + 15+ jugadores LATAM + costo variable Vapi/Retell USD 0.08-0.15/min comprime margen en tier entry hasta volverlo negativo.</span></div></div>
+        <div class="descarte"><span class="idx">9</span><div><strong>Facturador RIMPE móvil</strong><span>Firma XAdES-BES vs XSD 2.32 SRI es 25-40h sola + mercado saturado con 10+ productos a USD 5-15/mes + pricing floor que no deja margen.</span></div></div>
+        <div class="descarte"><span class="idx">10</span><div><strong>IESS Auto-Aviso</strong><span>5 competidores ya activos con tickets USD 15-60/mes + scraping IESS frágil (captcha + layout changes + geo-block) + costo operativo VPS+proxy+captcha destruye margen.</span></div></div>
+        <div class="descarte"><span class="idx">11</span><div><strong>Ecuador Inc. (Stripe Atlas EC)</strong><span>Requiere abogado socio oficial (sin él es ejercicio ilegal de la abogacía) + convenio bancario + plazo Supercias real 5-15 días hábiles (no 72h) + operaciones humanas por trámite = SaaS+BPO margen 40-60%.</span></div></div>
+        <div class="descarte"><span class="idx">12</span><div><strong>Inbound email API (patrón Resend)</strong><span>Resend ya lanzó Inbound Emails 6 meses antes de esta investigación, incluido en todos los planes desde Free. Ventana cerrada.</span></div></div>
+        <div class="descarte"><span class="idx">13</span><div><strong>Property management LATAM</strong><span>15+ jugadores activos en EC + Edifito dominante LATAM con 4,000 conjuntos y 20+ años. Un 16vo player no gana sin wedge extremadamente específico.</span></div></div>
+        <div class="descarte"><span class="idx">9*</span><div><strong>Pivot A — Vanta-lite USA SMB state privacy</strong><span>20+ competidores seed-Series A con misma tesis + Vanta/Drata bajaron Starter USD 1.5K/año + content legal USA USD 12-30K inicial + compliance USA operativa 2-4 meses.</span></div></div>
+        <div class="descarte"><span class="idx">10*</span><div><strong>Pivot B — Enregla Multi-Sede USA franchisee</strong><span>Harbor Compliance 15-20 años con dataset irreplicable + franchisors controlan procurement + taxonomy 500-1,000 permit types USA vs 40-60 EC + legal research USD 20-70K inicial.</span></div></div>
+        <div class="descarte"><span class="idx">5</span><div><strong>ARCSA farmacias standalone</strong><span>Muerto como independiente (TAM USD 100-200K techo, canal Difare 8-14 meses, SOFIA/Dimia reactivan), sobrevive solo fusionado con Enregla Multi-Sede como "Enregla Farma" con canal compartido.</span></div></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- SECTION 9: Pregunta incómoda -->
+<section id="pregunta">
+  <h2 class="section"><span class="num">9.</span>La pregunta incómoda pendiente</h2>
+  <div class="card danger" style="padding: 28px;">
+    <h3 style="color: var(--bad); margin-top:0;">¿Cuántas semanas de runway real tiene el cliente?</h3>
+    <p>Todas las iteraciones 1-9 asumieron <strong>3-6 meses de runway</strong> sin validarlo. Si esa asunción es falsa, el Top 3 puede ser el set correcto dentro del marco equivocado. <strong>La Vuelta 2 debe empezar por responder esto.</strong></p>
+    <div class="grid-3" style="margin-top: 16px;">
+      <div class="card">
+        <h4 style="color: var(--good);">Escenario A: 6-12 meses</h4>
+        <p style="font-size:13.5px;">Los tres ejecutables. Top 3 sirve; Vuelta 2 re-cuestiona orden.</p>
+      </div>
+      <div class="card">
+        <h4 style="color: var(--warn);">Escenario B: 3-6 meses</h4>
+        <p style="font-size:13.5px;">Radar SRI como #1 por time-to-revenue más corto. LOPDP al borde (requiere cerrar 3-5 clientes en mes 2-3).</p>
+      </div>
+      <div class="card">
+        <h4 style="color: var(--bad);">Escenario C: 1-3 meses</h4>
+        <p style="font-size:13.5px;">Respuesta correcta: <strong>consultoría UX/UI 3-6m</strong> para extender runway + construir producto como side-project. Ningún candidato funciona en 1-3m.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: Vuelta 2 -->
+<section id="vuelta2">
+  <h2 class="section"><span class="num">10.</span>Insumos para Vuelta 2</h2>
+  <p>Las siguientes preguntas deben re-plantearse y re-responderse con mayor rigor en la próxima vuelta, partiendo del Top 3 como input.</p>
+  <div class="grid-2">
+    <div class="card emph">
+      <h4>¿Hay sesgo regulatorio EC?</h4>
+      <p>Las iteraciones tuvieron sesgo hacia compliance/regulación EC por el DNA de Enregla. Re-explorar ejes no cubiertos: patrón Resend sobre primitivas no-inbound (PDF API, OTP, realtime cursors), AI-native dev tools (MCP orchestration), open-source + paid cloud.</p>
+    </div>
+    <div class="card emph">
+      <h4>¿Combinaciones 2+ candidatos más fuertes?</h4>
+      <p>Candidatos del Top 3 con stack compartido. Específicamente: (a) <strong>LOPDP + Radar SRI bundle</strong> para contadores que atienden sujetos obligados; (b) Shopify + Radar SRI vertical e-commerce; (c) LOPDP + Enregla Multi-Sede para cadenas que son sujetos obligados.</p>
+    </div>
+    <div class="card emph">
+      <h4>¿Qué evidencia primaria falta?</h4>
+      <p>Vuelta 1 fue desk research. Vuelta 2 debe incluir: 3 llamadas a DPOs designados EC validando WTP USD 999-1,499, 3 llamadas a contadores independientes validando USD 9/empresa, 3 llamadas a merchants Shopify EC validando dolor doble digitación, verificación en vivo Shopify App Store EC.</p>
+    </div>
+    <div class="card emph">
+      <h4>¿Plan B si el #1 falla la primera semana?</h4>
+      <p>Riesgos específicos LOPDP y contingencias: abogado no firma como advisor → consultoría flat; plantillas con errores legales → scope reducido a Registro + ARCO; cold outreach &lt;2% → partnership con estudio jurídico como canal primario; día 13 producto 80% → early access beta con descuento 50% a red del cliente.</p>
+    </div>
+  </div>
+
+  <div class="callout accent" style="margin-top:24px;">
+    <h4>Hitos 30/60/90 días si el #1 sobrevive Vuelta 2</h4>
+    <ul>
+      <li><strong>Día 30:</strong> 3 clientes cerrados o 5 demos con feedback accionable. Si menos, revisar buyer persona.</li>
+      <li><strong>Día 60:</strong> USD 3-5K MRR o 8+ demos programadas. Si menos, revisar pricing (USD 499 en lugar de USD 999).</li>
+      <li><strong>Día 90:</strong> USD 8-15K MRR con 8-15 clientes pagantes o 1 partnership con estudio jurídico derivando 3+ leads/mes. Si menos, considerar pivote a #2 o #3.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Fin del documento maestro visual de Vuelta 1. El archivo fuente Markdown (<code>vuelta-01-master.md</code>) es la fuente canónica para agentes. Este HTML es para el humano (cliente Danilo). El deep dive del #1 recomendado está en <code>vuelta-01-top3-deep-dive.md</code>.</p>
+  <p>Próxima acción inmediata: el cliente responde la pregunta incómoda de la sección 9 y la Vuelta 2 arranca.</p>
+</footer>
+
+</div>
+</body>
+</html>

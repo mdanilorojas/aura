@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperplane — Mockups visuales del #1 final</title>
+<style>
+  :root {
+    --bg: #0b0c10;
+    --surface: #15171e;
+    --surface-2: #1d2029;
+    --ink: #e8e6e3;
+    --ink-2: #a8a7a3;
+    --ink-3: #6b6b68;
+    --line: #2a2d37;
+    --accent: #818cf8;
+    --accent-ink: #c7d2fe;
+    --accent-bg: rgba(129,140,248,0.08);
+    --good: #34d399;
+    --warn: #fbbf24;
+    --bad: #fca5a5;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --serif: "Iowan Old Style", "Georgia", serif;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px 120px;
+  }
+  header.hero {
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 64px;
+  }
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent-bg);
+    padding: 5px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    border: 1px solid var(--accent);
+  }
+  header.hero h1 {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.8px;
+    margin: 0 0 16px;
+  }
+  header.hero .deck {
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--ink-2);
+    max-width: 780px;
+  }
+  section.mockup-section {
+    margin-bottom: 96px;
+  }
+  section.mockup-section .heading {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  section.mockup-section .num {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  section.mockup-section h2 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin: 0;
+  }
+  section.mockup-section .caption {
+    color: var(--ink-2);
+    max-width: 740px;
+    margin-bottom: 32px;
+    font-size: 16px;
+  }
+  .mockup-frame {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 8px 16px rgba(0,0,0,0.2);
+    margin-bottom: 24px;
+  }
+  .mockup-frame .browser-chrome {
+    background: var(--surface-2);
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .mockup-frame .dots { display: flex; gap: 7px; }
+  .mockup-frame .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #f87171; }
+  .dot.y { background: #fbbf24; }
+  .dot.g { background: #4ade80; }
+  .mockup-frame .url {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    background: var(--bg);
+    padding: 4px 12px;
+    border-radius: 6px;
+    flex: 1;
+  }
+  .mockup-frame svg { display: block; width: 100%; height: auto; background: #ffffff; }
+  .annotations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .annotation {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .annotation .marker {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 50%;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 22px;
+    margin-right: 8px;
+  }
+  .annotation h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    vertical-align: top;
+  }
+  .annotation p {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .palette-section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 96px;
+  }
+  .palette-section h2 {
+    font-family: var(--serif);
+    font-size: 32px;
+    margin: 0 0 8px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .palette-swatch {
+    background: var(--bg);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .palette-swatch .color {
+    height: 90px;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px 12px;
+  }
+  .palette-swatch .name {
+    color: rgba(255,255,255,0.95);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .palette-swatch .hex {
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .typography-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+  }
+  @media (max-width: 760px) { .typography-block { grid-template-columns: 1fr; } }
+  .typo-card {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 20px 24px;
+  }
+  .typo-card .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .typo-card .sample {
+    color: var(--ink);
+  }
+  .typo-serif { font-family: var(--serif); font-size: 32px; line-height: 1.15; }
+  .typo-sans { font-family: var(--sans); font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .typo-mono { font-family: var(--mono); font-size: 13px; color: var(--accent-ink); background: rgba(129,140,248,0.12); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 10px; }
+  .footer-note {
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+    margin-top: 48px;
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <span class="tag">Paperplane · Mockups visuales</span>
+  <h1>Cómo se ve el producto #1 por dentro.</h1>
+  <p class="deck">
+    7 pantallas clave con SVG hand-rolled, anotaciones explicativas, paleta propuesta y tipografía.
+    Pensado para que un UX designer como Danilo pueda visualizar el producto completo antes de construirlo.
+  </p>
+</header>
+
+<!-- ====================================================== MOCKUP 1: LANDING ====================================================== -->
+<section class="mockup-section">
+  <div class="heading">
+    <span class="num">01</span>
+    <h2>Landing page</h2>
+  </div>
+  <p class="caption">Hero tipografía editorial + demo hero + pricing prominente + social proof. Brand "designer-built" inmediato (no "otro landing SaaS").</p>
+
+  <div class="mockup-frame">
+    <div class="browser-chrome">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <div class="url">https://paperplane.dev</div>
+    </div>
+    <svg viewBox="0 0 1200 780" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="780" fill="#FAFAF9"/>
+
+      <!-- Top nav -->
+      <rect x="0" y="0" width="1200" height="64" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <g transform="translate(40, 20)">
+        <!-- Logo mark: paper plane -->
+        <path d="M2 12 L28 2 L22 24 L14 18 L8 26 Z" fill="#4F46E5"/>
+        <text x="40" y="18" font-family="Iowan Old Style, Georgia, serif" font-size="20" font-weight="400" fill="#1A1A1A">Paperplane</text>
+      </g>
+      <g transform="translate(760, 24)" font-family="Inter, sans-serif" font-size="13" fill="#525252">
+        <text x="0" y="14">Docs</text>
+        <text x="70" y="14">Templates</text>
+        <text x="160" y="14">Pricing</text>
+        <text x="230" y="14">Examples</text>
+      </g>
+      <rect x="990" y="18" width="80" height="30" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="1030" y="37" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#1A1A1A" font-weight="500">Login</text>
+      <rect x="1085" y="18" width="90" height="30" rx="6" fill="#1A1A1A"/>
+      <text x="1130" y="37" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" font-weight="600">Start free</text>
+
+      <!-- Hero -->
+      <text x="60" y="180" font-family="Iowan Old Style, Georgia, serif" font-size="60" font-weight="400" fill="#1A1A1A">React Email,</text>
+      <text x="60" y="250" font-family="Iowan Old Style, Georgia, serif" font-size="60" font-weight="400" fill="#4F46E5" font-style="italic">but for PDFs.</text>
+
+      <text x="60" y="300" font-family="Inter, sans-serif" font-size="17" fill="#525252">
+        <tspan x="60" dy="0">Generate perfect PDFs in 90ms. Write your invoices, contracts, and receipts</tspan>
+        <tspan x="60" dy="24">as React components with Tailwind. Live preview. 30 templates designer-curated.</tspan>
+      </text>
+
+      <!-- CTA buttons -->
+      <rect x="60" y="370" width="180" height="48" rx="8" fill="#1A1A1A"/>
+      <text x="150" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#FFFFFF" font-weight="600">Start free · 50 docs/mo</text>
+      <rect x="250" y="370" width="140" height="48" rx="8" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="320" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="500">View docs</text>
+      <text x="60" y="440" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">No credit card · Hobby from $19/mo</text>
+
+      <!-- Hero demo box (right side) - "live preview" -->
+      <rect x="680" y="130" width="460" height="340" rx="12" fill="#1E1E2E" stroke="#2a2d37"/>
+      <!-- Terminal header -->
+      <rect x="680" y="130" width="460" height="32" rx="12" fill="#181825"/>
+      <rect x="680" y="150" width="460" height="12" fill="#181825"/>
+      <circle cx="700" cy="146" r="4.5" fill="#f87171"/>
+      <circle cx="716" cy="146" r="4.5" fill="#fbbf24"/>
+      <circle cx="732" cy="146" r="4.5" fill="#4ade80"/>
+      <text x="910" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6c7086">invoice.tsx</text>
+      <!-- Code snippet -->
+      <g transform="translate(704, 180)" font-family="JetBrains Mono, monospace" font-size="12">
+        <text x="0" y="0" fill="#cba6f7">const</text> <text x="46" y="0" fill="#89b4fa">pdf</text> <text x="78" y="0" fill="#cdd6f4">=</text> <text x="92" y="0" fill="#cba6f7">await</text> <text x="134" y="0" fill="#89b4fa">paperplane</text><text x="220" y="0" fill="#cdd6f4">.</text><text x="226" y="0" fill="#f9e2af">render</text><text x="272" y="0" fill="#cdd6f4">({</text>
+        <text x="16" y="22" fill="#a6adc8">template:</text> <text x="84" y="22" fill="#a6e3a1">'invoice-premium'</text><text x="220" y="22" fill="#cdd6f4">,</text>
+        <text x="16" y="44" fill="#a6adc8">data:</text> <text x="58" y="44" fill="#cdd6f4">{</text>
+        <text x="32" y="66" fill="#a6adc8">customer_name:</text> <text x="144" y="66" fill="#a6e3a1">'Acme Inc'</text><text x="222" y="66" fill="#cdd6f4">,</text>
+        <text x="32" y="88" fill="#a6adc8">amount:</text> <text x="90" y="88" fill="#fab387">1499</text><text x="118" y="88" fill="#cdd6f4">,</text>
+        <text x="32" y="110" fill="#a6adc8">items:</text> <text x="82" y="110" fill="#cdd6f4">[...]</text>
+        <text x="16" y="132" fill="#cdd6f4">}</text>
+        <text x="0" y="154" fill="#cdd6f4">});</text>
+        <text x="0" y="198" fill="#6c7086">// → https://paperplane.dev/r/abc123.pdf</text>
+        <text x="0" y="220" fill="#6c7086">// → 847ms</text>
+      </g>
+      <!-- PDF preview thumbnail embedded -->
+      <rect x="980" y="350" width="120" height="110" rx="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+      <rect x="988" y="360" width="60" height="6" rx="1" fill="#1a1a1a"/>
+      <rect x="988" y="372" width="80" height="3" rx="1" fill="#d4d4d4"/>
+      <rect x="988" y="380" width="70" height="3" rx="1" fill="#d4d4d4"/>
+      <rect x="988" y="395" width="100" height="14" rx="2" fill="#4F46E5"/>
+      <text x="1038" y="405" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#FFFFFF" font-weight="700">$1,499</text>
+      <rect x="988" y="418" width="100" height="2" rx="1" fill="#e7e5e4"/>
+      <rect x="988" y="424" width="100" height="2" rx="1" fill="#e7e5e4"/>
+      <rect x="988" y="430" width="60" height="2" rx="1" fill="#e7e5e4"/>
+      <rect x="988" y="446" width="40" height="6" rx="1" fill="#059669"/>
+
+      <!-- Social proof -->
+      <text x="60" y="540" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#8A8A8A" letter-spacing="1.5">TRUSTED BY DEVS AT</text>
+      <g transform="translate(60, 560)" font-family="Inter, sans-serif" font-size="14" fill="#8A8A8A" font-weight="600">
+        <text x="0" y="16">Stripe</text>
+        <text x="80" y="16">Vercel</text>
+        <text x="160" y="16">Linear</text>
+        <text x="240" y="16">Supabase</text>
+        <text x="340" y="16">Resend</text>
+        <text x="420" y="16">Cal.com</text>
+        <text x="510" y="16" font-style="italic">+ 500 more</text>
+      </g>
+
+      <!-- Featured templates strip -->
+      <text x="60" y="640" font-family="Iowan Old Style, Georgia, serif" font-size="28" font-weight="400" fill="#1A1A1A">30 templates, designer-curated.</text>
+      <g transform="translate(60, 660)">
+        <rect x="0" y="0" width="140" height="90" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <rect x="8" y="8" width="50" height="6" rx="1" fill="#1a1a1a"/>
+        <rect x="8" y="18" width="30" height="3" rx="1" fill="#8A8A8A"/>
+        <rect x="8" y="40" width="50" height="10" rx="1" fill="#4F46E5"/>
+        <rect x="8" y="56" width="120" height="2" fill="#E7E5E4"/>
+        <rect x="8" y="62" width="120" height="2" fill="#E7E5E4"/>
+        <rect x="8" y="76" width="30" height="4" fill="#059669"/>
+        <text x="70" y="80" font-family="Inter, sans-serif" font-size="8" fill="#8A8A8A">Invoice Premium</text>
+      </g>
+      <g transform="translate(220, 660)">
+        <rect x="0" y="0" width="140" height="90" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <rect x="8" y="10" width="40" height="2" fill="#d4d4d4"/>
+        <rect x="8" y="16" width="60" height="2" fill="#d4d4d4"/>
+        <rect x="8" y="32" width="124" height="16" rx="2" fill="#0a0a0a"/>
+        <text x="70" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" fill="#FFFFFF" font-weight="700">YOUR RECEIPT</text>
+        <rect x="8" y="56" width="124" height="2" fill="#E7E5E4"/>
+        <rect x="8" y="62" width="80" height="2" fill="#E7E5E4"/>
+        <text x="70" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#8A8A8A">Receipt Apple-style</text>
+      </g>
+      <g transform="translate(380, 660)">
+        <rect x="0" y="0" width="140" height="90" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <rect x="8" y="8" width="60" height="4" fill="#1a1a1a"/>
+        <rect x="8" y="20" width="124" height="24" rx="2" fill="#F0F9FF"/>
+        <rect x="8" y="48" width="100" height="3" rx="1" fill="#d4d4d4"/>
+        <rect x="8" y="54" width="110" height="3" rx="1" fill="#d4d4d4"/>
+        <rect x="8" y="60" width="80" height="3" rx="1" fill="#d4d4d4"/>
+        <rect x="8" y="76" width="40" height="6" rx="1" fill="#0369a1"/>
+        <text x="70" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#8A8A8A">Contract</text>
+      </g>
+      <g transform="translate(540, 660)">
+        <rect x="0" y="0" width="140" height="90" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <rect x="8" y="8" width="60" height="4" fill="#1a1a1a"/>
+        <!-- mini chart -->
+        <rect x="8" y="26" width="8" height="30" fill="#4F46E5" opacity="0.3"/>
+        <rect x="22" y="20" width="8" height="36" fill="#4F46E5" opacity="0.5"/>
+        <rect x="36" y="30" width="8" height="26" fill="#4F46E5" opacity="0.7"/>
+        <rect x="50" y="18" width="8" height="38" fill="#4F46E5"/>
+        <rect x="64" y="22" width="8" height="34" fill="#4F46E5" opacity="0.9"/>
+        <rect x="78" y="26" width="8" height="30" fill="#4F46E5" opacity="0.7"/>
+        <text x="70" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#8A8A8A">Report analytics</text>
+      </g>
+      <g transform="translate(700, 660)">
+        <rect x="0" y="0" width="140" height="90" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <rect x="8" y="8" width="124" height="48" rx="2" fill="#ECFDF5"/>
+        <rect x="14" y="16" width="30" height="4" fill="#059669"/>
+        <rect x="14" y="26" width="80" height="3" rx="1" fill="#6b6b68"/>
+        <rect x="8" y="60" width="124" height="16" rx="2" fill="#0a0a0a" stroke-dasharray="1 1" stroke="#5a5a5a"/>
+        <text x="70" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#8A8A8A">Event ticket</text>
+      </g>
+      <!-- See all templates link -->
+      <text x="860" y="705" font-family="Inter, sans-serif" font-size="14" fill="#4F46E5" font-weight="600">See all 30 →</text>
+    </svg>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation">
+      <span class="marker">1</span>
+      <h4>Tipografía editorial en hero</h4>
+      <p>Serif (Iowan Old Style / editorial) para "React Email, but for PDFs" — brand "designer-built" inmediato. Sans-serif Inter para deck + CTAs.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">2</span>
+      <h4>Code snippet + PDF thumbnail</h4>
+      <p>Dev sees the code he'd write + the PDF output simultaneously. "In 847ms" builds confidence.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">3</span>
+      <h4>Template gallery strip</h4>
+      <p>5 previews inline (no placeholders genéricos). "30 templates, designer-curated" subhead refuerza diferenciador.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">4</span>
+      <h4>CTA principal + secundario</h4>
+      <p>"Start free · 50 docs/mo" (low friction) + "View docs" (dev-first flow). Subcopy "No credit card · Hobby from $19/mo" elimina ambigüedad.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== MOCKUP 2: TEMPLATE EDITOR ====================================================== -->
+<section class="mockup-section">
+  <div class="heading">
+    <span class="num">02</span>
+    <h2>Template editor (split-screen React+Tailwind ↔ PDF live preview)</h2>
+  </div>
+  <p class="caption">El core UX del producto. Code a la izquierda, preview PDF live a la derecha. Toolbar arriba con variables + publish.</p>
+
+  <div class="mockup-frame">
+    <div class="browser-chrome">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <div class="url">https://paperplane.dev/editor/invoice-premium</div>
+    </div>
+    <svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="720" fill="#FAFAF9"/>
+
+      <!-- Top bar -->
+      <rect x="0" y="0" width="1200" height="52" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <g transform="translate(20, 18)">
+        <path d="M2 6 L20 0 L16 16 L10 12 L6 18 Z" fill="#4F46E5"/>
+      </g>
+      <text x="50" y="32" font-family="Inter, sans-serif" font-size="13" fill="#8A8A8A">←</text>
+      <text x="66" y="32" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="500">Invoice Premium</text>
+      <text x="180" y="32" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Edited 2 min ago</text>
+
+      <!-- Variables pill -->
+      <rect x="500" y="14" width="190" height="26" rx="6" fill="#F5F4F2"/>
+      <text x="512" y="31" font-family="JetBrains Mono, monospace" font-size="11" fill="#4F46E5" font-weight="600">{{ 6 variables }}</text>
+      <text x="598" y="31" font-family="JetBrains Mono, monospace" font-size="11" fill="#8A8A8A">+ add</text>
+
+      <!-- Actions right -->
+      <rect x="950" y="14" width="100" height="26" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="1000" y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#1A1A1A" font-weight="500">Test render</text>
+      <rect x="1060" y="14" width="120" height="26" rx="6" fill="#4F46E5"/>
+      <text x="1120" y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" font-weight="600">Publish v2</text>
+
+      <!-- Left pane: code editor -->
+      <rect x="0" y="52" width="600" height="668" fill="#1E1E2E"/>
+      <!-- Tabs -->
+      <rect x="0" y="52" width="600" height="30" fill="#181825"/>
+      <rect x="0" y="52" width="140" height="30" fill="#1E1E2E"/>
+      <text x="70" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#cdd6f4">invoice.tsx</text>
+      <text x="200" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6c7086">styles.ts</text>
+      <text x="300" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6c7086">+</text>
+
+      <!-- Line numbers -->
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#45475a">
+        <text x="16" y="105">1</text>
+        <text x="16" y="125">2</text>
+        <text x="16" y="145">3</text>
+        <text x="16" y="165">4</text>
+        <text x="16" y="185">5</text>
+        <text x="16" y="205">6</text>
+        <text x="16" y="225">7</text>
+        <text x="16" y="245">8</text>
+        <text x="16" y="265">9</text>
+        <text x="16" y="285">10</text>
+        <text x="16" y="305">11</text>
+        <text x="16" y="325">12</text>
+        <text x="16" y="345">13</text>
+        <text x="16" y="365">14</text>
+        <text x="16" y="385">15</text>
+        <text x="16" y="405">16</text>
+        <text x="16" y="425">17</text>
+        <text x="16" y="445">18</text>
+        <text x="16" y="465">19</text>
+        <text x="16" y="485">20</text>
+        <text x="16" y="505">21</text>
+      </g>
+
+      <!-- Code content -->
+      <g font-family="JetBrains Mono, monospace" font-size="12">
+        <text x="40" y="105"><tspan fill="#cba6f7">export default function</tspan> <tspan fill="#89b4fa">InvoicePremium</tspan><tspan fill="#cdd6f4">({ data }) {</tspan></text>
+        <text x="56" y="125" fill="#cba6f7">return (</text>
+        <text x="72" y="145"><tspan fill="#cdd6f4">&lt;</tspan><tspan fill="#f9e2af">Page</tspan> <tspan fill="#a6adc8">size</tspan><tspan fill="#cdd6f4">=</tspan><tspan fill="#a6e3a1">"A4"</tspan> <tspan fill="#a6adc8">className</tspan><tspan fill="#cdd6f4">=</tspan><tspan fill="#a6e3a1">"p-16 font-serif"</tspan><tspan fill="#cdd6f4">&gt;</tspan></text>
+        <text x="88" y="165"><tspan fill="#cdd6f4">&lt;</tspan><tspan fill="#f9e2af">Header</tspan> <tspan fill="#a6adc8">className</tspan><tspan fill="#cdd6f4">=</tspan><tspan fill="#a6e3a1">"flex items-start justify-between"</tspan><tspan fill="#cdd6f4">&gt;</tspan></text>
+        <text x="104" y="185"><tspan fill="#cdd6f4">&lt;</tspan><tspan fill="#f9e2af">Logo</tspan> <tspan fill="#a6adc8">src</tspan><tspan fill="#cdd6f4">={</tspan><tspan fill="#89b4fa">data</tspan><tspan fill="#cdd6f4">.</tspan><tspan fill="#89b4fa">brand_logo</tspan><tspan fill="#cdd6f4">} /&gt;</tspan></text>
+        <text x="104" y="205"><tspan fill="#cdd6f4">&lt;</tspan><tspan fill="#f9e2af">Text</tspan> <tspan fill="#a6adc8">className</tspan><tspan fill="#cdd6f4">=</tspan><tspan fill="#a6e3a1">"text-3xl font-bold"</tspan><tspan fill="#cdd6f4">&gt;</tspan></text>
+        <text x="120" y="225"><tspan fill="#cdd6f4">Invoice #{</tspan><tspan fill="#89b4fa">data</tspan><tspan fill="#cdd6f4">.</tspan><tspan fill="#89b4fa">invoice_number</tspan><tspan fill="#cdd6f4">}</tspan></text>
+        <text x="104" y="245"><tspan fill="#cdd6f4">&lt;/</tspan><tspan fill="#f9e2af">Text</tspan><tspan fill="#cdd6f4">&gt;</tspan></text>
+        <text x="88" y="265"><tspan fill="#cdd6f4">&lt;/</tspan><tspan fill="#f9e2af">Header</tspan><tspan fill="#cdd6f4">&gt;</tspan></text>
+        <text x="88" y="285" fill="#6c7086">{/* Customer section */}</text>
+        <text x="88" y="305"><tspan fill="#cdd6f4">&lt;</tspan><tspan fill="#f9e2af">Section</tspan> <tspan fill="#a6adc8">className</tspan><tspan fill="#cdd6f4">=</tspan><tspan fill="#a6e3a1">"mt-12 text-neutral-600"</tspan><tspan fill="#cdd6f4">&gt;</tspan></text>
+        <text x="104" y="325"><tspan fill="#cdd6f4">Bill to: {</tspan><tspan fill="#89b4fa">data</tspan><tspan fill="#cdd6f4">.</tspan><tspan fill="#89b4fa">customer_name</tspan><tspan fill="#cdd6f4">}</tspan></text>
+        <text x="88" y="345"><tspan fill="#cdd6f4">&lt;/</tspan><tspan fill="#f9e2af">Section</tspan><tspan fill="#cdd6f4">&gt;</tspan></text>
+        <text x="88" y="365" fill="#6c7086">{/* Line items */}</text>
+        <text x="88" y="385"><tspan fill="#cdd6f4">&lt;</tspan><tspan fill="#f9e2af">Table</tspan> <tspan fill="#a6adc8">data</tspan><tspan fill="#cdd6f4">={</tspan><tspan fill="#89b4fa">data</tspan><tspan fill="#cdd6f4">.</tspan><tspan fill="#89b4fa">items</tspan><tspan fill="#cdd6f4">} /&gt;</tspan></text>
+        <text x="88" y="405" fill="#6c7086">{/* Total */}</text>
+        <text x="88" y="425"><tspan fill="#cdd6f4">&lt;</tspan><tspan fill="#f9e2af">Total</tspan> <tspan fill="#a6adc8">amount</tspan><tspan fill="#cdd6f4">={</tspan><tspan fill="#89b4fa">data</tspan><tspan fill="#cdd6f4">.</tspan><tspan fill="#89b4fa">amount</tspan><tspan fill="#cdd6f4">} /&gt;</tspan></text>
+        <text x="72" y="445"><tspan fill="#cdd6f4">&lt;/</tspan><tspan fill="#f9e2af">Page</tspan><tspan fill="#cdd6f4">&gt;</tspan></text>
+        <text x="56" y="465" fill="#cba6f7">);</text>
+        <text x="40" y="485" fill="#cdd6f4">}</text>
+      </g>
+
+      <!-- Right pane: PDF preview -->
+      <rect x="600" y="52" width="600" height="668" fill="#F5F4F2"/>
+      <!-- Preview toolbar -->
+      <rect x="600" y="52" width="600" height="30" fill="#E7E5E4"/>
+      <text x="620" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#525252" font-weight="600">PREVIEW · A4 · RENDERED 180ms</text>
+      <text x="950" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#059669" font-weight="600">● Live</text>
+      <text x="1020" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b68">100%</text>
+      <text x="1060" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b68">Fit</text>
+      <text x="1100" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b68">Download</text>
+
+      <!-- PDF paper -->
+      <rect x="680" y="105" width="440" height="595" fill="#FFFFFF" filter="drop-shadow(0 8px 16px rgba(0,0,0,0.08))"/>
+
+      <!-- PDF content -->
+      <g transform="translate(720, 150)">
+        <!-- Logo -->
+        <rect x="0" y="0" width="60" height="60" rx="8" fill="#1A1A1A"/>
+        <text x="30" y="40" text-anchor="middle" font-family="Iowan Old Style, serif" font-size="26" fill="#FFFFFF" font-weight="400" font-style="italic">F</text>
+      </g>
+      <text x="1060" y="170" text-anchor="end" font-family="Iowan Old Style, Georgia, serif" font-size="24" fill="#1A1A1A" font-weight="400">Invoice #2304</text>
+      <text x="1060" y="192" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Issued June 14, 2026</text>
+      <text x="1060" y="208" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Due June 30, 2026</text>
+
+      <line x1="720" y1="240" x2="1080" y2="240" stroke="#E7E5E4" stroke-width="1"/>
+
+      <text x="720" y="268" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A8A8A" font-weight="600" letter-spacing="1">BILL TO</text>
+      <text x="720" y="288" font-family="Iowan Old Style, Georgia, serif" font-size="16" fill="#1A1A1A">Acme Inc.</text>
+      <text x="720" y="306" font-family="Inter, sans-serif" font-size="12" fill="#525252">Sarah Chen · CEO</text>
+      <text x="720" y="322" font-family="Inter, sans-serif" font-size="12" fill="#525252">sarah@acme.com</text>
+
+      <text x="900" y="268" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A8A8A" font-weight="600" letter-spacing="1">FROM</text>
+      <text x="900" y="288" font-family="Iowan Old Style, Georgia, serif" font-size="16" fill="#1A1A1A">Flow Design Studio</text>
+      <text x="900" y="306" font-family="Inter, sans-serif" font-size="12" fill="#525252">Danilo P. · Founder</text>
+      <text x="900" y="322" font-family="Inter, sans-serif" font-size="12" fill="#525252">hello@flow.studio</text>
+
+      <!-- Items table -->
+      <line x1="720" y1="360" x2="1080" y2="360" stroke="#E7E5E4" stroke-width="1"/>
+      <text x="720" y="380" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A8A8A" font-weight="600" letter-spacing="1">DESCRIPTION</text>
+      <text x="1080" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A8A8A" font-weight="600" letter-spacing="1">AMOUNT</text>
+
+      <line x1="720" y1="395" x2="1080" y2="395" stroke="#E7E5E4" stroke-width="1"/>
+      <text x="720" y="418" font-family="Inter, sans-serif" font-size="13" fill="#1A1A1A">Brand identity design · 40h</text>
+      <text x="1080" y="418" text-anchor="end" font-family="Iowan Old Style, Georgia, serif" font-size="14" fill="#1A1A1A">$4,800</text>
+      <text x="720" y="442" font-family="Inter, sans-serif" font-size="13" fill="#1A1A1A">Landing page redesign · 32h</text>
+      <text x="1080" y="442" text-anchor="end" font-family="Iowan Old Style, Georgia, serif" font-size="14" fill="#1A1A1A">$3,840</text>
+      <text x="720" y="466" font-family="Inter, sans-serif" font-size="13" fill="#1A1A1A">Product UI components · 24h</text>
+      <text x="1080" y="466" text-anchor="end" font-family="Iowan Old Style, Georgia, serif" font-size="14" fill="#1A1A1A">$2,880</text>
+
+      <line x1="720" y1="500" x2="1080" y2="500" stroke="#1A1A1A" stroke-width="1.5"/>
+
+      <text x="720" y="528" font-family="JetBrains Mono, monospace" font-size="11" fill="#8A8A8A" font-weight="600" letter-spacing="1">TOTAL DUE</text>
+      <text x="1080" y="540" text-anchor="end" font-family="Iowan Old Style, Georgia, serif" font-size="32" fill="#1A1A1A" font-weight="400">$11,520.00</text>
+
+      <!-- Footer -->
+      <text x="720" y="670" font-family="Inter, sans-serif" font-size="10" fill="#8A8A8A">Thank you for trusting Flow Design Studio.</text>
+      <text x="720" y="684" font-family="Inter, sans-serif" font-size="10" fill="#8A8A8A">Payment due 30 days · Wire info in email below</text>
+
+    </svg>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation">
+      <span class="marker">1</span>
+      <h4>Split-screen editor</h4>
+      <p>Monaco editor (izq) ↔ PDF preview live (der). Preview actualiza <code>&lt;500ms</code> on keystroke. Todo React + Tailwind-compatible.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">2</span>
+      <h4>Variables destacadas</h4>
+      <p>Pill "6 variables" en toolbar muestra las variables que el template espera. Click para ver lista + tipo-check básico.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">3</span>
+      <h4>PDF output editorial</h4>
+      <p>Serif para número de factura (headline) + sans-serif para body + mono para labels discretos. "Designer-built" signaling en el output.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">4</span>
+      <h4>Publish v2 CTA</h4>
+      <p>Versioning de templates. Cada publish crea versión nueva; API call usa versión específica para evitar breaking changes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== MOCKUP 3: API PLAYGROUND ====================================================== -->
+<section class="mockup-section">
+  <div class="heading">
+    <span class="num">03</span>
+    <h2>API playground</h2>
+  </div>
+  <p class="caption">Developer-first experience. Test cualquier template con data JSON, ver request/response real, copiar cURL o SDK code.</p>
+
+  <div class="mockup-frame">
+    <div class="browser-chrome">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <div class="url">https://paperplane.dev/playground</div>
+    </div>
+    <svg viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="680" fill="#FAFAF9"/>
+
+      <!-- Topbar -->
+      <rect x="0" y="0" width="1200" height="56" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <g transform="translate(28, 20)">
+        <path d="M2 6 L20 0 L16 16 L10 12 L6 18 Z" fill="#4F46E5"/>
+      </g>
+      <text x="58" y="35" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="500">Paperplane · Playground</text>
+
+      <!-- Env switcher -->
+      <rect x="360" y="16" width="180" height="24" rx="6" fill="#F5F4F2"/>
+      <text x="372" y="32" font-family="JetBrains Mono, monospace" font-size="11" fill="#059669" font-weight="600">● test</text>
+      <text x="420" y="32" font-family="JetBrains Mono, monospace" font-size="11" fill="#8A8A8A">production</text>
+
+      <!-- Template selector -->
+      <rect x="580" y="16" width="220" height="24" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="592" y="32" font-family="JetBrains Mono, monospace" font-size="11" fill="#1A1A1A">invoice-premium@v2</text>
+      <text x="790" y="32" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#8A8A8A">▾</text>
+
+      <!-- Run button -->
+      <rect x="1075" y="14" width="100" height="28" rx="6" fill="#4F46E5"/>
+      <text x="1090" y="32" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF">▶</text>
+      <text x="1130" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" font-weight="600">Run</text>
+
+      <!-- Left: Request pane -->
+      <rect x="0" y="56" width="600" height="624" fill="#FFFFFF"/>
+      <rect x="0" y="56" width="600" height="40" fill="#F5F4F2" stroke="#E7E5E4" stroke-width="0 0 1 0"/>
+      <text x="24" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#8A8A8A" font-weight="600" letter-spacing="1">REQUEST</text>
+      <!-- Tabs -->
+      <rect x="470" y="64" width="50" height="24" rx="4" fill="#1E1E2E"/>
+      <text x="495" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#cdd6f4">Body</text>
+      <text x="538" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A8A8A">Headers</text>
+
+      <!-- Method + URL -->
+      <rect x="24" y="110" width="68" height="32" rx="6" fill="#ECFDF5"/>
+      <text x="58" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#059669" font-weight="700">POST</text>
+      <rect x="100" y="110" width="476" height="32" rx="6" fill="#F5F4F2"/>
+      <text x="112" y="131" font-family="JetBrains Mono, monospace" font-size="12" fill="#1A1A1A">/v1/render/invoice-premium</text>
+
+      <!-- JSON body -->
+      <rect x="24" y="160" width="552" height="480" rx="8" fill="#1E1E2E"/>
+      <g font-family="JetBrains Mono, monospace" font-size="12">
+        <text x="40" y="185" fill="#cdd6f4">{</text>
+        <text x="56" y="205" fill="#a6adc8">"data":</text> <text x="110" y="205" fill="#cdd6f4">{</text>
+        <text x="72" y="225" fill="#a6adc8">"invoice_number":</text> <text x="198" y="225" fill="#a6e3a1">"2304"</text><text x="238" y="225" fill="#cdd6f4">,</text>
+        <text x="72" y="245" fill="#a6adc8">"customer_name":</text> <text x="192" y="245" fill="#a6e3a1">"Acme Inc."</text><text x="262" y="245" fill="#cdd6f4">,</text>
+        <text x="72" y="265" fill="#a6adc8">"customer_email":</text> <text x="204" y="265" fill="#a6e3a1">"sarah@acme.com"</text><text x="320" y="265" fill="#cdd6f4">,</text>
+        <text x="72" y="285" fill="#a6adc8">"issued_at":</text> <text x="156" y="285" fill="#a6e3a1">"2026-06-14"</text><text x="234" y="285" fill="#cdd6f4">,</text>
+        <text x="72" y="305" fill="#a6adc8">"due_date":</text> <text x="150" y="305" fill="#a6e3a1">"2026-06-30"</text><text x="228" y="305" fill="#cdd6f4">,</text>
+        <text x="72" y="325" fill="#a6adc8">"items":</text> <text x="126" y="325" fill="#cdd6f4">[</text>
+        <text x="88" y="345" fill="#cdd6f4">{ </text><text x="104" y="345" fill="#a6adc8">"description":</text> <text x="204" y="345" fill="#a6e3a1">"Brand identity · 40h"</text><text x="360" y="345" fill="#cdd6f4">, </text><text x="374" y="345" fill="#a6adc8">"amount":</text> <text x="438" y="345" fill="#fab387">4800</text><text x="464" y="345" fill="#cdd6f4"> },</text>
+        <text x="88" y="365" fill="#cdd6f4">{ </text><text x="104" y="365" fill="#a6adc8">"description":</text> <text x="204" y="365" fill="#a6e3a1">"Landing page · 32h"</text><text x="350" y="365" fill="#cdd6f4">, </text><text x="364" y="365" fill="#a6adc8">"amount":</text> <text x="428" y="365" fill="#fab387">3840</text><text x="454" y="365" fill="#cdd6f4"> },</text>
+        <text x="88" y="385" fill="#cdd6f4">{ </text><text x="104" y="385" fill="#a6adc8">"description":</text> <text x="204" y="385" fill="#a6e3a1">"UI components · 24h"</text><text x="358" y="385" fill="#cdd6f4">, </text><text x="372" y="385" fill="#a6adc8">"amount":</text> <text x="436" y="385" fill="#fab387">2880</text><text x="462" y="385" fill="#cdd6f4"> }</text>
+        <text x="72" y="405" fill="#cdd6f4">],</text>
+        <text x="72" y="425" fill="#a6adc8">"brand_logo":</text> <text x="162" y="425" fill="#a6e3a1">"https://flow.studio/logo.svg"</text>
+        <text x="56" y="445" fill="#cdd6f4">},</text>
+        <text x="56" y="465" fill="#a6adc8">"format":</text> <text x="118" y="465" fill="#a6e3a1">"pdf"</text><text x="150" y="465" fill="#cdd6f4">,</text>
+        <text x="56" y="485" fill="#a6adc8">"async":</text> <text x="112" y="485" fill="#fab387">false</text>
+        <text x="40" y="505" fill="#cdd6f4">}</text>
+      </g>
+
+      <!-- Right: Response pane -->
+      <rect x="600" y="56" width="600" height="624" fill="#F5F4F2" stroke="#E7E5E4" stroke-width="1 0 0 0"/>
+      <rect x="600" y="56" width="600" height="40" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="0 0 1 0"/>
+      <text x="624" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#8A8A8A" font-weight="600" letter-spacing="1">RESPONSE</text>
+      <text x="820" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#059669" font-weight="600">200 OK</text>
+      <text x="880" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#8A8A8A">842ms</text>
+      <rect x="1110" y="64" width="70" height="24" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="1145" y="81" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1A1A" font-weight="500">Copy cURL</text>
+
+      <!-- JSON response -->
+      <rect x="624" y="110" width="552" height="200" rx="8" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <g font-family="JetBrains Mono, monospace" font-size="12">
+        <text x="640" y="135" fill="#1A1A1A">{</text>
+        <text x="656" y="155" fill="#8A8A8A">"render_id":</text> <text x="740" y="155" fill="#059669">"rnd_8f3c92a1..."</text><text x="864" y="155" fill="#1A1A1A">,</text>
+        <text x="656" y="175" fill="#8A8A8A">"url":</text> <text x="696" y="175" fill="#059669">"https://paperplane.dev/r/abc123.pdf"</text><text x="972" y="175" fill="#1A1A1A">,</text>
+        <text x="656" y="195" fill="#8A8A8A">"size_bytes":</text> <text x="746" y="195" fill="#d97706">42847</text><text x="778" y="195" fill="#1A1A1A">,</text>
+        <text x="656" y="215" fill="#8A8A8A">"duration_ms":</text> <text x="752" y="215" fill="#d97706">842</text><text x="776" y="215" fill="#1A1A1A">,</text>
+        <text x="656" y="235" fill="#8A8A8A">"expires_at":</text> <text x="746" y="235" fill="#059669">"2026-07-14T..."</text><text x="866" y="235" fill="#1A1A1A">,</text>
+        <text x="656" y="255" fill="#8A8A8A">"usage_remaining":</text> <text x="786" y="255" fill="#d97706">4,821</text>
+        <text x="640" y="275" fill="#1A1A1A">}</text>
+      </g>
+
+      <!-- PDF preview thumbnail -->
+      <text x="624" y="345" font-family="JetBrains Mono, monospace" font-size="11" fill="#8A8A8A" font-weight="600" letter-spacing="1">PREVIEW</text>
+      <rect x="624" y="360" width="380" height="280" rx="4" fill="#FFFFFF" filter="drop-shadow(0 4px 8px rgba(0,0,0,0.06))"/>
+      <g transform="translate(644, 380)">
+        <rect x="0" y="0" width="36" height="36" rx="5" fill="#1A1A1A"/>
+        <text x="18" y="26" text-anchor="middle" font-family="Iowan Old Style, serif" font-size="18" fill="#FFFFFF" font-style="italic">F</text>
+      </g>
+      <text x="984" y="398" text-anchor="end" font-family="Iowan Old Style, serif" font-size="14" fill="#1A1A1A">Invoice #2304</text>
+      <text x="984" y="414" text-anchor="end" font-family="Inter, sans-serif" font-size="8" fill="#8A8A8A">Due June 30, 2026</text>
+      <line x1="640" y1="430" x2="984" y2="430" stroke="#E7E5E4"/>
+      <text x="644" y="450" font-family="JetBrains Mono, monospace" font-size="7" fill="#8A8A8A">BILL TO</text>
+      <text x="644" y="465" font-family="Iowan Old Style, serif" font-size="11" fill="#1A1A1A">Acme Inc.</text>
+      <text x="644" y="478" font-family="Inter, sans-serif" font-size="8" fill="#525252">Sarah Chen · CEO</text>
+      <rect x="640" y="498" width="344" height="1" fill="#E7E5E4"/>
+      <text x="644" y="515" font-family="Inter, sans-serif" font-size="8" fill="#1A1A1A">Brand identity · 40h</text>
+      <text x="984" y="515" text-anchor="end" font-family="Iowan Old Style, serif" font-size="10" fill="#1A1A1A">$4,800</text>
+      <text x="644" y="528" font-family="Inter, sans-serif" font-size="8" fill="#1A1A1A">Landing page · 32h</text>
+      <text x="984" y="528" text-anchor="end" font-family="Iowan Old Style, serif" font-size="10" fill="#1A1A1A">$3,840</text>
+      <text x="644" y="541" font-family="Inter, sans-serif" font-size="8" fill="#1A1A1A">UI components · 24h</text>
+      <text x="984" y="541" text-anchor="end" font-family="Iowan Old Style, serif" font-size="10" fill="#1A1A1A">$2,880</text>
+      <rect x="640" y="555" width="344" height="1.5" fill="#1A1A1A"/>
+      <text x="644" y="580" font-family="JetBrains Mono, monospace" font-size="8" fill="#8A8A8A" font-weight="600">TOTAL DUE</text>
+      <text x="984" y="590" text-anchor="end" font-family="Iowan Old Style, Georgia, serif" font-size="22" fill="#1A1A1A">$11,520.00</text>
+
+      <!-- Download button -->
+      <rect x="1020" y="360" width="156" height="40" rx="8" fill="#1A1A1A"/>
+      <text x="1098" y="385" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" font-weight="600">↓ Download PDF</text>
+      <rect x="1020" y="412" width="156" height="40" rx="8" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="1098" y="437" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#1A1A1A" font-weight="500">Open in tab ↗</text>
+      <rect x="1020" y="464" width="156" height="40" rx="8" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="1098" y="489" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#4F46E5" font-weight="500">Copy Node SDK</text>
+      <rect x="1020" y="516" width="156" height="40" rx="8" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="1098" y="541" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#4F46E5" font-weight="500">Copy Python SDK</text>
+
+      <!-- Usage remaining badge -->
+      <rect x="1020" y="590" width="156" height="48" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+      <text x="1098" y="610" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#D97706" font-weight="600" letter-spacing="1">USAGE REMAINING</text>
+      <text x="1098" y="628" text-anchor="middle" font-family="Iowan Old Style, Georgia, serif" font-size="16" fill="#D97706">4,821 / 5,000</text>
+
+    </svg>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation">
+      <span class="marker">1</span>
+      <h4>Method + URL con env switcher</h4>
+      <p>Test / Production toggle. Template selector con versión pinned (<code>@v2</code>) para predictability.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">2</span>
+      <h4>JSON editor con validation</h4>
+      <p>Syntax highlight + schema validation inline. Error states cuando variables missing o types wrong.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">3</span>
+      <h4>Response real-time</h4>
+      <p>Status + latency + usage remaining + JSON response pretty-printed. Thumbnail PDF inline + Open in tab.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">4</span>
+      <h4>Copy Node/Python SDK</h4>
+      <p>One-click copy to integrate en tu codebase. DX: devs no quieren leer docs; quieren copy-paste.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== MOCKUP 4: USAGE ANALYTICS ====================================================== -->
+<section class="mockup-section">
+  <div class="heading">
+    <span class="num">04</span>
+    <h2>Usage analytics dashboard</h2>
+  </div>
+  <p class="caption">Cliente ve PDFs rendered this month, tier quota, top templates, error rate, avg latency. Para decision "upgrade tier".</p>
+
+  <div class="mockup-frame">
+    <div class="browser-chrome">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <div class="url">https://paperplane.dev/dashboard</div>
+    </div>
+    <svg viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="680" fill="#FAFAF9"/>
+
+      <!-- Sidebar -->
+      <rect x="0" y="0" width="220" height="680" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <g transform="translate(24, 28)">
+        <path d="M2 6 L20 0 L16 16 L10 12 L6 18 Z" fill="#4F46E5"/>
+        <text x="30" y="14" font-family="Iowan Old Style, Georgia, serif" font-size="18" fill="#1A1A1A">Paperplane</text>
+      </g>
+
+      <g transform="translate(24, 90)" font-family="Inter, sans-serif" font-size="13">
+        <rect x="-8" y="-4" width="172" height="32" rx="6" fill="#EEF2FF"/>
+        <text x="0" y="16" fill="#4F46E5" font-weight="600">📊 Dashboard</text>
+        <text x="0" y="56" fill="#525252">🎨 Templates</text>
+        <text x="0" y="96" fill="#525252">📜 Renders</text>
+        <text x="0" y="136" fill="#525252">🔑 API keys</text>
+        <text x="0" y="176" fill="#525252">🪝 Webhooks</text>
+        <text x="0" y="216" fill="#525252">👥 Team</text>
+        <text x="0" y="256" fill="#525252">💳 Billing</text>
+        <text x="0" y="296" fill="#525252">📖 Docs ↗</text>
+      </g>
+
+      <g transform="translate(24, 600)">
+        <rect x="0" y="0" width="172" height="58" rx="8" fill="#F5F4F2"/>
+        <circle cx="20" cy="29" r="14" fill="#4F46E5"/>
+        <text x="20" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700">DP</text>
+        <text x="44" y="26" font-family="Inter, sans-serif" font-size="13" fill="#1A1A1A" font-weight="600">Danilo P.</text>
+        <text x="44" y="42" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Starter · $49/mo</text>
+      </g>
+
+      <!-- Top header -->
+      <rect x="220" y="0" width="980" height="64" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="248" y="40" font-family="Iowan Old Style, Georgia, serif" font-size="24" fill="#1A1A1A">Dashboard</text>
+      <text x="248" y="56" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Your PDF rendering activity · June 2026</text>
+
+      <!-- Time range -->
+      <rect x="900" y="16" width="156" height="32" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="916" y="36" font-family="Inter, sans-serif" font-size="12" fill="#1A1A1A">Last 30 days ▾</text>
+
+      <!-- Upgrade CTA -->
+      <rect x="1070" y="16" width="110" height="32" rx="6" fill="#1A1A1A"/>
+      <text x="1125" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" font-weight="600">⚡ Upgrade</text>
+
+      <!-- KPI cards -->
+      <g transform="translate(248, 96)">
+        <!-- Card 1: PDFs rendered -->
+        <rect x="0" y="0" width="220" height="110" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A8A8A" font-weight="600" letter-spacing="1">PDFS RENDERED</text>
+        <text x="20" y="60" font-family="Iowan Old Style, Georgia, serif" font-size="32" fill="#1A1A1A">3,847</text>
+        <text x="20" y="80" font-family="Inter, sans-serif" font-size="11" fill="#059669">↑ 28% vs last month</text>
+        <rect x="20" y="90" width="180" height="6" rx="3" fill="#F5F4F2"/>
+        <rect x="20" y="90" width="140" height="6" rx="3" fill="#4F46E5"/>
+        <text x="20" y="106" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">77% of 5K quota</text>
+      </g>
+
+      <g transform="translate(480, 96)">
+        <!-- Card 2: Avg latency -->
+        <rect x="0" y="0" width="220" height="110" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A8A8A" font-weight="600" letter-spacing="1">AVG LATENCY</text>
+        <text x="20" y="60" font-family="Iowan Old Style, Georgia, serif" font-size="32" fill="#1A1A1A">847<tspan font-size="18" fill="#8A8A8A">ms</tspan></text>
+        <text x="20" y="80" font-family="Inter, sans-serif" font-size="11" fill="#059669">↓ 12ms vs last month</text>
+        <!-- Mini chart -->
+        <g transform="translate(20, 88)">
+          <polyline points="0,16 15,12 30,18 45,10 60,14 75,8 90,12 105,6 120,10 135,8 150,4 165,10 180,6" fill="none" stroke="#4F46E5" stroke-width="1.5"/>
+        </g>
+      </g>
+
+      <g transform="translate(712, 96)">
+        <!-- Card 3: Success rate -->
+        <rect x="0" y="0" width="220" height="110" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A8A8A" font-weight="600" letter-spacing="1">SUCCESS RATE</text>
+        <text x="20" y="60" font-family="Iowan Old Style, Georgia, serif" font-size="32" fill="#1A1A1A">99.94<tspan font-size="18" fill="#8A8A8A">%</tspan></text>
+        <text x="20" y="80" font-family="Inter, sans-serif" font-size="11" fill="#059669">2 errors this month</text>
+        <text x="20" y="98" font-family="Inter, sans-serif" font-size="11" fill="#4F46E5">View logs →</text>
+      </g>
+
+      <g transform="translate(944, 96)">
+        <!-- Card 4: This month spend -->
+        <rect x="0" y="0" width="220" height="110" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A8A8A" font-weight="600" letter-spacing="1">THIS MONTH</text>
+        <text x="20" y="60" font-family="Iowan Old Style, Georgia, serif" font-size="32" fill="#1A1A1A">$49.00</text>
+        <text x="20" y="80" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Starter plan</text>
+        <text x="20" y="98" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Next bill: Jul 14</text>
+      </g>
+
+      <!-- Chart section -->
+      <rect x="248" y="228" width="636" height="280" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="268" y="260" font-family="Inter, sans-serif" font-size="15" fill="#1A1A1A" font-weight="600">Renders over time</text>
+      <text x="268" y="278" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Daily PDF generation · last 30 days</text>
+
+      <!-- Chart -->
+      <g transform="translate(268, 320)">
+        <!-- Y axis -->
+        <text x="0" y="10" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">200</text>
+        <text x="0" y="50" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">150</text>
+        <text x="0" y="90" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">100</text>
+        <text x="0" y="130" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">50</text>
+        <text x="0" y="170" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">0</text>
+
+        <!-- Grid lines -->
+        <line x1="30" y1="6" x2="600" y2="6" stroke="#F5F4F2"/>
+        <line x1="30" y1="46" x2="600" y2="46" stroke="#F5F4F2"/>
+        <line x1="30" y1="86" x2="600" y2="86" stroke="#F5F4F2"/>
+        <line x1="30" y1="126" x2="600" y2="126" stroke="#F5F4F2"/>
+        <line x1="30" y1="166" x2="600" y2="166" stroke="#E7E5E4"/>
+
+        <!-- Area chart -->
+        <path d="M 30 140 L 50 130 L 70 120 L 90 125 L 110 110 L 130 100 L 150 105 L 170 90 L 190 85 L 210 80 L 230 75 L 250 90 L 270 70 L 290 65 L 310 60 L 330 75 L 350 50 L 370 55 L 390 45 L 410 40 L 430 55 L 450 35 L 470 30 L 490 40 L 510 25 L 530 30 L 550 20 L 570 25 L 590 15 L 600 20 L 600 166 L 30 166 Z"
+          fill="#4F46E5" opacity="0.12"/>
+        <path d="M 30 140 L 50 130 L 70 120 L 90 125 L 110 110 L 130 100 L 150 105 L 170 90 L 190 85 L 210 80 L 230 75 L 250 90 L 270 70 L 290 65 L 310 60 L 330 75 L 350 50 L 370 55 L 390 45 L 410 40 L 430 55 L 450 35 L 470 30 L 490 40 L 510 25 L 530 30 L 550 20 L 570 25 L 590 15 L 600 20"
+          fill="none" stroke="#4F46E5" stroke-width="2"/>
+
+        <!-- X axis -->
+        <line x1="30" y1="166" x2="600" y2="166" stroke="#E7E5E4"/>
+        <text x="30" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">May 15</text>
+        <text x="150" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">May 22</text>
+        <text x="270" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">May 29</text>
+        <text x="390" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">Jun 5</text>
+        <text x="510" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#8A8A8A">Jun 12</text>
+      </g>
+
+      <!-- Top templates -->
+      <rect x="908" y="228" width="268" height="280" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="928" y="260" font-family="Inter, sans-serif" font-size="15" fill="#1A1A1A" font-weight="600">Top templates</text>
+      <text x="928" y="278" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Most used this month</text>
+
+      <g transform="translate(928, 298)" font-family="Inter, sans-serif" font-size="12">
+        <g transform="translate(0, 0)">
+          <text x="0" y="14" fill="#1A1A1A" font-weight="500">Invoice Premium</text>
+          <text x="230" y="14" text-anchor="end" fill="#1A1A1A" font-weight="600">2,104</text>
+          <rect x="0" y="22" width="228" height="4" rx="2" fill="#F5F4F2"/>
+          <rect x="0" y="22" width="180" height="4" rx="2" fill="#4F46E5"/>
+        </g>
+        <g transform="translate(0, 40)">
+          <text x="0" y="14" fill="#1A1A1A" font-weight="500">Receipt Apple-style</text>
+          <text x="230" y="14" text-anchor="end" fill="#1A1A1A" font-weight="600">987</text>
+          <rect x="0" y="22" width="228" height="4" rx="2" fill="#F5F4F2"/>
+          <rect x="0" y="22" width="86" height="4" rx="2" fill="#4F46E5"/>
+        </g>
+        <g transform="translate(0, 80)">
+          <text x="0" y="14" fill="#1A1A1A" font-weight="500">Monthly statement</text>
+          <text x="230" y="14" text-anchor="end" fill="#1A1A1A" font-weight="600">534</text>
+          <rect x="0" y="22" width="228" height="4" rx="2" fill="#F5F4F2"/>
+          <rect x="0" y="22" width="46" height="4" rx="2" fill="#4F46E5"/>
+        </g>
+        <g transform="translate(0, 120)">
+          <text x="0" y="14" fill="#1A1A1A" font-weight="500">Contract consultor</text>
+          <text x="230" y="14" text-anchor="end" fill="#1A1A1A" font-weight="600">152</text>
+          <rect x="0" y="22" width="228" height="4" rx="2" fill="#F5F4F2"/>
+          <rect x="0" y="22" width="14" height="4" rx="2" fill="#4F46E5"/>
+        </g>
+        <g transform="translate(0, 160)">
+          <text x="0" y="14" fill="#1A1A1A" font-weight="500">Report analytics</text>
+          <text x="230" y="14" text-anchor="end" fill="#1A1A1A" font-weight="600">70</text>
+          <rect x="0" y="22" width="228" height="4" rx="2" fill="#F5F4F2"/>
+          <rect x="0" y="22" width="6" height="4" rx="2" fill="#4F46E5"/>
+        </g>
+      </g>
+
+      <!-- Upgrade suggestion bar -->
+      <rect x="248" y="528" width="928" height="90" rx="10" fill="#EEF2FF" stroke="#4F46E5"/>
+      <g transform="translate(272, 550)">
+        <circle cx="16" cy="16" r="16" fill="#4F46E5"/>
+        <text x="16" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#FFFFFF" font-weight="700">⚡</text>
+      </g>
+      <text x="324" y="562" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">You're at 77% of your Starter quota</text>
+      <text x="324" y="582" font-family="Inter, sans-serif" font-size="12" fill="#525252">At your current growth rate (+28%/mo), you'll hit 5K limit in ~18 days. Upgrade to Pro for 25K docs/mo.</text>
+      <text x="324" y="600" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Pro $149/mo · Or go annual $1,430/yr (save $258)</text>
+      <rect x="1050" y="558" width="108" height="34" rx="7" fill="#1A1A1A"/>
+      <text x="1104" y="580" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" font-weight="600">Upgrade to Pro</text>
+
+    </svg>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation">
+      <span class="marker">1</span>
+      <h4>4 KPI cards críticos</h4>
+      <p>PDFs rendered (con quota bar), avg latency, success rate, this month spend. Lo que dev necesita saber <strong>de un vistazo.</strong></p>
+    </div>
+    <div class="annotation">
+      <span class="marker">2</span>
+      <h4>Area chart daily</h4>
+      <p>Tendencia clara visual. Crecimiento exponencial o plateau visible en 2 segundos. Color accent consistente.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">3</span>
+      <h4>Top templates ranking</h4>
+      <p>Signal qué templates funcionan bien. Feedback loop: si template uso bajo → deprecar. Si alto → promover.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">4</span>
+      <h4>Upgrade suggestion contextual</h4>
+      <p>No es interstitial modal; es prompt natural "at your growth rate, you'll hit limit in ~18 days". Anti-surprise upgrade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== MOCKUP 5: PRICING PAGE ====================================================== -->
+<section class="mockup-section">
+  <div class="heading">
+    <span class="num">05</span>
+    <h2>Pricing page</h2>
+  </div>
+  <p class="caption">4 tiers visible + Enterprise linkout. Annual toggle + "Most Popular" badge. FAQ colapsable debajo.</p>
+
+  <div class="mockup-frame">
+    <div class="browser-chrome">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <div class="url">https://paperplane.dev/pricing</div>
+    </div>
+    <svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="720" fill="#FAFAF9"/>
+
+      <!-- Top nav -->
+      <rect x="0" y="0" width="1200" height="56" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <g transform="translate(40, 18)">
+        <path d="M2 6 L20 0 L16 16 L10 12 L6 18 Z" fill="#4F46E5"/>
+      </g>
+      <text x="70" y="36" font-family="Iowan Old Style, Georgia, serif" font-size="18" fill="#1A1A1A">Paperplane</text>
+
+      <!-- Hero -->
+      <text x="600" y="118" text-anchor="middle" font-family="Iowan Old Style, Georgia, serif" font-size="44" fill="#1A1A1A">Simple, usage-based.</text>
+      <text x="600" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" fill="#525252">No per-seat fees. No gotchas. Start free, upgrade when you ship.</text>
+
+      <!-- Toggle monthly/annual -->
+      <g transform="translate(480, 180)">
+        <rect x="0" y="0" width="240" height="38" rx="19" fill="#F5F4F2" stroke="#E7E5E4"/>
+        <rect x="4" y="4" width="116" height="30" rx="15" fill="#FFFFFF" filter="drop-shadow(0 1px 2px rgba(0,0,0,0.06))"/>
+        <text x="62" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1A1A" font-weight="600">Monthly</text>
+        <text x="178" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#525252">Annual</text>
+        <rect x="210" y="2" width="40" height="16" rx="8" fill="#059669"/>
+        <text x="230" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#FFFFFF" font-weight="700">-20%</text>
+      </g>
+
+      <!-- Pricing cards row -->
+      <g transform="translate(60, 250)">
+        <!-- FREE -->
+        <rect x="0" y="0" width="208" height="400" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="24" y="34" font-family="Iowan Old Style, Georgia, serif" font-size="20" fill="#1A1A1A">Free</text>
+        <text x="24" y="52" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Try before you integrate</text>
+        <text x="24" y="102" font-family="Iowan Old Style, Georgia, serif" font-size="40" fill="#1A1A1A">$0</text>
+        <text x="24" y="122" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">forever</text>
+        <rect x="24" y="150" width="160" height="36" rx="7" fill="#F5F4F2"/>
+        <text x="104" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#1A1A1A" font-weight="600">Start free</text>
+        <g font-family="Inter, sans-serif" font-size="12" fill="#525252">
+          <text x="24" y="215">✓ 50 PDFs/month</text>
+          <text x="24" y="240">✓ 2 basic templates</text>
+          <text x="24" y="265">✓ API access</text>
+          <text x="24" y="290">✓ 1 seat</text>
+          <text x="24" y="315">— "Made with Paperplane"</text>
+          <text x="24" y="331" font-size="10" fill="#8A8A8A">    footer in generated PDFs</text>
+          <text x="24" y="365">— Community support</text>
+        </g>
+      </g>
+
+      <!-- HOBBY -->
+      <g transform="translate(276, 250)">
+        <rect x="0" y="0" width="208" height="400" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="24" y="34" font-family="Iowan Old Style, Georgia, serif" font-size="20" fill="#1A1A1A">Hobby</text>
+        <text x="24" y="52" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Indie dev side-project</text>
+        <text x="24" y="102" font-family="Iowan Old Style, Georgia, serif" font-size="40" fill="#1A1A1A">$19</text>
+        <text x="74" y="102" font-family="Inter, sans-serif" font-size="14" fill="#8A8A8A">/mo</text>
+        <rect x="24" y="150" width="160" height="36" rx="7" fill="#FFFFFF" stroke="#1A1A1A"/>
+        <text x="104" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#1A1A1A" font-weight="600">Start trial</text>
+        <g font-family="Inter, sans-serif" font-size="12" fill="#525252">
+          <text x="24" y="215">✓ 500 PDFs/month</text>
+          <text x="24" y="240">✓ 3 templates</text>
+          <text x="24" y="265">✓ Basic support</text>
+          <text x="24" y="290">✓ 1 seat</text>
+          <text x="24" y="315">✓ No footer branding</text>
+          <text x="24" y="340">✓ API keys + rate limits</text>
+          <text x="24" y="365">✓ Basic webhooks</text>
+        </g>
+      </g>
+
+      <!-- STARTER - Most Popular -->
+      <g transform="translate(492, 240)">
+        <rect x="0" y="0" width="216" height="420" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+        <rect x="62" y="-10" width="92" height="22" rx="11" fill="#4F46E5"/>
+        <text x="108" y="6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#FFFFFF" font-weight="700" letter-spacing="1">MOST POPULAR</text>
+        <text x="24" y="44" font-family="Iowan Old Style, Georgia, serif" font-size="22" fill="#1A1A1A">Starter</text>
+        <text x="24" y="62" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Small SaaS shipping to prod</text>
+        <text x="24" y="114" font-family="Iowan Old Style, Georgia, serif" font-size="44" fill="#1A1A1A">$49</text>
+        <text x="86" y="114" font-family="Inter, sans-serif" font-size="14" fill="#8A8A8A">/mo</text>
+        <rect x="24" y="160" width="168" height="40" rx="7" fill="#1A1A1A"/>
+        <text x="108" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF" font-weight="600">Start trial →</text>
+        <g font-family="Inter, sans-serif" font-size="12" fill="#1A1A1A">
+          <text x="24" y="235">✓ <tspan font-weight="600">5,000 PDFs/month</tspan></text>
+          <text x="24" y="260" fill="#525252">✓ All 30 templates</text>
+          <text x="24" y="285" fill="#525252">✓ Live preview editor</text>
+          <text x="24" y="310" fill="#525252">✓ Team 2-3 seats</text>
+          <text x="24" y="335" fill="#525252">✓ Webhooks + async</text>
+          <text x="24" y="360" fill="#525252">✓ Email support &lt; 12h</text>
+          <text x="24" y="385" fill="#525252">✓ Overage $0.008/doc</text>
+        </g>
+      </g>
+
+      <!-- PRO -->
+      <g transform="translate(716, 250)">
+        <rect x="0" y="0" width="208" height="400" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="24" y="34" font-family="Iowan Old Style, Georgia, serif" font-size="20" fill="#1A1A1A">Pro</text>
+        <text x="24" y="52" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Growing SaaS</text>
+        <text x="24" y="102" font-family="Iowan Old Style, Georgia, serif" font-size="40" fill="#1A1A1A">$149</text>
+        <text x="94" y="102" font-family="Inter, sans-serif" font-size="14" fill="#8A8A8A">/mo</text>
+        <rect x="24" y="150" width="160" height="36" rx="7" fill="#FFFFFF" stroke="#1A1A1A"/>
+        <text x="104" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#1A1A1A" font-weight="600">Start trial</text>
+        <g font-family="Inter, sans-serif" font-size="12" fill="#525252">
+          <text x="24" y="215">✓ 25,000 PDFs/month</text>
+          <text x="24" y="240">✓ Custom template editor</text>
+          <text x="24" y="265">✓ Team 5 seats</text>
+          <text x="24" y="290">✓ Advanced webhooks</text>
+          <text x="24" y="315">✓ Analytics dashboard</text>
+          <text x="24" y="340">✓ API keys scoped</text>
+          <text x="24" y="365">✓ Priority support &lt; 4h</text>
+        </g>
+      </g>
+
+      <!-- SCALE -->
+      <g transform="translate(932, 250)">
+        <rect x="0" y="0" width="208" height="400" rx="12" fill="#1A1A1A"/>
+        <text x="24" y="34" font-family="Iowan Old Style, Georgia, serif" font-size="20" fill="#FFFFFF">Scale</text>
+        <text x="24" y="52" font-family="Inter, sans-serif" font-size="12" fill="#A8A7A3">Mid-market SaaS</text>
+        <text x="24" y="102" font-family="Iowan Old Style, Georgia, serif" font-size="40" fill="#FFFFFF">$399</text>
+        <text x="94" y="102" font-family="Inter, sans-serif" font-size="14" fill="#A8A7A3">/mo</text>
+        <rect x="24" y="150" width="160" height="36" rx="7" fill="#FFFFFF"/>
+        <text x="104" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#1A1A1A" font-weight="600">Start trial</text>
+        <g font-family="Inter, sans-serif" font-size="12" fill="#E8E6E3">
+          <text x="24" y="215">✓ 100,000 PDFs/month</text>
+          <text x="24" y="240">✓ Team 10 seats</text>
+          <text x="24" y="265">✓ SLA 99.9%</text>
+          <text x="24" y="290">✓ Priority support &lt; 1h</text>
+          <text x="24" y="315">✓ Dedicated Slack Connect</text>
+          <text x="24" y="340">✓ Volume discounts</text>
+          <text x="24" y="365">✓ SOC 2 evidence pack</text>
+        </g>
+      </g>
+
+      <!-- Enterprise linkout -->
+      <text x="600" y="690" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#525252">
+        Need more? <tspan fill="#4F46E5" font-weight="600">Contact sales for Enterprise →</tspan> (SSO · Dedicated infra · EU region · SOC 2 Type 2 · 500K+ docs)
+      </text>
+    </svg>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation">
+      <span class="marker">1</span>
+      <h4>Tipografía editorial pricing</h4>
+      <p>Prices en Serif (Iowan Old Style) para "design story" consistency. Sans en features para legibilidad.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">2</span>
+      <h4>Annual toggle con -20% badge</h4>
+      <p>Push agresivo de annual (verdad meta #1 del ejercicio). Badge visible, no escondido.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">3</span>
+      <h4>Starter "Most Popular"</h4>
+      <p>Anchor psicológico. Tier levantado 10px + border accent + CTA dark filled. Conversión target 40-50% a este tier.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">4</span>
+      <h4>Scale tier con fondo oscuro</h4>
+      <p>Diferencia visual "enterprise-feel" sin decir "contact sales" que mata conversión. Precio público. Mid-market feels seen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== MOCKUP 6: TEMPLATE GALLERY ====================================================== -->
+<section class="mockup-section">
+  <div class="heading">
+    <span class="num">06</span>
+    <h2>Template gallery</h2>
+  </div>
+  <p class="caption">Browse 30 templates curados. Filtros por tipo + tag. Preview inline + "Use template" + "Clone to customize".</p>
+
+  <div class="mockup-frame">
+    <div class="browser-chrome">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <div class="url">https://paperplane.dev/templates</div>
+    </div>
+    <svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="720" fill="#FAFAF9"/>
+
+      <!-- Top nav simple -->
+      <rect x="0" y="0" width="1200" height="56" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <g transform="translate(40, 18)">
+        <path d="M2 6 L20 0 L16 16 L10 12 L6 18 Z" fill="#4F46E5"/>
+      </g>
+      <text x="70" y="36" font-family="Iowan Old Style, Georgia, serif" font-size="18" fill="#1A1A1A">Paperplane</text>
+
+      <!-- Page header -->
+      <text x="40" y="110" font-family="Iowan Old Style, Georgia, serif" font-size="36" fill="#1A1A1A">Template gallery</text>
+      <text x="40" y="138" font-family="Inter, sans-serif" font-size="15" fill="#525252">30 templates curated by a designer. Clone, customize, ship.</text>
+
+      <!-- Filter pills -->
+      <g transform="translate(40, 170)" font-family="Inter, sans-serif" font-size="12">
+        <rect x="0" y="0" width="60" height="28" rx="14" fill="#1A1A1A"/>
+        <text x="30" y="18" text-anchor="middle" fill="#FFFFFF" font-weight="600">All (30)</text>
+        <rect x="72" y="0" width="86" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="115" y="18" text-anchor="middle" fill="#1A1A1A">Invoices (8)</text>
+        <rect x="170" y="0" width="82" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="211" y="18" text-anchor="middle" fill="#1A1A1A">Receipts (5)</text>
+        <rect x="264" y="0" width="86" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="307" y="18" text-anchor="middle" fill="#1A1A1A">Contracts (6)</text>
+        <rect x="362" y="0" width="78" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="401" y="18" text-anchor="middle" fill="#1A1A1A">Reports (4)</text>
+        <rect x="452" y="0" width="78" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="491" y="18" text-anchor="middle" fill="#1A1A1A">Tickets (3)</text>
+        <rect x="542" y="0" width="100" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="592" y="18" text-anchor="middle" fill="#1A1A1A">Certificates (4)</text>
+
+        <!-- Search -->
+        <rect x="1020" y="-2" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="1036" y="18" fill="#8A8A8A">🔍</text>
+        <text x="1056" y="18" fill="#8A8A8A">Search templates...</text>
+      </g>
+
+      <!-- Template grid 3x3 -->
+      <g transform="translate(40, 230)">
+
+        <!-- Row 1 -->
+        <g transform="translate(0, 0)">
+          <rect x="0" y="0" width="360" height="220" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+          <!-- Preview area -->
+          <rect x="0" y="0" width="360" height="160" rx="10 10 0 0" fill="#F5F4F2"/>
+          <!-- Invoice mini -->
+          <rect x="60" y="20" width="240" height="130" rx="4" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.06))"/>
+          <rect x="72" y="30" width="28" height="14" rx="2" fill="#1A1A1A"/>
+          <text x="282" y="42" text-anchor="end" font-family="Iowan Old Style, serif" font-size="10" fill="#1A1A1A">Invoice #2304</text>
+          <line x1="72" y1="55" x2="288" y2="55" stroke="#E7E5E4"/>
+          <text x="72" y="66" font-family="JetBrains Mono, monospace" font-size="5" fill="#8A8A8A">BILL TO</text>
+          <text x="72" y="75" font-family="Iowan Old Style, serif" font-size="9" fill="#1A1A1A">Acme Inc.</text>
+          <line x1="72" y1="86" x2="288" y2="86" stroke="#E7E5E4"/>
+          <text x="72" y="97" font-family="Inter, sans-serif" font-size="6" fill="#1A1A1A">Brand identity</text>
+          <text x="288" y="97" text-anchor="end" font-family="Iowan Old Style, serif" font-size="7" fill="#1A1A1A">$4,800</text>
+          <text x="72" y="108" font-family="Inter, sans-serif" font-size="6" fill="#1A1A1A">Landing page</text>
+          <text x="288" y="108" text-anchor="end" font-family="Iowan Old Style, serif" font-size="7" fill="#1A1A1A">$3,840</text>
+          <line x1="72" y1="118" x2="288" y2="118" stroke="#1A1A1A"/>
+          <text x="72" y="134" font-family="JetBrains Mono, monospace" font-size="6" fill="#8A8A8A" font-weight="600">TOTAL</text>
+          <text x="288" y="138" text-anchor="end" font-family="Iowan Old Style, serif" font-size="13" fill="#1A1A1A">$11,520</text>
+          <!-- Card body -->
+          <text x="16" y="184" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Invoice Premium</text>
+          <text x="16" y="200" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Editorial serif · 3 variants · 6 variables</text>
+          <rect x="260" y="178" width="88" height="26" rx="6" fill="#1A1A1A"/>
+          <text x="304" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#FFFFFF" font-weight="600">Use →</text>
+        </g>
+
+        <g transform="translate(380, 0)">
+          <rect x="0" y="0" width="360" height="220" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+          <rect x="0" y="0" width="360" height="160" rx="10 10 0 0" fill="#F5F4F2"/>
+          <!-- Receipt Apple -->
+          <rect x="110" y="20" width="140" height="130" rx="4" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.06))"/>
+          <text x="180" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" fill="#8A8A8A" font-weight="600" letter-spacing="1.5">YOUR RECEIPT</text>
+          <text x="180" y="78" text-anchor="middle" font-family="Iowan Old Style, serif" font-size="18" fill="#1A1A1A">$49.00</text>
+          <text x="180" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" fill="#8A8A8A">June 14, 2026</text>
+          <line x1="120" y1="105" x2="240" y2="105" stroke="#E7E5E4"/>
+          <text x="120" y="118" font-family="Inter, sans-serif" font-size="6" fill="#1A1A1A">Paperplane Starter</text>
+          <text x="240" y="118" text-anchor="end" font-family="Inter, sans-serif" font-size="6" fill="#1A1A1A">$49.00</text>
+          <rect x="120" y="130" width="120" height="12" rx="2" fill="#0A0A0A"/>
+          <text x="180" y="139" text-anchor="middle" font-family="Inter, sans-serif" font-size="6" fill="#FFFFFF" font-weight="700">Paid with ·•·• 4242</text>
+          <text x="16" y="184" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Receipt Apple-style</text>
+          <text x="16" y="200" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Minimal · centered · 4 variables</text>
+          <rect x="260" y="178" width="88" height="26" rx="6" fill="#FFFFFF" stroke="#1A1A1A"/>
+          <text x="304" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1A1A" font-weight="600">Use →</text>
+        </g>
+
+        <g transform="translate(760, 0)">
+          <rect x="0" y="0" width="360" height="220" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+          <rect x="0" y="0" width="360" height="160" rx="10 10 0 0" fill="#F5F4F2"/>
+          <!-- Contract -->
+          <rect x="60" y="20" width="240" height="130" rx="4" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.06))"/>
+          <text x="180" y="42" text-anchor="middle" font-family="Iowan Old Style, serif" font-size="11" fill="#1A1A1A">Consulting Agreement</text>
+          <line x1="72" y1="50" x2="288" y2="50" stroke="#E7E5E4"/>
+          <rect x="72" y="60" width="216" height="30" rx="2" fill="#F0F9FF"/>
+          <text x="80" y="72" font-family="Inter, sans-serif" font-size="6" fill="#0369a1" font-weight="600">PARTIES</text>
+          <text x="80" y="82" font-family="Inter, sans-serif" font-size="6" fill="#1A1A1A">Danilo P. &amp; Acme Inc.</text>
+          <text x="72" y="102" font-family="Inter, sans-serif" font-size="5" fill="#525252">1. Scope of services...</text>
+          <text x="72" y="110" font-family="Inter, sans-serif" font-size="5" fill="#525252">2. Compensation terms...</text>
+          <text x="72" y="118" font-family="Inter, sans-serif" font-size="5" fill="#525252">3. Timeline...</text>
+          <rect x="72" y="128" width="60" height="10" rx="2" fill="#0369a1"/>
+          <text x="102" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="6" fill="#FFFFFF" font-weight="700">Sign</text>
+          <text x="16" y="184" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Contract Consultor</text>
+          <text x="16" y="200" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Legal-style · 8 variables</text>
+          <rect x="260" y="178" width="88" height="26" rx="6" fill="#FFFFFF" stroke="#1A1A1A"/>
+          <text x="304" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1A1A" font-weight="600">Use →</text>
+        </g>
+
+        <!-- Row 2 -->
+        <g transform="translate(0, 240)">
+          <rect x="0" y="0" width="360" height="220" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+          <rect x="0" y="0" width="360" height="160" rx="10 10 0 0" fill="#F5F4F2"/>
+          <rect x="60" y="20" width="240" height="130" rx="4" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.06))"/>
+          <text x="72" y="38" font-family="Iowan Old Style, serif" font-size="10" fill="#1A1A1A">Monthly Report · June</text>
+          <!-- Chart -->
+          <rect x="72" y="52" width="14" height="30" fill="#4F46E5" opacity="0.3"/>
+          <rect x="94" y="44" width="14" height="38" fill="#4F46E5" opacity="0.5"/>
+          <rect x="116" y="56" width="14" height="26" fill="#4F46E5" opacity="0.7"/>
+          <rect x="138" y="38" width="14" height="44" fill="#4F46E5"/>
+          <rect x="160" y="48" width="14" height="34" fill="#4F46E5" opacity="0.9"/>
+          <rect x="182" y="50" width="14" height="32" fill="#4F46E5" opacity="0.7"/>
+          <rect x="204" y="42" width="14" height="40" fill="#4F46E5" opacity="0.8"/>
+          <rect x="226" y="44" width="14" height="38" fill="#4F46E5"/>
+          <rect x="248" y="52" width="14" height="30" fill="#4F46E5" opacity="0.6"/>
+          <rect x="270" y="46" width="14" height="36" fill="#4F46E5" opacity="0.8"/>
+          <!-- Table -->
+          <line x1="72" y1="100" x2="288" y2="100" stroke="#E7E5E4"/>
+          <text x="72" y="112" font-family="Inter, sans-serif" font-size="5" fill="#8A8A8A">METRIC</text>
+          <text x="288" y="112" text-anchor="end" font-family="Inter, sans-serif" font-size="5" fill="#8A8A8A">VALUE</text>
+          <text x="72" y="124" font-family="Inter, sans-serif" font-size="6" fill="#1A1A1A">Total revenue</text>
+          <text x="288" y="124" text-anchor="end" font-family="Iowan Old Style, serif" font-size="7" fill="#1A1A1A">$48,320</text>
+          <text x="72" y="135" font-family="Inter, sans-serif" font-size="6" fill="#1A1A1A">New customers</text>
+          <text x="288" y="135" text-anchor="end" font-family="Iowan Old Style, serif" font-size="7" fill="#1A1A1A">+142</text>
+          <text x="72" y="146" font-family="Inter, sans-serif" font-size="6" fill="#1A1A1A">Churn</text>
+          <text x="288" y="146" text-anchor="end" font-family="Iowan Old Style, serif" font-size="7" fill="#1A1A1A">3.2%</text>
+          <text x="16" y="184" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Report Analytics</text>
+          <text x="16" y="200" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Charts embedded · 12 variables</text>
+          <rect x="260" y="178" width="88" height="26" rx="6" fill="#FFFFFF" stroke="#1A1A1A"/>
+          <text x="304" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1A1A" font-weight="600">Use →</text>
+        </g>
+
+        <g transform="translate(380, 240)">
+          <rect x="0" y="0" width="360" height="220" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+          <rect x="0" y="0" width="360" height="160" rx="10 10 0 0" fill="#F5F4F2"/>
+          <!-- Event ticket -->
+          <rect x="40" y="25" width="280" height="120" rx="4" fill="#ECFDF5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.06))"/>
+          <text x="55" y="50" font-family="JetBrains Mono, monospace" font-size="6" fill="#059669" font-weight="600" letter-spacing="1.5">EVENT · JUNE 28, 2026</text>
+          <text x="55" y="70" font-family="Iowan Old Style, serif" font-size="14" fill="#059669">Paperplane Launch</text>
+          <text x="55" y="82" font-family="Inter, sans-serif" font-size="8" fill="#059669">The Independent · Brooklyn, NY</text>
+          <line x1="55" y1="95" x2="305" y2="95" stroke="#059669" stroke-dasharray="2 2"/>
+          <text x="55" y="110" font-family="JetBrains Mono, monospace" font-size="5" fill="#8A8A8A">GUEST</text>
+          <text x="55" y="120" font-family="Inter, sans-serif" font-size="7" fill="#1A1A1A" font-weight="600">Sarah Chen</text>
+          <rect x="250" y="102" width="55" height="30" rx="2" fill="#0a0a0a"/>
+          <text x="277" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#FFFFFF" font-weight="700">≡ ≡ ≡</text>
+          <text x="16" y="184" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Event Ticket</text>
+          <text x="16" y="200" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">QR code · 7 variables</text>
+          <rect x="260" y="178" width="88" height="26" rx="6" fill="#FFFFFF" stroke="#1A1A1A"/>
+          <text x="304" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1A1A" font-weight="600">Use →</text>
+        </g>
+
+        <g transform="translate(760, 240)">
+          <rect x="0" y="0" width="360" height="220" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+          <rect x="0" y="0" width="360" height="160" rx="10 10 0 0" fill="#F5F4F2"/>
+          <!-- Certificate -->
+          <rect x="60" y="20" width="240" height="130" rx="4" fill="#FFFEF8" stroke="#CFAA2C" stroke-width="2" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.06))"/>
+          <text x="180" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#CFAA2C" font-weight="600" letter-spacing="2">CERTIFICATE</text>
+          <text x="180" y="70" text-anchor="middle" font-family="Iowan Old Style, serif" font-size="14" fill="#1A1A1A" font-style="italic">Sarah Chen</text>
+          <text x="180" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="6" fill="#525252">has successfully completed</text>
+          <text x="180" y="100" text-anchor="middle" font-family="Iowan Old Style, serif" font-size="9" fill="#1A1A1A">Advanced React Patterns</text>
+          <line x1="100" y1="118" x2="260" y2="118" stroke="#CFAA2C"/>
+          <text x="100" y="130" font-family="Inter, sans-serif" font-size="5" fill="#525252">Issued June 14, 2026</text>
+          <text x="260" y="130" text-anchor="end" font-family="Inter, sans-serif" font-size="5" fill="#525252">D. Paredes</text>
+          <text x="100" y="140" font-family="Inter, sans-serif" font-size="5" fill="#8A8A8A">Cert #2304</text>
+          <text x="16" y="184" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Certificate</text>
+          <text x="16" y="200" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Gold foil · 5 variables</text>
+          <rect x="260" y="178" width="88" height="26" rx="6" fill="#FFFFFF" stroke="#1A1A1A"/>
+          <text x="304" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1A1A" font-weight="600">Use →</text>
+        </g>
+
+      </g>
+
+      <text x="600" y="705" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#8A8A8A">
+        Showing 6 of 30 · <tspan fill="#4F46E5" font-weight="600">Load more →</tspan>
+      </text>
+
+    </svg>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation">
+      <span class="marker">1</span>
+      <h4>Filtros horizontales con conteo</h4>
+      <p>"All (30)", "Invoices (8)", etc. — cliente ve TAM de cada categoría antes de filtrar. Reduce friction.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">2</span>
+      <h4>Preview visible + accurate</h4>
+      <p>No wireframes placeholder. Thumbnail del PDF real. Dev toma decisión de "se ve bonito" en 3 segundos.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">3</span>
+      <h4>Metadata compact</h4>
+      <p>"Editorial serif · 3 variants · 6 variables" dice todo. Dev sabe si matchea su use case.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">4</span>
+      <h4>CTA "Use →" immediate</h4>
+      <p>Un click = clonar template a su workspace + abrir editor. Time to first PDF target &lt;10 min.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== MOCKUP 7: ONBOARDING ====================================================== -->
+<section class="mockup-section">
+  <div class="heading">
+    <span class="num">07</span>
+    <h2>Onboarding (step 2 de 3)</h2>
+  </div>
+  <p class="caption">3 pasos, 90 segundos target. Step 1 workspace name. Step 2 "what do you build" (affinity). Step 3 "pick your first template" (3 suggested based on step 2).</p>
+
+  <div class="mockup-frame">
+    <div class="browser-chrome">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <div class="url">https://paperplane.dev/onboarding</div>
+    </div>
+    <svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="720" fill="#FAFAF9"/>
+
+      <!-- Progress header -->
+      <rect x="0" y="0" width="1200" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <g transform="translate(40, 24)">
+        <path d="M2 6 L20 0 L16 16 L10 12 L6 18 Z" fill="#4F46E5"/>
+        <text x="30" y="14" font-family="Iowan Old Style, Georgia, serif" font-size="18" fill="#1A1A1A">Paperplane</text>
+      </g>
+
+      <!-- Progress pills -->
+      <g transform="translate(480, 28)">
+        <rect x="0" y="0" width="220" height="12" rx="6" fill="#F5F4F2"/>
+        <rect x="0" y="0" width="146" height="12" rx="6" fill="#4F46E5"/>
+        <text x="110" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#525252" font-weight="600" letter-spacing="0.5">STEP 2 OF 3 · 66%</text>
+      </g>
+
+      <text x="1160" y="40" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A">Skip →</text>
+
+      <!-- Main card -->
+      <rect x="280" y="130" width="640" height="480" rx="14" fill="#FFFFFF" stroke="#E7E5E4" filter="drop-shadow(0 4px 12px rgba(0,0,0,0.04))"/>
+
+      <text x="600" y="190" text-anchor="middle" font-family="Iowan Old Style, Georgia, serif" font-size="32" fill="#1A1A1A">What do you build?</text>
+      <text x="600" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#525252">We'll suggest templates that match your use case. Pick one.</text>
+
+      <!-- Options grid -->
+      <g transform="translate(320, 260)">
+        <!-- Option 1 -->
+        <rect x="0" y="0" width="180" height="100" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+        <text x="90" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="28">📄</text>
+        <text x="90" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Invoices</text>
+        <text x="90" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Bill customers</text>
+        <circle cx="163" cy="17" r="8" fill="#4F46E5"/>
+        <text x="163" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700">✓</text>
+      </g>
+
+      <g transform="translate(520, 260)">
+        <rect x="0" y="0" width="180" height="100" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="90" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="28">🧾</text>
+        <text x="90" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Receipts</text>
+        <text x="90" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Payment confirmations</text>
+      </g>
+
+      <g transform="translate(720, 260)">
+        <rect x="0" y="0" width="180" height="100" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="90" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="28">📜</text>
+        <text x="90" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Contracts</text>
+        <text x="90" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Legal docs &amp; signatures</text>
+      </g>
+
+      <g transform="translate(320, 380)">
+        <rect x="0" y="0" width="180" height="100" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="90" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="28">📊</text>
+        <text x="90" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Reports</text>
+        <text x="90" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Analytics &amp; statements</text>
+      </g>
+
+      <g transform="translate(520, 380)">
+        <rect x="0" y="0" width="180" height="100" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="90" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="28">🎟️</text>
+        <text x="90" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Tickets</text>
+        <text x="90" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Events &amp; bookings</text>
+      </g>
+
+      <g transform="translate(720, 380)">
+        <rect x="0" y="0" width="180" height="100" rx="10" fill="#FFFFFF" stroke="#E7E5E4"/>
+        <text x="90" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="28">🏅</text>
+        <text x="90" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1A1A1A" font-weight="600">Certificates</text>
+        <text x="90" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8A8A8A">Diplomas &amp; credentials</text>
+      </g>
+
+      <!-- Footer actions -->
+      <rect x="280" y="550" width="640" height="1" fill="#E7E5E4"/>
+      <rect x="340" y="570" width="100" height="38" rx="7" fill="#FFFFFF" stroke="#E7E5E4"/>
+      <text x="390" y="593" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1A1A" font-weight="500">← Back</text>
+
+      <rect x="820" y="570" width="100" height="38" rx="7" fill="#1A1A1A"/>
+      <text x="870" y="593" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF" font-weight="600">Next →</text>
+
+      <!-- Footer tip -->
+      <text x="600" y="660" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#8A8A8A" font-style="italic">
+        You can always browse all 30 templates later from the gallery.
+      </text>
+
+    </svg>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation">
+      <span class="marker">1</span>
+      <h4>Progress bar con porcentaje</h4>
+      <p>"STEP 2 OF 3 · 66%" — cliente sabe exactamente cuánto falta. Reduce abandon rate en mid-onboarding.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">2</span>
+      <h4>6 opciones visuales grandes</h4>
+      <p>Emoji + label + one-line description. Cliente selecciona en 2 segundos. Selection state claro (border accent + check).</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">3</span>
+      <h4>Skip → visible pero discreto</h4>
+      <p>No forzar onboarding. Power users pueden saltar. Skip rate &lt;10% es señal de onboarding bien diseñado.</p>
+    </div>
+    <div class="annotation">
+      <span class="marker">4</span>
+      <h4>Disclaimer no ansiógeno</h4>
+      <p>"You can always browse all 30 templates later" elimina paralysis by analysis. Cliente tiene permiso de no saber.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== PALETTE + TYPOGRAPHY ====================================================== -->
+<section class="palette-section">
+  <h2>Paleta propuesta</h2>
+  <p style="color:var(--ink-2); font-size:15px; max-width:720px;">Combina neutrals cálidos (fondo bone/sand) con acento indigo moderno + tinta profunda. Balance entre "editorial" (warm tones) y "tech-first" (cool indigo). Good/warn/bad siguen convenciones.</p>
+
+  <div class="palette-grid">
+    <div class="palette-swatch">
+      <div class="color" style="background:#1A1A1A;"><span class="name">Ink Primary</span></div>
+      <div class="hex">#1A1A1A</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#525252;"><span class="name">Ink Secondary</span></div>
+      <div class="hex">#525252</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#8A8A8A;"><span class="name">Ink Tertiary</span></div>
+      <div class="hex">#8A8A8A</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#FAFAF9;"><span class="name" style="color:#1A1A1A;">Background</span></div>
+      <div class="hex">#FAFAF9</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#F5F4F2;"><span class="name" style="color:#1A1A1A;">Surface 2</span></div>
+      <div class="hex">#F5F4F2</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#E7E5E4;"><span class="name" style="color:#1A1A1A;">Line</span></div>
+      <div class="hex">#E7E5E4</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#4F46E5;"><span class="name">Accent Indigo</span></div>
+      <div class="hex">#4F46E5</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#EEF2FF;"><span class="name" style="color:#3730a3;">Accent Soft</span></div>
+      <div class="hex">#EEF2FF</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#059669;"><span class="name">Good</span></div>
+      <div class="hex">#059669</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#D97706;"><span class="name">Warn</span></div>
+      <div class="hex">#D97706</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="color" style="background:#DC2626;"><span class="name">Bad</span></div>
+      <div class="hex">#DC2626</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:48px;">Tipografía propuesta</h2>
+  <p style="color:var(--ink-2); font-size:15px; max-width:720px;">Combo "editorial warm + tech accurate": serif (Iowan Old Style / New York / Georgia) para headers y numbers + Inter para body + JetBrains Mono para labels discretos y código.</p>
+
+  <div class="typography-block">
+    <div class="typo-card">
+      <div class="label">Headers · Serif</div>
+      <div class="sample typo-serif">React Email,<br>but for PDFs.</div>
+      <p style="color:var(--ink-3); font-size:12px; margin-top:14px;">Iowan Old Style / New York / Georgia fallback · Italic for emphasis · Tracking -0.5 to -0.8</p>
+    </div>
+    <div class="typo-card">
+      <div class="label">Body · Sans</div>
+      <div class="sample typo-sans">Generate perfect PDFs in 90 milliseconds. React components. Tailwind styling. Curated by a designer.</div>
+      <p style="color:var(--ink-3); font-size:12px; margin-top:14px;">Inter · 16px body / 14px UI / 12px caption · line-height 1.55</p>
+    </div>
+    <div class="typo-card">
+      <div class="label">Code · Mono</div>
+      <div class="sample"><span class="typo-mono">const pdf = await paperplane.render({...})</span></div>
+      <p style="color:var(--ink-3); font-size:12px; margin-top:14px;">JetBrains Mono / SF Mono / Menlo · 13px code blocks · Used for API endpoints, variables, values</p>
+    </div>
+    <div class="typo-card">
+      <div class="label">Labels · Mono uppercase</div>
+      <div class="sample"><span style="font-family:var(--mono); font-size:11px; letter-spacing:1.5px; font-weight:600; color:var(--ink-3);">PDFS RENDERED · LAST 30 DAYS</span></div>
+      <p style="color:var(--ink-3); font-size:12px; margin-top:14px;">JetBrains Mono 11px · letter-spacing 1.5px · font-weight 600 · text-transform uppercase</p>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note">
+  <p><strong>Fin de los mockups visuales.</strong> 7 pantallas clave del producto Paperplane (#1 final V10).</p>
+  <p>Ver también:</p>
+  <ul>
+    <li><code>vuelta-10-definitivo.md</code> — documento maestro 14K palabras.</li>
+    <li><code>vuelta-10-definitivo.html</code> — compañero visual humano del master.</li>
+    <li><code>vuelta-10-deep-dive.md</code> — deep dive técnico/económico de Paperplane (7K palabras).</li>
+  </ul>
+  <p style="margin-top:16px; font-style:italic;">Los mockups están pensados para que tú, como UX designer, los uses como base para iterar el diseño real en Figma durante Day 0-2 del plan 12 días. El scope visual debe ser mejor que esto: estos mockups son apenas un punto de partida.</p>
+</div>
+
+</div>
+</body>
+</html>

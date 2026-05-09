@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockups — Proposal & Scope AI (Roll)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: #f5f5f7;
+  color: #1a1a1a;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+.container { max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; color: #0a0a0a; }
+h2 { font-size: 1.75rem; font-weight: 600; margin: 60px 0 20px; padding-bottom: 10px; border-bottom: 2px solid #e5e5e7; color: #1a1a1a; }
+h3 { font-size: 1.25rem; font-weight: 600; margin: 30px 0 10px; color: #2a2a2a; }
+p.lead { font-size: 1.1rem; color: #555; max-width: 800px; margin-bottom: 40px; }
+p { margin-bottom: 12px; }
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 20px 0 40px;
+}
+.swatch {
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 500;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.swatch span { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; opacity: 0.9; }
+.mockup-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.08);
+  border: 1px solid #e5e5e7;
+}
+.mockup-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.mockup-badge {
+  background: #eef0fe;
+  color: #4338ca;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.mockup-description {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+.annotations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 16px;
+  background: #fafafb;
+  border-radius: 10px;
+}
+.annotation {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  color: #444;
+}
+.annotation-num {
+  background: #4338ca;
+  color: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.intro-text { background: white; padding: 30px; border-radius: 16px; margin-bottom: 40px; border: 1px solid #e5e5e7; }
+.footer-note {
+  margin-top: 60px;
+  padding: 24px;
+  background: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #78350f;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Mockups — Proposal &amp; Scope AI ("Roll")</h1>
+  <p class="lead">Cinco pantallas de alta fidelidad del producto #1 de Vuelta 2. SVG hand-rolled, spacing generoso, tipografía moderna, jerarquía clara. Este archivo es para que el cliente visualice el producto y sienta que tiene herramientas para decidir.</p>
+
+  <div class="intro-text">
+    <h3>Paleta de colores propuesta</h3>
+    <p>Clara, sans-serif, azul/índigo acento para acciones, verde para success y señales positivas, rojo/ámbar para scope creep alerts y acciones destructivas. Fondo neutral warm-gray. Minimal pero expresiva.</p>
+    <div class="palette">
+      <div class="swatch" style="background: #4338ca;"><div>Primary</div><span>#4338CA</span></div>
+      <div class="swatch" style="background: #0a0a0a;"><div>Ink</div><span>#0A0A0A</span></div>
+      <div class="swatch" style="background: #10b981;"><div>Success</div><span>#10B981</span></div>
+      <div class="swatch" style="background: #f59e0b; color: #78350f;"><div>Warning</div><span>#F59E0B</span></div>
+      <div class="swatch" style="background: #ef4444;"><div>Danger</div><span>#EF4444</span></div>
+    </div>
+    <h3>Tipografía</h3>
+    <p>Inter (sistema-seguro, excelente render), 700 para headlines, 500-600 para interfaz, 400 para body. JetBrains Mono para data monospace (precios, contadores, código).</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MOCKUP 1: DASHBOARD -->
+  <!-- ============================================================ -->
+  <div class="mockup-card">
+    <div class="mockup-title">
+      <span class="mockup-badge">01</span>
+      <h2 style="margin: 0; padding: 0; border: none;">Dashboard principal</h2>
+    </div>
+    <p class="mockup-description">Pantalla que ve Chris cada lunes por la mañana. Información crítica "above the fold": pipeline de proposals activas, alerta urgente de scope creep, métricas del mes, acciones pendientes.</p>
+
+    <svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" style="background: #f5f5f7; border-radius: 12px;">
+      <!-- Sidebar -->
+      <rect x="0" y="0" width="220" height="760" fill="#0a0a0a"/>
+      <text x="24" y="38" fill="white" font-family="Inter, sans-serif" font-size="18" font-weight="700">Roll</text>
+      <circle cx="190" cy="32" r="12" fill="#4338ca"/>
+      <text x="190" y="37" fill="white" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">CH</text>
+
+      <text x="24" y="80" fill="#666" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em">DUSK STUDIO</text>
+
+      <rect x="12" y="100" width="196" height="36" rx="8" fill="#1a1a1a"/>
+      <text x="40" y="124" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="500">Dashboard</text>
+      <circle cx="28" cy="118" r="3" fill="#4338ca"/>
+
+      <text x="40" y="164" fill="#999" font-family="Inter, sans-serif" font-size="13">Proposals</text>
+      <text x="190" y="164" fill="#4338ca" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="end">12</text>
+
+      <text x="40" y="194" fill="#999" font-family="Inter, sans-serif" font-size="13">Active Projects</text>
+      <text x="190" y="194" fill="#999" font-family="Inter, sans-serif" font-size="11" text-anchor="end">5</text>
+
+      <text x="40" y="224" fill="#999" font-family="Inter, sans-serif" font-size="13">Scope Alerts</text>
+      <circle cx="183" cy="220" r="8" fill="#ef4444"/>
+      <text x="183" y="224" fill="white" font-family="Inter, sans-serif" font-size="10" font-weight="600" text-anchor="middle">2</text>
+
+      <text x="40" y="254" fill="#999" font-family="Inter, sans-serif" font-size="13">Templates</text>
+      <text x="40" y="284" fill="#999" font-family="Inter, sans-serif" font-size="13">Clients</text>
+      <text x="40" y="314" fill="#999" font-family="Inter, sans-serif" font-size="13">Analytics</text>
+
+      <text x="40" y="680" fill="#666" font-family="Inter, sans-serif" font-size="11">Settings</text>
+      <text x="40" y="710" fill="#666" font-family="Inter, sans-serif" font-size="11">Help &amp; docs</text>
+
+      <!-- Main content -->
+      <text x="250" y="52" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="24" font-weight="700">Good morning, Chris</text>
+      <text x="250" y="78" fill="#666" font-family="Inter, sans-serif" font-size="14">Monday, May 11. You have 3 proposals awaiting signature and 1 scope alert.</text>
+
+      <!-- CTA button -->
+      <rect x="1030" y="36" width="150" height="40" rx="10" fill="#4338ca"/>
+      <text x="1105" y="61" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">+ New proposal</text>
+
+      <!-- Stat cards -->
+      <rect x="250" y="110" width="220" height="100" rx="12" fill="white" stroke="#e5e5e7"/>
+      <text x="270" y="134" fill="#666" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="0.04em">PROPOSALS SENT (MAY)</text>
+      <text x="270" y="170" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="32" font-weight="700">14</text>
+      <text x="270" y="193" fill="#10b981" font-family="Inter, sans-serif" font-size="11" font-weight="600">↑ 27% vs April</text>
+
+      <rect x="485" y="110" width="220" height="100" rx="12" fill="white" stroke="#e5e5e7"/>
+      <text x="505" y="134" fill="#666" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="0.04em">WIN RATE</text>
+      <text x="505" y="170" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="32" font-weight="700">64%</text>
+      <text x="505" y="193" fill="#10b981" font-family="Inter, sans-serif" font-size="11" font-weight="600">↑ 9pp vs April</text>
+
+      <rect x="720" y="110" width="220" height="100" rx="12" fill="white" stroke="#e5e5e7"/>
+      <text x="740" y="134" fill="#666" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="0.04em">REVENUE BOOKED</text>
+      <text x="740" y="170" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="32" font-weight="700">$47K</text>
+      <text x="740" y="193" fill="#10b981" font-family="Inter, sans-serif" font-size="11" font-weight="600">↑ $12K vs April</text>
+
+      <rect x="955" y="110" width="225" height="100" rx="12" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="975" y="134" fill="#78350f" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.04em">SCOPE RECOVERED</text>
+      <text x="975" y="170" fill="#78350f" font-family="Inter, sans-serif" font-size="32" font-weight="700">$6.2K</text>
+      <text x="975" y="193" fill="#78350f" font-family="Inter, sans-serif" font-size="11" font-weight="600">2 change orders this month</text>
+
+      <!-- Scope creep alert card -->
+      <rect x="250" y="240" width="930" height="110" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+      <circle cx="290" cy="295" r="18" fill="#ef4444"/>
+      <text x="290" y="301" fill="white" font-family="Inter, sans-serif" font-size="18" font-weight="700" text-anchor="middle">!</text>
+      <text x="322" y="278" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="14" font-weight="700">Scope alert in #acme-redesign</text>
+      <text x="322" y="302" fill="#444" font-family="Inter, sans-serif" font-size="13">Lisa Chen just asked for mobile app redesign. This was NOT in signed scope (8-week web only).</text>
+      <text x="322" y="322" fill="#666" font-family="Inter, sans-serif" font-size="12">Estimated additional scope: $4,500 • Timeline impact: +2 weeks • 14 min ago</text>
+      <rect x="960" y="270" width="130" height="34" rx="8" fill="#ef4444"/>
+      <text x="1025" y="291" fill="white" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Draft change order</text>
+      <rect x="1100" y="270" width="70" height="34" rx="8" fill="transparent" stroke="#ef4444"/>
+      <text x="1135" y="291" fill="#ef4444" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Dismiss</text>
+
+      <!-- Active proposals list -->
+      <text x="250" y="390" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="16" font-weight="700">Active proposals</text>
+      <text x="1180" y="390" fill="#666" font-family="Inter, sans-serif" font-size="12" text-anchor="end">See all →</text>
+
+      <rect x="250" y="405" width="930" height="320" rx="12" fill="white" stroke="#e5e5e7"/>
+
+      <!-- Table header -->
+      <line x1="270" y1="445" x2="1160" y2="445" stroke="#f5f5f7"/>
+      <text x="270" y="435" fill="#999" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">CLIENT</text>
+      <text x="530" y="435" fill="#999" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">PROJECT</text>
+      <text x="770" y="435" fill="#999" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">STATUS</text>
+      <text x="930" y="435" fill="#999" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">VALUE</text>
+      <text x="1060" y="435" fill="#999" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">OPENED</text>
+
+      <!-- Row 1 -->
+      <circle cx="285" cy="478" r="14" fill="#dbeafe"/>
+      <text x="285" y="482" fill="#1e40af" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">AC</text>
+      <text x="310" y="474" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600">Acme SaaS</text>
+      <text x="310" y="490" fill="#666" font-family="Inter, sans-serif" font-size="11">Lisa Chen</text>
+      <text x="530" y="483" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13">Onboarding redesign</text>
+      <rect x="770" y="465" width="90" height="24" rx="12" fill="#fef3c7"/>
+      <text x="815" y="481" fill="#78350f" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Viewed 5x</text>
+      <text x="930" y="483" fill="#0a0a0a" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">$45,000</text>
+      <text x="1060" y="483" fill="#666" font-family="Inter, sans-serif" font-size="11">2h ago</text>
+      <line x1="270" y1="510" x2="1160" y2="510" stroke="#f5f5f7"/>
+
+      <!-- Row 2 -->
+      <circle cx="285" cy="543" r="14" fill="#fce7f3"/>
+      <text x="285" y="547" fill="#be185d" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">BR</text>
+      <text x="310" y="539" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600">Brex</text>
+      <text x="310" y="555" fill="#666" font-family="Inter, sans-serif" font-size="11">Marc Delgado</text>
+      <text x="530" y="548" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13">Brand refresh Q2</text>
+      <rect x="770" y="530" width="90" height="24" rx="12" fill="#dcfce7"/>
+      <text x="815" y="546" fill="#166534" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Signed ✓</text>
+      <text x="930" y="548" fill="#0a0a0a" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">$28,000</text>
+      <text x="1060" y="548" fill="#666" font-family="Inter, sans-serif" font-size="11">Yesterday</text>
+      <line x1="270" y1="575" x2="1160" y2="575" stroke="#f5f5f7"/>
+
+      <!-- Row 3 -->
+      <circle cx="285" cy="608" r="14" fill="#fef3c7"/>
+      <text x="285" y="612" fill="#78350f" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">LI</text>
+      <text x="310" y="604" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600">Linear</text>
+      <text x="310" y="620" fill="#666" font-family="Inter, sans-serif" font-size="11">Karri Saarinen</text>
+      <text x="530" y="613" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13">Docs redesign sprint</text>
+      <rect x="770" y="595" width="90" height="24" rx="12" fill="#e0e7ff"/>
+      <text x="815" y="611" fill="#3730a3" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Sent</text>
+      <text x="930" y="613" fill="#0a0a0a" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">$15,000</text>
+      <text x="1060" y="613" fill="#666" font-family="Inter, sans-serif" font-size="11">3 days ago</text>
+      <line x1="270" y1="640" x2="1160" y2="640" stroke="#f5f5f7"/>
+
+      <!-- Row 4 -->
+      <circle cx="285" cy="673" r="14" fill="#e0e7ff"/>
+      <text x="285" y="677" fill="#3730a3" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">NO</text>
+      <text x="310" y="669" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600">Notion</text>
+      <text x="310" y="685" fill="#666" font-family="Inter, sans-serif" font-size="11">Ryo Lu</text>
+      <text x="530" y="678" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13">Marketing site revamp</text>
+      <rect x="770" y="660" width="90" height="24" rx="12" fill="#f5f5f7"/>
+      <text x="815" y="676" fill="#666" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Draft</text>
+      <text x="930" y="678" fill="#0a0a0a" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">$62,000</text>
+      <text x="1060" y="678" fill="#666" font-family="Inter, sans-serif" font-size="11">Today</text>
+    </svg>
+
+    <div class="annotations">
+      <div class="annotation"><div class="annotation-num">1</div><div><strong>Sidebar minimal dark</strong> — navegación clara, contador de alertas con rojo, identidad del studio visible arriba.</div></div>
+      <div class="annotation"><div class="annotation-num">2</div><div><strong>4 stat cards</strong> — métricas críticas del mes con comparativa mes anterior. La card ámbar destaca "revenue recovered" de scope creep.</div></div>
+      <div class="annotation"><div class="annotation-num">3</div><div><strong>Scope alert banner</strong> — imposible de no ver. CTA primario "Draft change order" con 1 click. Información completa en la alerta.</div></div>
+      <div class="annotation"><div class="annotation-num">4</div><div><strong>Tabla proposals activas</strong> — estado visual con chips de colores, valores en monospace para scanning rápido, columna "Opened" crítica para follow-up timing.</div></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MOCKUP 2: PROPOSAL EDITOR -->
+  <!-- ============================================================ -->
+  <div class="mockup-card">
+    <div class="mockup-title">
+      <span class="mockup-badge">02</span>
+      <h2 style="margin: 0; padding: 0; border: none;">Proposal editor con AI draft</h2>
+    </div>
+    <p class="mockup-description">La pantalla donde Chris pega un email de Lisa y obtiene una propuesta completa en 90 segundos. Split screen: editor tipo Notion a la izquierda, preview live del PDF a la derecha. Preview parece premium, no Office 2010.</p>
+
+    <svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" style="background: #f5f5f7; border-radius: 12px;">
+      <!-- Top bar -->
+      <rect x="0" y="0" width="1200" height="56" fill="white" stroke="#e5e5e7"/>
+      <text x="24" y="35" fill="#4338ca" font-family="Inter, sans-serif" font-size="16" font-weight="700">← Back</text>
+      <text x="120" y="35" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="14" font-weight="600">Acme SaaS — Onboarding Redesign</text>
+      <text x="380" y="35" fill="#666" font-family="Inter, sans-serif" font-size="12">Saved 2 min ago</text>
+
+      <rect x="960" y="12" width="90" height="32" rx="8" fill="transparent" stroke="#d5d5d7"/>
+      <text x="1005" y="32" fill="#444" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Preview</text>
+
+      <rect x="1060" y="12" width="120" height="32" rx="8" fill="#4338ca"/>
+      <text x="1120" y="32" fill="white" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Send proposal →</text>
+
+      <!-- Editor panel (left) -->
+      <rect x="0" y="56" width="560" height="704" fill="#fcfcfd" stroke="#e5e5e7"/>
+
+      <!-- AI button -->
+      <rect x="20" y="76" width="520" height="64" rx="12" fill="#eef0fe" stroke="#c7d2fe" stroke-width="2"/>
+      <circle cx="52" cy="108" r="16" fill="#4338ca"/>
+      <text x="52" y="114" fill="white" font-family="Inter, sans-serif" font-size="18" font-weight="700" text-anchor="middle">✨</text>
+      <text x="80" y="104" fill="#1e1b4b" font-family="Inter, sans-serif" font-size="13" font-weight="600">AI draft ready — 92 seconds</text>
+      <text x="80" y="122" fill="#444" font-family="Inter, sans-serif" font-size="12">Generated from email + selected project type. Edit freely below.</text>
+      <rect x="440" y="92" width="80" height="32" rx="6" fill="white" stroke="#c7d2fe"/>
+      <text x="480" y="112" fill="#4338ca" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Regenerate</text>
+
+      <!-- Editor content -->
+      <text x="20" y="180" fill="#999" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">HERO</text>
+      <text x="20" y="208" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="22" font-weight="700">Redesigning onboarding for</text>
+      <text x="20" y="236" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="22" font-weight="700">Acme&apos;s payment flow</text>
+      <text x="20" y="264" fill="#666" font-family="Inter, sans-serif" font-size="13">Moving from 23% to 40%+ completion rate</text>
+
+      <line x1="20" y1="290" x2="540" y2="290" stroke="#e5e5e7"/>
+
+      <text x="20" y="316" fill="#999" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">INTRO</text>
+      <text x="20" y="340" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="13">Hi Lisa,</text>
+      <text x="20" y="362" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="13">Thanks for reaching out. Marc&apos;s referral speaks</text>
+      <text x="20" y="380" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="13">volumes — we worked with Stripe on the billing</text>
+      <text x="20" y="398" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="13">portal last year, and the onboarding challenge you</text>
+      <text x="20" y="416" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="13">describe is exactly where we&apos;ve seen the biggest...</text>
+
+      <line x1="20" y1="446" x2="540" y2="446" stroke="#e5e5e7"/>
+
+      <text x="20" y="472" fill="#999" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">CASE STUDIES (AUTO-SELECTED)</text>
+      <rect x="20" y="488" width="168" height="110" rx="10" fill="white" stroke="#e5e5e7"/>
+      <rect x="30" y="498" width="148" height="60" rx="6" fill="#fce7f3"/>
+      <text x="30" y="580" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="11" font-weight="600">Brex onboarding</text>
+      <text x="30" y="594" fill="#666" font-family="Inter, sans-serif" font-size="10">32% → 51%</text>
+
+      <rect x="196" y="488" width="168" height="110" rx="10" fill="white" stroke="#e5e5e7"/>
+      <rect x="206" y="498" width="148" height="60" rx="6" fill="#dbeafe"/>
+      <text x="206" y="580" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="11" font-weight="600">Ramp KYC</text>
+      <text x="206" y="594" fill="#666" font-family="Inter, sans-serif" font-size="10">28% → 47%</text>
+
+      <rect x="372" y="488" width="168" height="110" rx="10" fill="white" stroke="#e5e5e7"/>
+      <rect x="382" y="498" width="148" height="60" rx="6" fill="#dcfce7"/>
+      <text x="382" y="580" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="11" font-weight="600">Stripe billing</text>
+      <text x="382" y="594" fill="#666" font-family="Inter, sans-serif" font-size="10">19% → 38%</text>
+
+      <line x1="20" y1="628" x2="540" y2="628" stroke="#e5e5e7"/>
+
+      <rect x="20" y="646" width="520" height="48" rx="8" fill="transparent" stroke="#d5d5d7" stroke-dasharray="4 4"/>
+      <text x="280" y="675" fill="#888" font-family="Inter, sans-serif" font-size="13" text-anchor="middle">+ Add block (pricing, timeline, team, FAQ, CTA)</text>
+
+      <!-- Preview panel (right) -->
+      <rect x="560" y="56" width="640" height="704" fill="#e8e8eb"/>
+      <rect x="600" y="86" width="560" height="648" rx="8" fill="white" stroke="#d5d5d7"/>
+
+      <!-- Preview content -->
+      <rect x="620" y="106" width="80" height="20" rx="4" fill="#0a0a0a"/>
+      <text x="660" y="120" fill="white" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle">DUSK</text>
+      <text x="1140" y="120" fill="#666" font-family="Inter, sans-serif" font-size="10" text-anchor="end">May 11, 2026</text>
+
+      <text x="620" y="180" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="28" font-weight="700">Redesigning onboarding</text>
+      <text x="620" y="212" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="28" font-weight="700">for Acme&apos;s payment flow</text>
+      <text x="620" y="240" fill="#4338ca" font-family="Inter, sans-serif" font-size="14" font-weight="500">Moving from 23% to 40%+ completion rate</text>
+
+      <line x1="620" y1="270" x2="1140" y2="270" stroke="#e5e5e7"/>
+
+      <text x="620" y="298" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12" font-weight="600">Dear Lisa,</text>
+      <text x="620" y="324" fill="#444" font-family="Inter, sans-serif" font-size="11">Thanks for reaching out. Marc&apos;s referral speaks volumes — we worked</text>
+      <text x="620" y="342" fill="#444" font-family="Inter, sans-serif" font-size="11">with Stripe on the billing portal last year, and the onboarding challenge</text>
+      <text x="620" y="360" fill="#444" font-family="Inter, sans-serif" font-size="11">you describe is exactly where we&apos;ve seen the biggest impact.</text>
+
+      <!-- Case study preview cards -->
+      <rect x="620" y="394" width="160" height="120" rx="8" fill="#fdf2f8"/>
+      <rect x="632" y="406" width="136" height="66" rx="4" fill="#fce7f3"/>
+      <text x="632" y="494" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="11" font-weight="700">Brex</text>
+      <text x="632" y="507" fill="#666" font-family="Inter, sans-serif" font-size="10">32% → 51% completion</text>
+
+      <rect x="790" y="394" width="160" height="120" rx="8" fill="#eff6ff"/>
+      <rect x="802" y="406" width="136" height="66" rx="4" fill="#dbeafe"/>
+      <text x="802" y="494" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="11" font-weight="700">Ramp</text>
+      <text x="802" y="507" fill="#666" font-family="Inter, sans-serif" font-size="10">28% → 47% KYC pass-rate</text>
+
+      <rect x="960" y="394" width="160" height="120" rx="8" fill="#f0fdf4"/>
+      <rect x="972" y="406" width="136" height="66" rx="4" fill="#dcfce7"/>
+      <text x="972" y="494" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="11" font-weight="700">Stripe</text>
+      <text x="972" y="507" fill="#666" font-family="Inter, sans-serif" font-size="10">19% → 38% billing flow</text>
+
+      <line x1="620" y1="546" x2="1140" y2="546" stroke="#e5e5e7"/>
+
+      <!-- Pricing -->
+      <text x="620" y="580" fill="#999" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">PROJECT INVESTMENT</text>
+      <text x="620" y="616" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="26" font-weight="700">$45,000</text>
+      <text x="620" y="636" fill="#666" font-family="Inter, sans-serif" font-size="11">8-week engagement • Fixed bid • 3 milestone payments</text>
+
+      <rect x="620" y="658" width="520" height="52" rx="10" fill="#0a0a0a"/>
+      <text x="880" y="690" fill="white" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Sign this proposal →</text>
+    </svg>
+
+    <div class="annotations">
+      <div class="annotation"><div class="annotation-num">1</div><div><strong>AI draft confirmation</strong> — "Generated in 92 seconds" es prueba de la propuesta de valor central. Botón "Regenerate" suave para iterar.</div></div>
+      <div class="annotation"><div class="annotation-num">2</div><div><strong>Notion-like block editor</strong> — secciones con etiquetas HERO / INTRO / CASE STUDIES en uppercase, drag-and-drop para reordenar, "+Add block" minimal.</div></div>
+      <div class="annotation"><div class="annotation-num">3</div><div><strong>Preview live PDF</strong> — parece una propuesta premium de agency senior, no Office 2010. Tipografía grande, spacing generoso, imágenes reales.</div></div>
+      <div class="annotation"><div class="annotation-num">4</div><div><strong>Auto-selected case studies</strong> — Roll escogió 3 relevantes (Brex, Ramp, Stripe) del portfolio basándose en el brief. Chris no tuvo que seleccionar.</div></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MOCKUP 3: SCOPE CREEP ALERT -->
+  <!-- ============================================================ -->
+  <div class="mockup-card">
+    <div class="mockup-title">
+      <span class="mockup-badge">03</span>
+      <h2 style="margin: 0; padding: 0; border: none;">Scope creep alert (modal)</h2>
+    </div>
+    <p class="mockup-description">El momento money-moving del producto. Roll detecta en Slack que Lisa está pidiendo algo fuera del scope firmado y presenta Chris con un draft de change order pre-generado. 1 click y se manda.</p>
+
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" style="background: rgba(10,10,10,0.6); border-radius: 12px;">
+      <!-- Backdrop to represent modal -->
+      <rect x="0" y="0" width="1200" height="700" fill="#0a0a0a" opacity="0.3"/>
+
+      <!-- Modal container -->
+      <rect x="250" y="60" width="700" height="580" rx="20" fill="white"/>
+
+      <!-- Header -->
+      <rect x="250" y="60" width="700" height="80" rx="20" fill="#fef2f2"/>
+      <rect x="250" y="120" width="700" height="20" fill="#fef2f2"/>
+      <circle cx="300" cy="100" r="20" fill="#ef4444"/>
+      <text x="300" y="107" fill="white" font-family="Inter, sans-serif" font-size="20" font-weight="700" text-anchor="middle">!</text>
+      <text x="336" y="95" fill="#7f1d1d" font-family="Inter, sans-serif" font-size="15" font-weight="700">Scope creep detected</text>
+      <text x="336" y="115" fill="#991b1b" font-family="Inter, sans-serif" font-size="12">#acme-redesign • 14 minutes ago</text>
+      <text x="928" y="102" fill="#991b1b" font-family="Inter, sans-serif" font-size="20" font-weight="300" text-anchor="end">×</text>
+
+      <!-- Message context -->
+      <text x="280" y="182" fill="#999" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">MESSAGE FROM LISA CHEN</text>
+
+      <rect x="280" y="200" width="640" height="82" rx="10" fill="#f5f5f7"/>
+      <circle cx="306" cy="226" r="14" fill="#f472b6"/>
+      <text x="306" y="230" fill="white" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle">LC</text>
+      <text x="330" y="222" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="12" font-weight="600">Lisa Chen</text>
+      <text x="406" y="222" fill="#999" font-family="Inter, sans-serif" font-size="11">5:23 PM</text>
+      <text x="330" y="245" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="13">@Chris hey, we also need the mobile app</text>
+      <text x="330" y="263" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="13">redesigned. That&apos;s part of the scope, right?</text>
+
+      <!-- Analysis -->
+      <text x="280" y="320" fill="#999" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">ROLL&apos;S ANALYSIS</text>
+
+      <rect x="280" y="338" width="640" height="56" rx="10" fill="#fef3c7"/>
+      <text x="300" y="360" fill="#78350f" font-family="Inter, sans-serif" font-size="12" font-weight="600">Mobile app redesign was NOT in signed scope.</text>
+      <text x="300" y="380" fill="#78350f" font-family="Inter, sans-serif" font-size="12">Original: 8-week web onboarding redesign only (signed Apr 14, 2026).</text>
+
+      <!-- Suggested change order -->
+      <text x="280" y="430" fill="#999" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">SUGGESTED CHANGE ORDER</text>
+
+      <rect x="280" y="448" width="640" height="110" rx="10" fill="white" stroke="#c7d2fe" stroke-width="2"/>
+
+      <text x="300" y="472" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="12" font-weight="600">Change Order #1 — Mobile App Redesign</text>
+      <text x="300" y="490" fill="#444" font-family="Inter, sans-serif" font-size="11">Scope: Redesign mobile app (iOS + Android) onboarding screens (8 screens)</text>
+      <text x="300" y="510" fill="#444" font-family="Inter, sans-serif" font-size="11">Timeline impact: +2 weeks (new end date Jun 30)</text>
+
+      <text x="300" y="540" fill="#999" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.04em">ADDITIONAL INVESTMENT</text>
+      <text x="440" y="540" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">$4,500</text>
+
+      <!-- Actions -->
+      <rect x="280" y="580" width="200" height="44" rx="10" fill="transparent" stroke="#d5d5d7"/>
+      <text x="380" y="607" fill="#444" font-family="Inter, sans-serif" font-size="13" font-weight="500" text-anchor="middle">Edit change order</text>
+
+      <rect x="492" y="580" width="200" height="44" rx="10" fill="transparent" stroke="#d5d5d7"/>
+      <text x="592" y="607" fill="#444" font-family="Inter, sans-serif" font-size="13" font-weight="500" text-anchor="middle">Dismiss (in scope)</text>
+
+      <rect x="704" y="580" width="216" height="44" rx="10" fill="#4338ca"/>
+      <text x="812" y="607" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Send to client for e-sign</text>
+    </svg>
+
+    <div class="annotations">
+      <div class="annotation"><div class="annotation-num">1</div><div><strong>Header en tono alerta</strong> — rojo/rosa suave transmite "atención, importante" sin ser agresivo. Contexto temporal claro.</div></div>
+      <div class="annotation"><div class="annotation-num">2</div><div><strong>Mensaje original mostrado</strong> — Chris ve exactamente lo que Lisa dijo. No tiene que abrir Slack. Transparencia total del trigger.</div></div>
+      <div class="annotation"><div class="annotation-num">3</div><div><strong>Analysis block</strong> — explica por qué es scope creep, cita el scope firmado original con fecha. Evidencia legal.</div></div>
+      <div class="annotation"><div class="annotation-num">4</div><div><strong>Change order pre-generado</strong> — scope, timeline, precio USD 4,500 calculado desde rate card. Chris 1 click y está listo. La acción primaria es el CTA azul "Send to client".</div></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MOCKUP 4: PRICING PAGE -->
+  <!-- ============================================================ -->
+  <div class="mockup-card">
+    <div class="mockup-title">
+      <span class="mockup-badge">04</span>
+      <h2 style="margin: 0; padding: 0; border: none;">Pricing page público</h2>
+    </div>
+    <p class="mockup-description">La página de la landing donde Chris llega por primera vez (HN Show / Twitter / Product Hunt). Mensaje explícito "flat pricing vs per-seat competitors". Calculadora de ahorro. 4 tiers simples.</p>
+
+    <svg viewBox="0 0 1200 860" xmlns="http://www.w3.org/2000/svg" style="background: white; border-radius: 12px;">
+      <!-- Header -->
+      <rect x="0" y="0" width="1200" height="60" fill="white" stroke="#e5e5e7"/>
+      <text x="40" y="38" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="20" font-weight="700">Roll</text>
+      <text x="680" y="38" fill="#666" font-family="Inter, sans-serif" font-size="13">Features</text>
+      <text x="760" y="38" fill="#666" font-family="Inter, sans-serif" font-size="13">Pricing</text>
+      <text x="838" y="38" fill="#666" font-family="Inter, sans-serif" font-size="13">Templates</text>
+      <text x="928" y="38" fill="#666" font-family="Inter, sans-serif" font-size="13">Customers</text>
+      <rect x="1020" y="14" width="150" height="32" rx="8" fill="#0a0a0a"/>
+      <text x="1095" y="35" fill="white" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Start 14-day trial</text>
+
+      <!-- Hero pricing -->
+      <text x="600" y="120" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="36" font-weight="700" text-anchor="middle">Flat pricing that scales with your studio.</text>
+      <text x="600" y="152" fill="#666" font-family="Inter, sans-serif" font-size="16" text-anchor="middle">Unlimited seats. Unlimited proposals. One fair price.</text>
+
+      <!-- Toggle annual/monthly -->
+      <rect x="500" y="180" width="200" height="40" rx="20" fill="#f5f5f7"/>
+      <rect x="506" y="186" width="94" height="28" rx="14" fill="white" stroke="#e5e5e7"/>
+      <text x="553" y="205" fill="#666" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Monthly</text>
+      <rect x="606" y="186" width="88" height="28" rx="14" fill="#0a0a0a"/>
+      <text x="650" y="205" fill="white" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Annual −20%</text>
+
+      <!-- Pricing cards row -->
+      <!-- Solo -->
+      <rect x="40" y="260" width="272" height="420" rx="16" fill="white" stroke="#e5e5e7"/>
+      <text x="64" y="302" fill="#666" font-family="Inter, sans-serif" font-size="13" font-weight="600">Solo</text>
+      <text x="64" y="326" fill="#999" font-family="Inter, sans-serif" font-size="11">For freelancers</text>
+
+      <text x="64" y="380" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="44" font-weight="700">$39</text>
+      <text x="130" y="380" fill="#666" font-family="Inter, sans-serif" font-size="14">/mo</text>
+
+      <text x="64" y="410" fill="#666" font-family="Inter, sans-serif" font-size="11">Billed annually · $374/yr</text>
+
+      <rect x="64" y="430" width="224" height="38" rx="8" fill="transparent" stroke="#0a0a0a"/>
+      <text x="176" y="453" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Start free trial</text>
+
+      <line x1="64" y1="490" x2="288" y2="490" stroke="#f5f5f7"/>
+
+      <text x="64" y="512" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ 1 seat</text>
+      <text x="64" y="534" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ 5 proposals/mo</text>
+      <text x="64" y="556" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ AI draft (Haiku)</text>
+      <text x="64" y="578" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ 3 templates</text>
+      <text x="64" y="600" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ E-signature</text>
+      <text x="64" y="622" fill="#999" font-family="Inter, sans-serif" font-size="12">— Scope creep detection</text>
+      <text x="64" y="644" fill="#999" font-family="Inter, sans-serif" font-size="12">— Analytics</text>
+
+      <!-- Studio (featured) -->
+      <rect x="336" y="245" width="272" height="435" rx="16" fill="#0a0a0a"/>
+      <rect x="508" y="235" width="90" height="24" rx="12" fill="#4338ca"/>
+      <text x="553" y="251" fill="white" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle">MOST POPULAR</text>
+
+      <text x="360" y="294" fill="#c7d2fe" font-family="Inter, sans-serif" font-size="13" font-weight="600">Studio</text>
+      <text x="360" y="318" fill="#9ca3af" font-family="Inter, sans-serif" font-size="11">For boutique 2-10</text>
+
+      <text x="360" y="372" fill="white" font-family="Inter, sans-serif" font-size="44" font-weight="700">$99</text>
+      <text x="426" y="372" fill="#9ca3af" font-family="Inter, sans-serif" font-size="14">/mo</text>
+
+      <text x="360" y="402" fill="#9ca3af" font-family="Inter, sans-serif" font-size="11">Billed annually · $948/yr</text>
+
+      <rect x="360" y="422" width="224" height="38" rx="8" fill="white"/>
+      <text x="472" y="445" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Start free trial</text>
+
+      <line x1="360" y1="482" x2="584" y2="482" stroke="#2a2a2a"/>
+
+      <text x="360" y="504" fill="white" font-family="Inter, sans-serif" font-size="12">✓ Up to 10 seats</text>
+      <text x="360" y="526" fill="white" font-family="Inter, sans-serif" font-size="12">✓ Unlimited proposals</text>
+      <text x="360" y="548" fill="white" font-family="Inter, sans-serif" font-size="12">✓ AI draft (Sonnet 4.5)</text>
+      <text x="360" y="570" fill="white" font-family="Inter, sans-serif" font-size="12">✓ All 10 templates</text>
+      <text x="360" y="592" fill="white" font-family="Inter, sans-serif" font-size="12">✓ E-signature</text>
+      <text x="360" y="614" fill="white" font-family="Inter, sans-serif" font-size="12">✓ Scope creep (Slack)</text>
+      <text x="360" y="636" fill="white" font-family="Inter, sans-serif" font-size="12">✓ Basic analytics</text>
+
+      <!-- Agency -->
+      <rect x="632" y="260" width="272" height="420" rx="16" fill="white" stroke="#e5e5e7"/>
+      <text x="656" y="302" fill="#666" font-family="Inter, sans-serif" font-size="13" font-weight="600">Agency</text>
+      <text x="656" y="326" fill="#999" font-family="Inter, sans-serif" font-size="11">For growing 11-30</text>
+
+      <text x="656" y="380" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="44" font-weight="700">$199</text>
+      <text x="752" y="380" fill="#666" font-family="Inter, sans-serif" font-size="14">/mo</text>
+
+      <text x="656" y="410" fill="#666" font-family="Inter, sans-serif" font-size="11">Billed annually · $1,910/yr</text>
+
+      <rect x="656" y="430" width="224" height="38" rx="8" fill="transparent" stroke="#0a0a0a"/>
+      <text x="768" y="453" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Start free trial</text>
+
+      <line x1="656" y1="490" x2="880" y2="490" stroke="#f5f5f7"/>
+
+      <text x="656" y="512" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ Everything in Studio</text>
+      <text x="656" y="534" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ Up to 30 seats</text>
+      <text x="656" y="556" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ Advanced scope creep</text>
+      <text x="656" y="578" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">  (Slack + Gmail + Notion)</text>
+      <text x="656" y="600" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ Advanced analytics</text>
+      <text x="656" y="622" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ API access</text>
+      <text x="656" y="644" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ Priority support</text>
+
+      <!-- Enterprise -->
+      <rect x="928" y="260" width="232" height="420" rx="16" fill="#fafafb" stroke="#e5e5e7"/>
+      <text x="952" y="302" fill="#666" font-family="Inter, sans-serif" font-size="13" font-weight="600">Enterprise</text>
+      <text x="952" y="326" fill="#999" font-family="Inter, sans-serif" font-size="11">30+ seats · Custom</text>
+
+      <text x="952" y="380" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="28" font-weight="700">$499+</text>
+      <text x="1046" y="380" fill="#666" font-family="Inter, sans-serif" font-size="13">/mo</text>
+
+      <text x="952" y="410" fill="#666" font-family="Inter, sans-serif" font-size="11">Custom pricing</text>
+
+      <rect x="952" y="430" width="184" height="38" rx="8" fill="#0a0a0a"/>
+      <text x="1044" y="453" fill="white" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Talk to sales</text>
+
+      <line x1="952" y1="490" x2="1136" y2="490" stroke="#f5f5f7"/>
+
+      <text x="952" y="512" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ Everything in Agency</text>
+      <text x="952" y="534" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ Unlimited seats</text>
+      <text x="952" y="556" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ SSO (SAML + OIDC)</text>
+      <text x="952" y="578" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ Custom prompts</text>
+      <text x="952" y="600" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ Dedicated CSM</text>
+      <text x="952" y="622" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ On-prem option</text>
+      <text x="952" y="644" fill="#2a2a2a" font-family="Inter, sans-serif" font-size="12">✓ SLA 99.9%</text>
+
+      <!-- Comparison table -->
+      <text x="600" y="740" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Compare with per-seat alternatives</text>
+
+      <rect x="280" y="758" width="640" height="82" rx="12" fill="#fef3c7"/>
+      <text x="300" y="784" fill="#78350f" font-family="Inter, sans-serif" font-size="12" font-weight="600">A 4-person studio pays:</text>
+      <text x="300" y="806" fill="#7f1d1d" font-family="Inter, sans-serif" font-size="13">PandaDoc $65×4 = $260/mo · Qwilr $79×4 = $316/mo · HoneyBook $79×4 = $316/mo</text>
+      <text x="300" y="828" fill="#14532d" font-family="Inter, sans-serif" font-size="13" font-weight="700">Roll Studio = $99/mo flat. Save $161-217/mo. Same features + AI + scope detection.</text>
+    </svg>
+
+    <div class="annotations">
+      <div class="annotation"><div class="annotation-num">1</div><div><strong>Hero message claro</strong> — "Flat pricing that scales with your studio" ataca directamente el modelo per-seat. "Unlimited seats" como keyword.</div></div>
+      <div class="annotation"><div class="annotation-num">2</div><div><strong>Studio tier featured dark</strong> — el tier más vendido destaca con "MOST POPULAR" badge y fondo contrastante. Estrategia probada (Linear, Vercel, Stripe).</div></div>
+      <div class="annotation"><div class="annotation-num">3</div><div><strong>Toggle annual prominente</strong> — "Annual −20%" es el default seleccionado (empuja compromiso anual).</div></div>
+      <div class="annotation"><div class="annotation-num">4</div><div><strong>Comparativa explícita vs competencia</strong> — bloque ámbar que dice "pagas $260-316/mo en PandaDoc/Qwilr, aquí $99". Matemática brutal e inmediata.</div></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MOCKUP 5: ANALYTICS -->
+  <!-- ============================================================ -->
+  <div class="mockup-card">
+    <div class="mockup-title">
+      <span class="mockup-badge">05</span>
+      <h2 style="margin: 0; padding: 0; border: none;">Analytics / tracking per proposal</h2>
+    </div>
+    <p class="mockup-description">La pantalla que Chris ve 2 días después de enviar la propuesta a Lisa. Datos granulares: quién, cuándo, qué sección, cuántas veces. Info accionable para follow-ups.</p>
+
+    <svg viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg" style="background: #fafafb; border-radius: 12px;">
+      <!-- Top bar -->
+      <rect x="0" y="0" width="1200" height="56" fill="white" stroke="#e5e5e7"/>
+      <text x="24" y="35" fill="#4338ca" font-family="Inter, sans-serif" font-size="16" font-weight="700">← Back</text>
+      <text x="120" y="35" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="14" font-weight="600">Acme SaaS — Onboarding Redesign</text>
+
+      <!-- Status chip -->
+      <rect x="400" y="18" width="100" height="22" rx="11" fill="#fef3c7"/>
+      <text x="450" y="33" fill="#78350f" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Viewed 5x</text>
+
+      <!-- Action button -->
+      <rect x="1050" y="12" width="130" height="32" rx="8" fill="#4338ca"/>
+      <text x="1115" y="32" fill="white" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Send follow-up</text>
+
+      <!-- Summary cards -->
+      <rect x="24" y="84" width="260" height="110" rx="12" fill="white" stroke="#e5e5e7"/>
+      <text x="44" y="110" fill="#666" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.04em">VIEWS</text>
+      <text x="44" y="148" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="32" font-weight="700">5</text>
+      <text x="44" y="174" fill="#666" font-family="Inter, sans-serif" font-size="12">By 3 unique viewers</text>
+
+      <rect x="300" y="84" width="260" height="110" rx="12" fill="white" stroke="#e5e5e7"/>
+      <text x="320" y="110" fill="#666" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.04em">TIME ON PAGE</text>
+      <text x="320" y="148" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="32" font-weight="700">8m 42s</text>
+      <text x="320" y="174" fill="#666" font-family="Inter, sans-serif" font-size="12">Average session</text>
+
+      <rect x="576" y="84" width="260" height="110" rx="12" fill="white" stroke="#e5e5e7"/>
+      <text x="596" y="110" fill="#666" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.04em">READ DEPTH</text>
+      <text x="596" y="148" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="32" font-weight="700">100%</text>
+      <text x="596" y="174" fill="#10b981" font-family="Inter, sans-serif" font-size="12" font-weight="600">Reached pricing section ✓</text>
+
+      <rect x="852" y="84" width="326" height="110" rx="12" fill="#eef0fe" stroke="#c7d2fe"/>
+      <text x="872" y="110" fill="#4338ca" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.04em">ROLL PREDICTS</text>
+      <text x="872" y="148" fill="#1e1b4b" font-family="Inter, sans-serif" font-size="24" font-weight="700">72% sign probability</text>
+      <text x="872" y="174" fill="#3730a3" font-family="Inter, sans-serif" font-size="11">Based on engagement patterns + historical data</text>
+
+      <!-- Viewer timeline -->
+      <text x="24" y="228" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="16" font-weight="700">Viewer activity</text>
+
+      <rect x="24" y="244" width="1154" height="240" rx="12" fill="white" stroke="#e5e5e7"/>
+
+      <!-- Viewer 1 -->
+      <circle cx="56" cy="284" r="16" fill="#f472b6"/>
+      <text x="56" y="289" fill="white" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">LC</text>
+      <text x="84" y="281" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600">Lisa Chen</text>
+      <text x="164" y="281" fill="#999" font-family="Inter, sans-serif" font-size="11">Head of Product, Acme</text>
+      <text x="1150" y="281" fill="#666" font-family="Inter, sans-serif" font-size="11" text-anchor="end">3 visits · 14m total</text>
+
+      <!-- Bars of engagement -->
+      <rect x="84" y="298" width="80" height="4" rx="2" fill="#4338ca"/>
+      <rect x="174" y="298" width="220" height="4" rx="2" fill="#4338ca"/>
+      <rect x="406" y="298" width="280" height="4" rx="2" fill="#c7d2fe"/>
+      <rect x="700" y="298" width="160" height="4" rx="2" fill="#4338ca"/>
+      <rect x="872" y="298" width="280" height="4" rx="2" fill="#4338ca"/>
+
+      <text x="84" y="316" fill="#666" font-family="Inter, sans-serif" font-size="9">Hero</text>
+      <text x="174" y="316" fill="#666" font-family="Inter, sans-serif" font-size="9">Intro</text>
+      <text x="406" y="316" fill="#666" font-family="Inter, sans-serif" font-size="9">Case studies</text>
+      <text x="700" y="316" fill="#666" font-family="Inter, sans-serif" font-size="9">Team</text>
+      <text x="872" y="316" fill="#666" font-family="Inter, sans-serif" font-size="9">Pricing (3:14 viewed)</text>
+
+      <line x1="24" y1="338" x2="1178" y2="338" stroke="#f5f5f7"/>
+
+      <!-- Viewer 2 -->
+      <circle cx="56" cy="374" r="16" fill="#60a5fa"/>
+      <text x="56" y="379" fill="white" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">MR</text>
+      <text x="84" y="371" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600">Marcus Reeves</text>
+      <text x="174" y="371" fill="#999" font-family="Inter, sans-serif" font-size="11">VP Eng, Acme (invited by Lisa)</text>
+      <text x="1150" y="371" fill="#666" font-family="Inter, sans-serif" font-size="11" text-anchor="end">1 visit · 5m total</text>
+
+      <rect x="84" y="388" width="80" height="4" rx="2" fill="#e0e7ff"/>
+      <rect x="174" y="388" width="220" height="4" rx="2" fill="#60a5fa"/>
+      <rect x="406" y="388" width="280" height="4" rx="2" fill="#60a5fa"/>
+      <rect x="700" y="388" width="160" height="4" rx="2" fill="#e0e7ff"/>
+      <rect x="872" y="388" width="280" height="4" rx="2" fill="#60a5fa"/>
+
+      <text x="84" y="406" fill="#666" font-family="Inter, sans-serif" font-size="9">Skip</text>
+      <text x="174" y="406" fill="#666" font-family="Inter, sans-serif" font-size="9">Read</text>
+      <text x="406" y="406" fill="#666" font-family="Inter, sans-serif" font-size="9">Read</text>
+      <text x="700" y="406" fill="#666" font-family="Inter, sans-serif" font-size="9">Skip</text>
+      <text x="872" y="406" fill="#666" font-family="Inter, sans-serif" font-size="9">Read (focus here)</text>
+
+      <line x1="24" y1="426" x2="1178" y2="426" stroke="#f5f5f7"/>
+
+      <!-- Viewer 3 -->
+      <circle cx="56" cy="462" r="16" fill="#a78bfa"/>
+      <text x="56" y="467" fill="white" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">JK</text>
+      <text x="84" y="459" fill="#0a0a0a" font-family="Inter, sans-serif" font-size="13" font-weight="600">Jordan Kaplan</text>
+      <text x="184" y="459" fill="#999" font-family="Inter, sans-serif" font-size="11">CFO, Acme (shared today)</text>
+      <text x="1150" y="459" fill="#666" font-family="Inter, sans-serif" font-size="11" text-anchor="end">1 visit · 2m 21s</text>
+
+      <rect x="84" y="476" width="80" height="4" rx="2" fill="#ede9fe"/>
+      <rect x="174" y="476" width="220" height="4" rx="2" fill="#ede9fe"/>
+      <rect x="406" y="476" width="280" height="4" rx="2" fill="#ede9fe"/>
+      <rect x="700" y="476" width="160" height="4" rx="2" fill="#ede9fe"/>
+      <rect x="872" y="476" width="280" height="4" rx="2" fill="#a78bfa"/>
+
+      <text x="700" y="494" fill="#666" font-family="Inter, sans-serif" font-size="9">Jumped to pricing</text>
+      <text x="872" y="494" fill="#a78bfa" font-family="Inter, sans-serif" font-size="9" font-weight="700">Spent 2m on pricing only</text>
+
+      <!-- Recommended follow-up -->
+      <rect x="24" y="512" width="1154" height="144" rx="12" fill="#dcfce7" stroke="#10b981"/>
+      <text x="48" y="544" fill="#166534" font-family="Inter, sans-serif" font-size="13" font-weight="700">✨ Roll recommends: follow up TODAY</text>
+      <text x="48" y="568" fill="#166534" font-family="Inter, sans-serif" font-size="12">CFO was just added and spent 2+ min on pricing. High signal they&apos;re evaluating internally.</text>
+      <text x="48" y="588" fill="#166534" font-family="Inter, sans-serif" font-size="12">Suggested message: "Hi Lisa, I saw Jordan took a look at the proposal. Happy to jump on a 15-min call</text>
+      <text x="48" y="604" fill="#166534" font-family="Inter, sans-serif" font-size="12">to walk through pricing details or customize terms. When works this week?"</text>
+
+      <rect x="960" y="600" width="200" height="36" rx="8" fill="#10b981"/>
+      <text x="1060" y="622" fill="white" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Send suggested follow-up</text>
+    </svg>
+
+    <div class="annotations">
+      <div class="annotation"><div class="annotation-num">1</div><div><strong>4 stat cards superiores</strong> — datos instantáneos de engagement, con "Roll predicts sign probability" como card destacada (confianza en el producto).</div></div>
+      <div class="annotation"><div class="annotation-num">2</div><div><strong>Timeline por viewer</strong> — gráfico de barras por sección mostrando qué leyó cada persona. CFO leyó solo pricing = señal clara de fase de evaluación financiera.</div></div>
+      <div class="annotation"><div class="annotation-num">3</div><div><strong>Identificación de viewers</strong> — no solo "anónimo abrió X veces", sino nombres, roles, relaciones (CFO invitado por Lisa = buying committee expanding).</div></div>
+      <div class="annotation"><div class="annotation-num">4</div><div><strong>Follow-up AI sugerido</strong> — no solo muestra data, genera acción concreta. Mensaje pre-escrito listo para enviar con 1 click.</div></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <strong>Nota final:</strong> estos mockups son SVG hand-rolled de alta fidelidad para que el cliente visualice el producto. La paleta, tipografía, spacing y jerarquía están pensados para transmitir "premium, moderno, hecho por un diseñador senior" — exactamente la ventaja competitiva del cliente vs PandaDoc/Qwilr/Proposify que tienen UX de 2015-2018. El cliente puede iterar estos mockups en Figma antes de escribir código si prefiere.
+  </div>
+
+</div>
+
+</body>
+</html>

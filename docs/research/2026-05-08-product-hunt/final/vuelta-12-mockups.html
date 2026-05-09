@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vuelta 12 — Mockups Combinación D "Contador e-Commerce"</title>
+<style>
+:root {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --ink: #0b1b34;
+  --muted: #5a6b82;
+  --border: #e2e5ec;
+  --brand: #1f3a68;
+  --brand-2: #264a86;
+  --accent: #0f766e;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  --ok: #15803d;
+  --softbg: #f3f5f9;
+  --softbg2: #eef3fa;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background: var(--bg); color: var(--ink); font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; font-size: 15px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
+h1 { color: var(--brand); font-size: 2.2rem; letter-spacing: -0.02em; margin: 0 0 8px 0; }
+.intro { color: var(--muted); max-width: 820px; margin-bottom: 32px; }
+h2 { color: var(--brand); font-size: 1.4rem; margin-top: 48px; }
+.mock { background: white; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 20px 0; }
+.mock svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.caption { padding: 16px 24px; border-top: 1px solid var(--border); background: var(--softbg); }
+.caption h3 { margin: 0 0 6px 0; color: var(--brand); font-size: 1.02rem; }
+.caption p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.annotations { padding: 16px 24px; }
+.annotations ul { margin: 0; padding-left: 20px; font-size: 0.92rem; }
+.annotations li { margin: 4px 0; color: #3b4a66; }
+.palette { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin: 24px 0; }
+.swatches { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.sw { width: 80px; height: 80px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; color: white; font-size: 0.75rem; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+footer { margin-top: 56px; padding: 24px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Mockups — Combinación D "Contador e-Commerce"</h1>
+  <p class="intro">7 pantallas hand-rolled en SVG inline del producto #1 final V12. Paleta sobria corporativa EC-appropriate (azul indigo + verde/rojo señales + neutros cálidos). Sin cyan-neon, sin gradientes morados genéricos. Tipografía propuesta: <strong>Inter</strong> o <strong>Geist Sans</strong> (sans humanista moderna).</p>
+
+  <div class="palette">
+    <h2 style="margin-top:0;">Paleta de colores</h2>
+    <div class="swatches">
+      <div class="sw" style="background:#1f3a68;">#1f3a68<br>Brand</div>
+      <div class="sw" style="background:#264a86;">#264a86<br>Brand 2</div>
+      <div class="sw" style="background:#0f766e;">#0f766e<br>Accent</div>
+      <div class="sw" style="background:#15803d;">#15803d<br>OK</div>
+      <div class="sw" style="background:#b45309;">#b45309<br>Warn</div>
+      <div class="sw" style="background:#b91c1c;">#b91c1c<br>Bad</div>
+      <div class="sw" style="background:#5a6b82;">#5a6b82<br>Muted</div>
+      <div class="sw" style="background:#f3f5f9;color:#0b1b34;text-shadow:none;">#f3f5f9<br>Soft</div>
+    </div>
+  </div>
+
+  <!-- Mockup 1: Dashboard portafolio del contador -->
+  <h2>1. Dashboard portafolio — vista del contador con 40 tiendas</h2>
+  <div class="mock">
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect width="1200" height="700" fill="#f8fafc"/>
+
+      <!-- Sidebar -->
+      <rect x="0" y="0" width="220" height="700" fill="#1f3a68"/>
+      <text x="24" y="44" fill="white" font-family="Inter" font-size="16" font-weight="700">Contador e-Commerce</text>
+      <text x="24" y="62" fill="#a9bbd8" font-family="Inter" font-size="11">Carlos Peñafiel · Studio</text>
+
+      <rect x="12" y="100" width="196" height="36" rx="7" fill="#2a4e82"/>
+      <text x="28" y="122" fill="white" font-family="Inter" font-size="13" font-weight="600">📊 Portafolio</text>
+
+      <text x="28" y="160" fill="#c6d2e8" font-family="Inter" font-size="13">🏪 Tiendas (40)</text>
+      <text x="28" y="190" fill="#c6d2e8" font-family="Inter" font-size="13">📄 Facturas</text>
+      <rect x="150" y="174" width="28" height="18" rx="9" fill="#b91c1c"/>
+      <text x="164" y="187" fill="white" font-family="Inter" font-size="10" text-anchor="middle" font-weight="700">5</text>
+
+      <text x="28" y="220" fill="#c6d2e8" font-family="Inter" font-size="13">⚠️ Alertas</text>
+      <rect x="150" y="204" width="28" height="18" rx="9" fill="#b91c1c"/>
+      <text x="164" y="217" fill="white" font-family="Inter" font-size="10" text-anchor="middle" font-weight="700">5</text>
+
+      <text x="28" y="250" fill="#c6d2e8" font-family="Inter" font-size="13">📈 Analytics</text>
+      <text x="28" y="280" fill="#c6d2e8" font-family="Inter" font-size="13">🔐 Certificado</text>
+      <text x="28" y="310" fill="#c6d2e8" font-family="Inter" font-size="13">⚙️ Ajustes</text>
+
+      <!-- Bottom sidebar -->
+      <rect x="12" y="620" width="196" height="64" rx="8" fill="#1a3059"/>
+      <circle cx="40" cy="652" r="16" fill="#2a4e82"/>
+      <text x="40" y="657" fill="white" font-family="Inter" font-size="12" text-anchor="middle" font-weight="700">CP</text>
+      <text x="64" y="648" fill="white" font-family="Inter" font-size="12" font-weight="600">Carlos Peñafiel</text>
+      <text x="64" y="664" fill="#a9bbd8" font-family="Inter" font-size="10">Studio · 40 tiendas</text>
+
+      <!-- Main header -->
+      <text x="250" y="50" fill="#0b1b34" font-family="Inter" font-size="24" font-weight="700">Portafolio · Mayo 2026</text>
+      <text x="250" y="74" fill="#5a6b82" font-family="Inter" font-size="13">40 tiendas bajo gestión · 847 facturas mes · Última sincronización hace 3 min</text>
+
+      <!-- Search / filter bar -->
+      <rect x="250" y="98" width="320" height="38" rx="8" fill="white" stroke="#e2e5ec"/>
+      <text x="266" y="122" fill="#94a2b8" font-family="Inter" font-size="13">🔍 Buscar tienda...</text>
+
+      <rect x="580" y="98" width="110" height="38" rx="8" fill="white" stroke="#e2e5ec"/>
+      <text x="598" y="122" fill="#0b1b34" font-family="Inter" font-size="12">Filtrar estado ▼</text>
+
+      <rect x="1060" y="98" width="120" height="38" rx="8" fill="#1f3a68"/>
+      <text x="1120" y="122" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="600">+ Agregar tienda</text>
+
+      <!-- Metric cards -->
+      <rect x="250" y="154" width="220" height="94" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="268" y="180" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">VENTAS MES (40 TIENDAS)</text>
+      <text x="268" y="214" fill="#0b1b34" font-family="Inter" font-size="28" font-weight="700">USD 1.24M</text>
+      <text x="268" y="234" fill="#15803d" font-family="Inter" font-size="12" font-weight="600">↑ 8.3% vs abril</text>
+
+      <rect x="480" y="154" width="220" height="94" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="498" y="180" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">FACTURAS EMITIDAS</text>
+      <text x="498" y="214" fill="#0b1b34" font-family="Inter" font-size="28" font-weight="700">847</text>
+      <text x="498" y="234" fill="#5a6b82" font-family="Inter" font-size="12">auto-generadas · 100% autorizadas</text>
+
+      <rect x="710" y="154" width="220" height="94" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="728" y="180" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">IVA A PAGAR MES</text>
+      <text x="728" y="214" fill="#0b1b34" font-family="Inter" font-size="28" font-weight="700">USD 149K</text>
+      <text x="728" y="234" fill="#5a6b82" font-family="Inter" font-size="12">vence día 12 · 7 días restantes</text>
+
+      <rect x="940" y="154" width="240" height="94" rx="10" fill="#fef6f6" stroke="#fbc4c4"/>
+      <text x="958" y="180" fill="#b91c1c" font-family="Inter" font-size="11" font-weight="600">ANULACIONES PENDIENTES 🔴</text>
+      <text x="958" y="214" fill="#b91c1c" font-family="Inter" font-size="28" font-weight="700">5 urgentes</text>
+      <text x="958" y="234" fill="#b91c1c" font-family="Inter" font-size="12">Vencen día 7 (en 2 días)</text>
+
+      <!-- Tabla tiendas -->
+      <rect x="250" y="268" width="930" height="396" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="270" y="300" fill="#0b1b34" font-family="Inter" font-size="15" font-weight="700">Tiendas</text>
+      <text x="320" y="300" fill="#5a6b82" font-family="Inter" font-size="11">Ordenar por: Estado ▼</text>
+
+      <!-- Header tabla -->
+      <line x1="250" y1="316" x2="1180" y2="316" stroke="#e2e5ec"/>
+      <text x="270" y="338" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">TIENDA</text>
+      <text x="480" y="338" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">PLATAFORMA</text>
+      <text x="620" y="338" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">FACTURAS</text>
+      <text x="760" y="338" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">VENTAS MES</text>
+      <text x="920" y="338" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">ESTADO</text>
+      <line x1="250" y1="348" x2="1180" y2="348" stroke="#e2e5ec"/>
+
+      <!-- Fila 1: rojo Regalos Andinos -->
+      <rect x="250" y="352" width="930" height="50" fill="#fef6f6"/>
+      <circle cx="268" cy="378" r="5" fill="#b91c1c"/>
+      <text x="284" y="376" fill="#0b1b34" font-family="Inter" font-size="13" font-weight="600">Regalos Andinos</text>
+      <text x="284" y="392" fill="#5a6b82" font-family="Inter" font-size="10">RUC 1790123456001</text>
+      <text x="480" y="383" fill="#0b1b34" font-family="Inter" font-size="12">🛍️ Shopify</text>
+      <text x="620" y="383" fill="#0b1b34" font-family="Inter" font-size="12">47</text>
+      <text x="760" y="383" fill="#0b1b34" font-family="Inter" font-size="12" font-weight="600">USD 18,450</text>
+      <rect x="920" y="364" width="230" height="30" rx="6" fill="#b91c1c"/>
+      <text x="935" y="384" fill="white" font-family="Inter" font-size="11" font-weight="700">🔴 Anular factura (1 día)</text>
+
+      <!-- Fila 2: rojo BiciShop -->
+      <line x1="250" y1="402" x2="1180" y2="402" stroke="#f3f5f9"/>
+      <circle cx="268" cy="428" r="5" fill="#b91c1c"/>
+      <text x="284" y="426" fill="#0b1b34" font-family="Inter" font-size="13" font-weight="600">BiciShop</text>
+      <text x="284" y="442" fill="#5a6b82" font-family="Inter" font-size="10">RUC 0992345678001</text>
+      <text x="480" y="433" fill="#0b1b34" font-family="Inter" font-size="12">🛍️ Shopify</text>
+      <text x="620" y="433" fill="#0b1b34" font-family="Inter" font-size="12">34</text>
+      <text x="760" y="433" fill="#0b1b34" font-family="Inter" font-size="12" font-weight="600">USD 22,180</text>
+      <rect x="920" y="414" width="230" height="30" rx="6" fill="#b91c1c"/>
+      <text x="935" y="434" fill="white" font-family="Inter" font-size="11" font-weight="700">🔴 Anular factura (2 días)</text>
+
+      <!-- Fila 3: verde Moda Natural -->
+      <line x1="250" y1="452" x2="1180" y2="452" stroke="#f3f5f9"/>
+      <circle cx="268" cy="478" r="5" fill="#15803d"/>
+      <text x="284" y="476" fill="#0b1b34" font-family="Inter" font-size="13" font-weight="600">Moda Natural</text>
+      <text x="284" y="492" fill="#5a6b82" font-family="Inter" font-size="10">RUC 1792888444001</text>
+      <text x="480" y="483" fill="#0b1b34" font-family="Inter" font-size="12">🛍️ Shopify</text>
+      <text x="620" y="483" fill="#0b1b34" font-family="Inter" font-size="12">82</text>
+      <text x="760" y="483" fill="#0b1b34" font-family="Inter" font-size="12" font-weight="600">USD 45,210</text>
+      <text x="920" y="483" fill="#15803d" font-family="Inter" font-size="12" font-weight="600">✓ Al día</text>
+
+      <!-- Fila 4: verde Cosmética Andina -->
+      <line x1="250" y1="502" x2="1180" y2="502" stroke="#f3f5f9"/>
+      <circle cx="268" cy="528" r="5" fill="#15803d"/>
+      <text x="284" y="526" fill="#0b1b34" font-family="Inter" font-size="13" font-weight="600">Cosmética Andina</text>
+      <text x="284" y="542" fill="#5a6b82" font-family="Inter" font-size="10">RUC 1791234560001</text>
+      <text x="480" y="533" fill="#0b1b34" font-family="Inter" font-size="12">🌐 Tiendanube</text>
+      <text x="620" y="533" fill="#0b1b34" font-family="Inter" font-size="12">121</text>
+      <text x="760" y="533" fill="#0b1b34" font-family="Inter" font-size="12" font-weight="600">USD 68,400</text>
+      <text x="920" y="533" fill="#15803d" font-family="Inter" font-size="12" font-weight="600">✓ Al día</text>
+
+      <!-- Fila 5: amarillo Joyería Sol -->
+      <line x1="250" y1="552" x2="1180" y2="552" stroke="#f3f5f9"/>
+      <circle cx="268" cy="578" r="5" fill="#b45309"/>
+      <text x="284" y="576" fill="#0b1b34" font-family="Inter" font-size="13" font-weight="600">Joyería Sol</text>
+      <text x="284" y="592" fill="#5a6b82" font-family="Inter" font-size="10">RUC 0992111222001</text>
+      <text x="480" y="583" fill="#0b1b34" font-family="Inter" font-size="12">🛍️ Shopify</text>
+      <text x="620" y="583" fill="#0b1b34" font-family="Inter" font-size="12">29</text>
+      <text x="760" y="583" fill="#0b1b34" font-family="Inter" font-size="12" font-weight="600">USD 14,220</text>
+      <text x="920" y="583" fill="#b45309" font-family="Inter" font-size="12" font-weight="600">⚠️ Revisar mapeo SKU</text>
+
+      <!-- Fila 6-8: resto -->
+      <line x1="250" y1="602" x2="1180" y2="602" stroke="#f3f5f9"/>
+      <text x="270" y="628" fill="#5a6b82" font-family="Inter" font-size="12">+ 35 tiendas más (34 al día · 1 requiere atención)</text>
+      <text x="940" y="628" fill="#264a86" font-family="Inter" font-size="12" font-weight="600">Ver todas →</text>
+    </svg>
+    <div class="caption">
+      <h3>Pantalla 1 · Dashboard portafolio</h3>
+      <p>Vista consolidada de 40 tiendas del contador Carlos. 4 métricas principales del mes + tabla sortable de tiendas con código semáforo (rojo = anulación urgente, amarillo = atención, verde = al día). Las 5 anulaciones pendientes están priorizadas arriba en la tabla para acción inmediata antes del día 7.</p>
+    </div>
+  </div>
+
+  <!-- Mockup 2: Vista detalle tienda -->
+  <h2>2. Vista detalle de una tienda — Moda Natural</h2>
+  <div class="mock">
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect width="1200" height="700" fill="#f8fafc"/>
+
+      <!-- Sidebar -->
+      <rect x="0" y="0" width="220" height="700" fill="#1f3a68"/>
+      <text x="24" y="44" fill="white" font-family="Inter" font-size="16" font-weight="700">Contador e-Commerce</text>
+      <text x="28" y="130" fill="#c6d2e8" font-family="Inter" font-size="13">📊 Portafolio</text>
+      <rect x="12" y="150" width="196" height="36" rx="7" fill="#2a4e82"/>
+      <text x="28" y="172" fill="white" font-family="Inter" font-size="13" font-weight="600">🏪 Tiendas (40)</text>
+      <text x="28" y="202" fill="#c6d2e8" font-family="Inter" font-size="13">📄 Facturas</text>
+      <text x="28" y="232" fill="#c6d2e8" font-family="Inter" font-size="13">⚠️ Alertas</text>
+
+      <!-- Breadcrumb + header -->
+      <text x="250" y="46" fill="#5a6b82" font-family="Inter" font-size="12">Portafolio › Tiendas › Moda Natural</text>
+      <text x="250" y="78" fill="#0b1b34" font-family="Inter" font-size="22" font-weight="700">Moda Natural</text>
+      <text x="250" y="98" fill="#5a6b82" font-family="Inter" font-size="12">RUC 1792888444001 · Shopify · Conectada hace 8 meses · Dueña: María Sánchez</text>
+
+      <rect x="1060" y="54" width="120" height="34" rx="6" fill="white" stroke="#e2e5ec"/>
+      <text x="1120" y="76" fill="#0b1b34" font-family="Inter" font-size="12" text-anchor="middle">Export PDF ⬇</text>
+
+      <!-- Tabs -->
+      <rect x="250" y="118" width="930" height="40" rx="6" fill="white" stroke="#e2e5ec"/>
+      <rect x="258" y="126" width="110" height="26" rx="5" fill="#e0ebf8"/>
+      <text x="313" y="143" fill="#264a86" font-family="Inter" font-size="12" text-anchor="middle" font-weight="600">Resumen</text>
+      <text x="410" y="143" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">Facturas (82)</text>
+      <text x="540" y="143" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">Anulaciones (3)</text>
+      <text x="670" y="143" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">Productos (47)</text>
+      <text x="790" y="143" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">Configuración</text>
+
+      <!-- Métricas -->
+      <rect x="250" y="176" width="300" height="100" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="268" y="202" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">VENTAS MES</text>
+      <text x="268" y="238" fill="#0b1b34" font-family="Inter" font-size="30" font-weight="700">USD 45,210</text>
+      <text x="268" y="258" fill="#15803d" font-family="Inter" font-size="12" font-weight="600">↑ 12% vs abril · 82 pedidos</text>
+
+      <rect x="560" y="176" width="300" height="100" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="578" y="202" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">FACTURAS SRI EMITIDAS</text>
+      <text x="578" y="238" fill="#0b1b34" font-family="Inter" font-size="30" font-weight="700">82 / 82</text>
+      <text x="578" y="258" fill="#15803d" font-family="Inter" font-size="12" font-weight="600">100% autorizadas · 0 pendientes</text>
+
+      <rect x="870" y="176" width="310" height="100" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="888" y="202" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">ANULACIONES MES</text>
+      <text x="888" y="238" fill="#0b1b34" font-family="Inter" font-size="30" font-weight="700">3 / 3</text>
+      <text x="888" y="258" fill="#15803d" font-family="Inter" font-size="12" font-weight="600">Todas anuladas a tiempo (día 7)</text>
+
+      <!-- Gráfica ventas -->
+      <rect x="250" y="296" width="610" height="260" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="270" y="322" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">Ventas por día · Mayo 2026</text>
+      <text x="270" y="340" fill="#5a6b82" font-family="Inter" font-size="11">Últimos 30 días</text>
+
+      <!-- Bars chart -->
+      <g transform="translate(270, 360)">
+        <rect x="0" y="130" width="14" height="30" fill="#cfd7e4"/>
+        <rect x="20" y="110" width="14" height="50" fill="#cfd7e4"/>
+        <rect x="40" y="80" width="14" height="80" fill="#8fa9d2"/>
+        <rect x="60" y="100" width="14" height="60" fill="#cfd7e4"/>
+        <rect x="80" y="60" width="14" height="100" fill="#8fa9d2"/>
+        <rect x="100" y="50" width="14" height="110" fill="#1f3a68"/>
+        <rect x="120" y="70" width="14" height="90" fill="#8fa9d2"/>
+        <rect x="140" y="45" width="14" height="115" fill="#1f3a68"/>
+        <rect x="160" y="35" width="14" height="125" fill="#1f3a68"/>
+        <rect x="180" y="90" width="14" height="70" fill="#cfd7e4"/>
+        <rect x="200" y="100" width="14" height="60" fill="#cfd7e4"/>
+        <rect x="220" y="70" width="14" height="90" fill="#8fa9d2"/>
+        <rect x="240" y="60" width="14" height="100" fill="#8fa9d2"/>
+        <rect x="260" y="45" width="14" height="115" fill="#1f3a68"/>
+        <rect x="280" y="55" width="14" height="105" fill="#1f3a68"/>
+        <rect x="300" y="85" width="14" height="75" fill="#8fa9d2"/>
+        <rect x="320" y="95" width="14" height="65" fill="#cfd7e4"/>
+        <rect x="340" y="75" width="14" height="85" fill="#8fa9d2"/>
+        <rect x="360" y="50" width="14" height="110" fill="#1f3a68"/>
+        <rect x="380" y="40" width="14" height="120" fill="#1f3a68"/>
+        <rect x="400" y="70" width="14" height="90" fill="#8fa9d2"/>
+        <rect x="420" y="65" width="14" height="95" fill="#8fa9d2"/>
+        <rect x="440" y="80" width="14" height="80" fill="#8fa9d2"/>
+        <rect x="460" y="55" width="14" height="105" fill="#1f3a68"/>
+        <rect x="480" y="70" width="14" height="90" fill="#8fa9d2"/>
+        <rect x="500" y="90" width="14" height="70" fill="#cfd7e4"/>
+        <rect x="520" y="60" width="14" height="100" fill="#8fa9d2"/>
+        <rect x="540" y="50" width="14" height="110" fill="#1f3a68"/>
+        <rect x="560" y="40" width="14" height="120" fill="#1f3a68"/>
+        <line x1="0" y1="160" x2="574" y2="160" stroke="#cfd7e4"/>
+        <text x="0" y="176" fill="#94a2b8" font-family="Inter" font-size="9">1 may</text>
+        <text x="280" y="176" fill="#94a2b8" font-family="Inter" font-size="9">15 may</text>
+        <text x="544" y="176" fill="#94a2b8" font-family="Inter" font-size="9">30 may</text>
+      </g>
+
+      <!-- Panel lateral alertas -->
+      <rect x="870" y="296" width="310" height="260" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="888" y="322" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">Alertas activas</text>
+
+      <rect x="888" y="340" width="274" height="54" rx="6" fill="#f0f7f3" stroke="#a7d1bb"/>
+      <text x="900" y="358" fill="#15803d" font-family="Inter" font-size="11" font-weight="600">✓ SIN ALERTAS CRÍTICAS</text>
+      <text x="900" y="378" fill="#0b1b34" font-family="Inter" font-size="11">Todas las facturas están al día</text>
+
+      <text x="888" y="418" fill="#0b1b34" font-family="Inter" font-size="13" font-weight="700">Última anulación</text>
+      <rect x="888" y="430" width="274" height="50" rx="6" fill="#f3f5f9"/>
+      <text x="900" y="450" fill="#0b1b34" font-family="Inter" font-size="11" font-weight="600">001-001-000000823</text>
+      <text x="900" y="468" fill="#5a6b82" font-family="Inter" font-size="10">Anulada: 06 mayo · 1 día antes del límite ✓</text>
+
+      <text x="888" y="502" fill="#0b1b34" font-family="Inter" font-size="13" font-weight="700">Contacto dueña</text>
+      <text x="888" y="522" fill="#0b1b34" font-family="Inter" font-size="11">María Sánchez</text>
+      <text x="888" y="540" fill="#5a6b82" font-family="Inter" font-size="11">maria@modanatural.ec</text>
+
+      <!-- Footer actions -->
+      <rect x="250" y="578" width="930" height="80" rx="10" fill="#eef3fa" stroke="#cbd6ea"/>
+      <text x="272" y="608" fill="#264a86" font-family="Inter" font-size="14" font-weight="700">💡 Sugerencias</text>
+      <text x="272" y="630" fill="#0b1b34" font-family="Inter" font-size="12">· Actualizar mapeo SKU de 3 productos nuevos agregados esta semana</text>
+      <text x="272" y="648" fill="#0b1b34" font-family="Inter" font-size="12">· Facturación IVA a pagar día 12 mayo: USD 5,425</text>
+    </svg>
+    <div class="caption">
+      <h3>Pantalla 2 · Vista detalle tienda</h3>
+      <p>Drill-down a una tienda individual. Métricas del mes + gráfica de ventas diarias + panel de alertas activas + última anulación con indicador "anulada 1 día antes del límite" (indicador de éxito operativo). Permite export PDF custom para cuando el dueño de la tienda pregunte "¿cómo vamos?".</p>
+    </div>
+  </div>
+
+  <!-- Mockup 3: Radar SRI alerta -->
+  <h2>3. Módulo Radar SRI — alerta anulación día 7</h2>
+  <div class="mock">
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect width="1200" height="700" fill="#f8fafc"/>
+
+      <!-- Sidebar -->
+      <rect x="0" y="0" width="220" height="700" fill="#1f3a68"/>
+      <text x="24" y="44" fill="white" font-family="Inter" font-size="16" font-weight="700">Contador e-Commerce</text>
+      <text x="28" y="130" fill="#c6d2e8" font-family="Inter" font-size="13">📊 Portafolio</text>
+      <text x="28" y="160" fill="#c6d2e8" font-family="Inter" font-size="13">🏪 Tiendas</text>
+      <text x="28" y="190" fill="#c6d2e8" font-family="Inter" font-size="13">📄 Facturas</text>
+      <rect x="12" y="210" width="196" height="36" rx="7" fill="#2a4e82"/>
+      <text x="28" y="232" fill="white" font-family="Inter" font-size="13" font-weight="600">⚠️ Alertas (5)</text>
+
+      <!-- WhatsApp notification at top right -->
+      <rect x="960" y="30" width="220" height="128" rx="12" fill="white" stroke="#cfd7e4"/>
+      <rect x="960" y="30" width="220" height="36" rx="12" fill="#128c7e"/>
+      <text x="975" y="53" fill="white" font-family="Inter" font-size="11" font-weight="700">💬 WhatsApp Business</text>
+      <rect x="972" y="76" width="198" height="72" rx="8" fill="#dcf8c6"/>
+      <text x="982" y="95" fill="#0b1b34" font-family="Inter" font-size="10" font-weight="700">⚠️ Anulación pendiente</text>
+      <text x="982" y="110" fill="#0b1b34" font-family="Inter" font-size="10">Regalos Andinos · 000000847</text>
+      <text x="982" y="125" fill="#b91c1c" font-family="Inter" font-size="10" font-weight="700">Vence día 5 (en 1 día)</text>
+      <text x="982" y="140" fill="#5a6b82" font-family="Inter" font-size="9">10:45 AM ✓✓</text>
+
+      <!-- Header -->
+      <text x="250" y="50" fill="#0b1b34" font-family="Inter" font-size="22" font-weight="700">⚠️ Radar SRI · Anulaciones pendientes</text>
+      <text x="250" y="74" fill="#5a6b82" font-family="Inter" font-size="13">5 facturas requieren anulación antes del día 7 · Resolución NAC-DGERCGC25-00000017</text>
+
+      <!-- Alerta crítica 1 -->
+      <rect x="250" y="104" width="930" height="120" rx="12" fill="#fef6f6" stroke="#fbc4c4" stroke-width="2"/>
+      <text x="270" y="134" fill="#b91c1c" font-family="Inter" font-size="16" font-weight="700">🔴 CRÍTICA · Vence MAÑANA</text>
+
+      <text x="270" y="166" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">Regalos Andinos</text>
+      <text x="270" y="185" fill="#5a6b82" font-family="Inter" font-size="12">Factura: 001-001-000000847 · Emitida: 28 abril 2026 · Monto: USD 234.50</text>
+      <text x="270" y="205" fill="#5a6b82" font-family="Inter" font-size="12">Nota crédito Shopify detectada: 28 abril (cliente devolvió producto)</text>
+
+      <text x="870" y="144" fill="#b91c1c" font-family="Inter" font-size="13" font-weight="700">Fecha límite:</text>
+      <text x="870" y="164" fill="#b91c1c" font-family="Inter" font-size="20" font-weight="700">05 mayo 2026</text>
+      <text x="870" y="184" fill="#b91c1c" font-family="Inter" font-size="12">(1 día restante)</text>
+      <rect x="870" y="194" width="220" height="30" rx="6" fill="#b91c1c"/>
+      <text x="980" y="214" fill="white" font-family="Inter" font-size="12" text-anchor="middle" font-weight="700">🔴 Anular ahora →</text>
+
+      <!-- Alerta crítica 2 -->
+      <rect x="250" y="236" width="930" height="120" rx="12" fill="#fef6f6" stroke="#fbc4c4"/>
+      <text x="270" y="266" fill="#b91c1c" font-family="Inter" font-size="16" font-weight="700">🔴 CRÍTICA · Vence en 2 días</text>
+
+      <text x="270" y="298" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">BiciShop</text>
+      <text x="270" y="317" fill="#5a6b82" font-family="Inter" font-size="12">Factura: 002-001-000000381 · Emitida: 29 abril · Monto: USD 1,120.00</text>
+      <text x="270" y="337" fill="#5a6b82" font-family="Inter" font-size="12">Refund Shopify detectado: 29 abril (devolución parcial)</text>
+
+      <text x="870" y="276" fill="#b91c1c" font-family="Inter" font-size="13" font-weight="700">Fecha límite:</text>
+      <text x="870" y="296" fill="#b91c1c" font-family="Inter" font-size="20" font-weight="700">06 mayo 2026</text>
+      <text x="870" y="316" fill="#b91c1c" font-family="Inter" font-size="12">(2 días restantes)</text>
+      <rect x="870" y="326" width="220" height="30" rx="6" fill="#b91c1c"/>
+      <text x="980" y="346" fill="white" font-family="Inter" font-size="12" text-anchor="middle" font-weight="700">🔴 Anular ahora →</text>
+
+      <!-- Alerta amarilla -->
+      <rect x="250" y="368" width="930" height="100" rx="12" fill="#fdf8ed" stroke="#f5d68c"/>
+      <text x="270" y="398" fill="#b45309" font-family="Inter" font-size="14" font-weight="700">⚠️ ALTA · Vence en 3 días</text>
+      <text x="270" y="420" fill="#0b1b34" font-family="Inter" font-size="13" font-weight="600">Joyería Sol · Factura 003-001-000000192 · USD 89.00</text>
+      <text x="270" y="438" fill="#5a6b82" font-family="Inter" font-size="11">Fecha límite: 07 mayo 2026</text>
+      <rect x="870" y="408" width="220" height="30" rx="6" fill="#b45309"/>
+      <text x="980" y="428" fill="white" font-family="Inter" font-size="12" text-anchor="middle" font-weight="700">Anular</text>
+
+      <!-- +2 más -->
+      <rect x="250" y="480" width="930" height="60" rx="12" fill="white" stroke="#e2e5ec"/>
+      <text x="270" y="515" fill="#0b1b34" font-family="Inter" font-size="13">+ 2 alertas adicionales vencen en 4-6 días</text>
+      <text x="1100" y="515" fill="#264a86" font-family="Inter" font-size="12" font-weight="600">Ver todas →</text>
+
+      <!-- Info box resolución SRI -->
+      <rect x="250" y="556" width="930" height="100" rx="12" fill="#eef3fa" stroke="#cbd6ea"/>
+      <text x="270" y="582" fill="#264a86" font-family="Inter" font-size="13" font-weight="700">ℹ️ Sobre la Resolución NAC-DGERCGC25-00000017</text>
+      <text x="270" y="604" fill="#0b1b34" font-family="Inter" font-size="12">Desde julio 2025, el SRI redujo el plazo de anulación de facturas electrónicas del día 10 al día 7 del mes siguiente.</text>
+      <text x="270" y="624" fill="#0b1b34" font-family="Inter" font-size="12">Multa por comprobantes no anulados en plazo: USD 80-200 por caso + pérdida crédito fiscal IVA (12%).</text>
+      <text x="270" y="644" fill="#264a86" font-family="Inter" font-size="12" font-weight="600">Leer resolución completa SRI →</text>
+    </svg>
+    <div class="caption">
+      <h3>Pantalla 3 · Radar SRI · Alertas anulaciones día 7</h3>
+      <p>Vista centralizada de todas las anulaciones pendientes ordenadas por urgencia. Notificación WhatsApp paralela al dashboard (top-right) para asegurar que Carlos ve la alerta aunque no esté logueado en ese momento. Card informativa abajo explica la regulación NAC-DGERCGC25-00000017 para contexto legal.</p>
+    </div>
+  </div>
+
+  <!-- Mockup 4: Onboarding wizard -->
+  <h2>4. Onboarding wizard — conectar primera tienda</h2>
+  <div class="mock">
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect width="1200" height="700" fill="#f8fafc"/>
+
+      <!-- Header minimal (no sidebar en onboarding) -->
+      <text x="40" y="48" fill="#1f3a68" font-family="Inter" font-size="18" font-weight="700">Contador e-Commerce</text>
+      <text x="1120" y="48" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="end">Salir wizard ✕</text>
+
+      <!-- Progress steps -->
+      <g transform="translate(80, 100)">
+        <line x1="40" y1="20" x2="1000" y2="20" stroke="#e2e5ec" stroke-width="2"/>
+        <line x1="40" y1="20" x2="600" y2="20" stroke="#1f3a68" stroke-width="2"/>
+
+        <!-- Step 1 done -->
+        <circle cx="40" cy="20" r="16" fill="#1f3a68"/>
+        <text x="40" y="25" fill="white" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">✓</text>
+        <text x="40" y="56" fill="#5a6b82" font-family="Inter" font-size="10" text-anchor="middle">Perfil</text>
+
+        <circle cx="180" cy="20" r="16" fill="#1f3a68"/>
+        <text x="180" y="25" fill="white" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">✓</text>
+        <text x="180" y="56" fill="#5a6b82" font-family="Inter" font-size="10" text-anchor="middle">Régimen fiscal</text>
+
+        <circle cx="320" cy="20" r="16" fill="#1f3a68"/>
+        <text x="320" y="25" fill="white" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">✓</text>
+        <text x="320" y="56" fill="#5a6b82" font-family="Inter" font-size="10" text-anchor="middle">Certificado</text>
+
+        <circle cx="460" cy="20" r="16" fill="#1f3a68"/>
+        <text x="460" y="25" fill="white" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">✓</text>
+        <text x="460" y="56" fill="#5a6b82" font-family="Inter" font-size="10" text-anchor="middle">Software contable</text>
+
+        <!-- Step 5 active -->
+        <circle cx="600" cy="20" r="18" fill="#264a86" stroke="white" stroke-width="3"/>
+        <text x="600" y="26" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">5</text>
+        <text x="600" y="56" fill="#264a86" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">Conectar tienda</text>
+
+        <!-- Step 6-8 pending -->
+        <circle cx="740" cy="20" r="14" fill="white" stroke="#cfd7e4" stroke-width="2"/>
+        <text x="740" y="25" fill="#94a2b8" font-family="Inter" font-size="11" text-anchor="middle" font-weight="600">6</text>
+        <text x="740" y="56" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="middle">Mapeo SKU</text>
+
+        <circle cx="880" cy="20" r="14" fill="white" stroke="#cfd7e4" stroke-width="2"/>
+        <text x="880" y="25" fill="#94a2b8" font-family="Inter" font-size="11" text-anchor="middle" font-weight="600">7</text>
+        <text x="880" y="56" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="middle">Equipo</text>
+
+        <circle cx="1000" cy="20" r="14" fill="white" stroke="#cfd7e4" stroke-width="2"/>
+        <text x="1000" y="25" fill="#94a2b8" font-family="Inter" font-size="11" text-anchor="middle" font-weight="600">8</text>
+        <text x="1000" y="56" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="middle">Listo</text>
+      </g>
+
+      <!-- Content -->
+      <text x="600" y="230" fill="#0b1b34" font-family="Inter" font-size="30" text-anchor="middle" font-weight="700">Conecta tu primera tienda</text>
+      <text x="600" y="262" fill="#5a6b82" font-family="Inter" font-size="14" text-anchor="middle">Elige la plataforma donde están las tiendas de tus clientes</text>
+
+      <!-- Cards plataformas -->
+      <g transform="translate(280, 300)">
+        <!-- Shopify card -->
+        <rect x="0" y="0" width="290" height="220" rx="14" fill="white" stroke="#264a86" stroke-width="3"/>
+        <rect x="0" y="0" width="290" height="220" rx="14" fill="#eef3fa" opacity="0.3"/>
+        <circle cx="145" cy="60" r="30" fill="#95bf47"/>
+        <text x="145" y="68" fill="white" font-family="Inter" font-size="22" text-anchor="middle" font-weight="700">S</text>
+        <text x="145" y="118" fill="#0b1b34" font-family="Inter" font-size="20" text-anchor="middle" font-weight="700">Shopify</text>
+        <text x="145" y="144" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">OAuth + webhooks</text>
+        <text x="145" y="162" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">Sync automático</text>
+        <text x="145" y="190" fill="#15803d" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">✓ Seleccionado</text>
+
+        <!-- Tiendanube card -->
+        <rect x="310" y="0" width="290" height="220" rx="14" fill="white" stroke="#e2e5ec"/>
+        <circle cx="455" cy="60" r="30" fill="#2081c3"/>
+        <text x="455" y="68" fill="white" font-family="Inter" font-size="22" text-anchor="middle" font-weight="700">T</text>
+        <text x="455" y="118" fill="#0b1b34" font-family="Inter" font-size="20" text-anchor="middle" font-weight="700">Tiendanube</text>
+        <text x="455" y="144" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">OAuth + webhooks</text>
+        <text x="455" y="162" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">Próximamente</text>
+        <rect x="405" y="178" width="100" height="20" rx="10" fill="#fef3d7"/>
+        <text x="455" y="192" fill="#b45309" font-family="Inter" font-size="10" text-anchor="middle" font-weight="600">v2 · mes 2</text>
+      </g>
+
+      <!-- URL input -->
+      <rect x="280" y="540" width="640" height="70" rx="10" fill="white" stroke="#cfd7e4"/>
+      <text x="296" y="566" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">URL DE LA TIENDA SHOPIFY</text>
+      <text x="296" y="592" fill="#0b1b34" font-family="Inter" font-size="15">moda-natural.myshopify.com</text>
+      <rect x="776" y="552" width="128" height="42" rx="8" fill="#1f3a68"/>
+      <text x="840" y="578" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="600">Conectar →</text>
+
+      <!-- Help text -->
+      <text x="600" y="646" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">💡 La dueña de la tienda recibirá un email para autorizar el acceso OAuth · ~60 segundos</text>
+    </svg>
+    <div class="caption">
+      <h3>Pantalla 4 · Onboarding wizard · Paso 5 de 8</h3>
+      <p>Wizard de 8 pasos progresivos. En este momento Carlos elige Shopify (Tiendanube marcado "v2 mes 2" para setear expectativas). La URL se ingresa y OAuth handshake envía email al dueño de la tienda. Onboarding completo: 20 minutos primera tienda, 2 minutos por tienda adicional.</p>
+    </div>
+  </div>
+
+  <!-- Mockup 5: Pricing -->
+  <h2>5. Pricing page — 3 tiers workspace + per-tienda</h2>
+  <div class="mock">
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect width="1200" height="700" fill="#f8fafc"/>
+
+      <!-- Header landing -->
+      <text x="40" y="48" fill="#1f3a68" font-family="Inter" font-size="18" font-weight="700">Contador e-Commerce</text>
+      <text x="900" y="48" fill="#5a6b82" font-family="Inter" font-size="13">Producto</text>
+      <text x="970" y="48" fill="#5a6b82" font-family="Inter" font-size="13">Precios</text>
+      <text x="1030" y="48" fill="#5a6b82" font-family="Inter" font-size="13">Docs</text>
+      <rect x="1080" y="30" width="100" height="32" rx="6" fill="#1f3a68"/>
+      <text x="1130" y="50" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="600">Probar 14d</text>
+
+      <!-- Title -->
+      <text x="600" y="130" fill="#0b1b34" font-family="Inter" font-size="34" text-anchor="middle" font-weight="700">Precios simples. Escalan con tu portafolio.</text>
+      <text x="600" y="162" fill="#5a6b82" font-family="Inter" font-size="15" text-anchor="middle">Workspace por contador + precio por cada tienda monitoreada. Anual 20% off.</text>
+
+      <!-- Toggle -->
+      <g transform="translate(500, 188)">
+        <rect x="0" y="0" width="200" height="36" rx="18" fill="white" stroke="#cfd7e4"/>
+        <rect x="100" y="2" width="100" height="32" rx="16" fill="#1f3a68"/>
+        <text x="50" y="22" fill="#5a6b82" font-family="Inter" font-size="12" text-anchor="middle">Mensual</text>
+        <text x="150" y="22" fill="white" font-family="Inter" font-size="12" text-anchor="middle" font-weight="600">Anual · 20% off</text>
+      </g>
+
+      <!-- 3 pricing cards -->
+      <g transform="translate(100, 248)">
+        <!-- Solo -->
+        <rect x="0" y="0" width="320" height="380" rx="14" fill="white" stroke="#e2e5ec"/>
+        <text x="30" y="40" fill="#0b1b34" font-family="Inter" font-size="16" font-weight="700">Solo</text>
+        <text x="30" y="62" fill="#5a6b82" font-family="Inter" font-size="12">Contador indie · 10-20 tiendas</text>
+
+        <text x="30" y="110" fill="#0b1b34" font-family="Inter" font-size="36" font-weight="700">USD 63</text>
+        <text x="135" y="110" fill="#5a6b82" font-family="Inter" font-size="13">/mes</text>
+        <text x="30" y="128" fill="#5a6b82" font-family="Inter" font-size="11">+ USD 15/tienda · Anual 20% off</text>
+
+        <line x1="30" y1="148" x2="290" y2="148" stroke="#e2e5ec"/>
+        <text x="30" y="176" fill="#0b1b34" font-family="Inter" font-size="12">✓ Shopify sync automático</text>
+        <text x="30" y="200" fill="#0b1b34" font-family="Inter" font-size="12">✓ Radar SRI anulaciones día 7</text>
+        <text x="30" y="224" fill="#0b1b34" font-family="Inter" font-size="12">✓ Siigo o Alegra integration</text>
+        <text x="30" y="248" fill="#0b1b34" font-family="Inter" font-size="12">✓ Dashboard portafolio</text>
+        <text x="30" y="272" fill="#94a2b8" font-family="Inter" font-size="12">— Sin Tiendanube (v2)</text>
+        <text x="30" y="296" fill="#94a2b8" font-family="Inter" font-size="12">— Solo 1 contador (sin team)</text>
+
+        <rect x="30" y="320" width="260" height="40" rx="7" fill="white" stroke="#264a86" stroke-width="2"/>
+        <text x="160" y="345" fill="#264a86" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">Empezar prueba</text>
+      </g>
+
+      <g transform="translate(440, 222)">
+        <!-- Studio (destacado) -->
+        <rect x="0" y="26" width="320" height="406" rx="14" fill="white" stroke="#264a86" stroke-width="3"/>
+        <rect x="0" y="0" width="140" height="28" rx="14" fill="#264a86"/>
+        <text x="70" y="19" fill="white" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">⭐ MÁS POPULAR</text>
+
+        <text x="30" y="66" fill="#0b1b34" font-family="Inter" font-size="16" font-weight="700">Studio</text>
+        <text x="30" y="88" fill="#5a6b82" font-family="Inter" font-size="12">Contador flat-fee · 20-50 tiendas</text>
+
+        <text x="30" y="136" fill="#0b1b34" font-family="Inter" font-size="36" font-weight="700">USD 119</text>
+        <text x="157" y="136" fill="#5a6b82" font-family="Inter" font-size="13">/mes</text>
+        <text x="30" y="154" fill="#5a6b82" font-family="Inter" font-size="11">+ USD 12/tienda · Anual 20% off</text>
+
+        <rect x="30" y="164" width="260" height="32" rx="6" fill="#eef3fa"/>
+        <text x="42" y="184" fill="#264a86" font-family="Inter" font-size="11" font-weight="700">Ejemplo: 40 tiendas = USD 599/mes</text>
+
+        <line x1="30" y1="216" x2="290" y2="216" stroke="#e2e5ec"/>
+        <text x="30" y="244" fill="#0b1b34" font-family="Inter" font-size="12">✓ Todo de Solo</text>
+        <text x="30" y="268" fill="#0b1b34" font-family="Inter" font-size="12">✓ Tiendanube integration</text>
+        <text x="30" y="292" fill="#0b1b34" font-family="Inter" font-size="12">✓ Alegra + Contifico además Siigo</text>
+        <text x="30" y="316" fill="#0b1b34" font-family="Inter" font-size="12">✓ WhatsApp alertas (Twilio)</text>
+        <text x="30" y="340" fill="#0b1b34" font-family="Inter" font-size="12">✓ 3 contadores team + SSO</text>
+
+        <rect x="30" y="360" width="260" height="40" rx="7" fill="#1f3a68"/>
+        <text x="160" y="385" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">Empezar prueba 14d →</text>
+      </g>
+
+      <g transform="translate(780, 248)">
+        <!-- Enterprise -->
+        <rect x="0" y="0" width="320" height="380" rx="14" fill="white" stroke="#e2e5ec"/>
+        <text x="30" y="40" fill="#0b1b34" font-family="Inter" font-size="16" font-weight="700">Enterprise</text>
+        <text x="30" y="62" fill="#5a6b82" font-family="Inter" font-size="12">Estudio 60+ tiendas</text>
+
+        <text x="30" y="110" fill="#0b1b34" font-family="Inter" font-size="36" font-weight="700">USD 239</text>
+        <text x="153" y="110" fill="#5a6b82" font-family="Inter" font-size="13">/mes</text>
+        <text x="30" y="128" fill="#5a6b82" font-family="Inter" font-size="11">+ USD 9.60/tienda · Anual 20% off</text>
+
+        <line x1="30" y1="148" x2="290" y2="148" stroke="#e2e5ec"/>
+        <text x="30" y="176" fill="#0b1b34" font-family="Inter" font-size="12">✓ Todo de Studio</text>
+        <text x="30" y="200" fill="#0b1b34" font-family="Inter" font-size="12">✓ API pública + webhooks</text>
+        <text x="30" y="224" fill="#0b1b34" font-family="Inter" font-size="12">✓ SSO + 15 seats team</text>
+        <text x="30" y="248" fill="#0b1b34" font-family="Inter" font-size="12">✓ Custom branding portal</text>
+        <text x="30" y="272" fill="#0b1b34" font-family="Inter" font-size="12">✓ Soporte prioritario</text>
+        <text x="30" y="296" fill="#0b1b34" font-family="Inter" font-size="12">✓ Tiendanube LATAM (AR/MX/CO)</text>
+
+        <rect x="30" y="320" width="260" height="40" rx="7" fill="white" stroke="#264a86" stroke-width="2"/>
+        <text x="160" y="345" fill="#264a86" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">Contactar ventas</text>
+      </g>
+    </svg>
+    <div class="caption">
+      <h3>Pantalla 5 · Pricing · 3 tiers + annual toggle</h3>
+      <p>Precios transparentes con tier Studio destacado como "más popular" (anchor psicológico). Ejemplo numérico inline "40 tiendas = USD 599/mes" evita cálculos mentales. Toggle annual/mensual con "20% off" prominente. Enterprise customizable para estudios &gt;60 tiendas.</p>
+    </div>
+  </div>
+
+  <!-- Mockup 6: Factura individual / detalle sync -->
+  <h2>6. Upload factura Shopify → SRI (flujo interno)</h2>
+  <div class="mock">
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect width="1200" height="700" fill="#f8fafc"/>
+
+      <!-- Sidebar -->
+      <rect x="0" y="0" width="220" height="700" fill="#1f3a68"/>
+      <text x="24" y="44" fill="white" font-family="Inter" font-size="16" font-weight="700">Contador e-Commerce</text>
+      <text x="28" y="130" fill="#c6d2e8" font-family="Inter" font-size="13">📊 Portafolio</text>
+      <text x="28" y="160" fill="#c6d2e8" font-family="Inter" font-size="13">🏪 Tiendas</text>
+      <rect x="12" y="180" width="196" height="36" rx="7" fill="#2a4e82"/>
+      <text x="28" y="202" fill="white" font-family="Inter" font-size="13" font-weight="600">📄 Facturas</text>
+
+      <!-- Header -->
+      <text x="250" y="50" fill="#5a6b82" font-family="Inter" font-size="12">Facturas › Moda Natural › Pedido #1247</text>
+      <text x="250" y="82" fill="#0b1b34" font-family="Inter" font-size="22" font-weight="700">Factura electrónica 001-001-000000903</text>
+      <text x="250" y="104" fill="#5a6b82" font-family="Inter" font-size="13">Pedido Shopify #1247 · Emitida 04 mayo 2026 · Autorización SRI en 12 segundos</text>
+
+      <!-- Status bar -->
+      <rect x="250" y="130" width="930" height="56" rx="10" fill="#f0f7f3" stroke="#a7d1bb"/>
+      <circle cx="278" cy="158" r="14" fill="#15803d"/>
+      <text x="278" y="163" fill="white" font-family="Inter" font-size="14" text-anchor="middle" font-weight="700">✓</text>
+      <text x="306" y="155" fill="#15803d" font-family="Inter" font-size="13" font-weight="700">FACTURA AUTORIZADA POR SRI</text>
+      <text x="306" y="173" fill="#0f766e" font-family="Inter" font-size="11">Nº autorización: 1234567890123456789012345678901234567890123456789</text>
+      <text x="1120" y="165" fill="#5a6b82" font-family="Inter" font-size="11" text-anchor="end">Descargar XML ⬇ · PDF ⬇</text>
+
+      <!-- Flujo visual -->
+      <text x="250" y="220" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">Flujo de sincronización</text>
+
+      <g transform="translate(250, 236)">
+        <!-- Step 1 -->
+        <rect x="0" y="0" width="170" height="110" rx="10" fill="white" stroke="#a7d1bb"/>
+        <circle cx="85" cy="28" r="14" fill="#15803d"/>
+        <text x="85" y="33" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">1</text>
+        <text x="85" y="60" fill="#15803d" font-family="Inter" font-size="12" text-anchor="middle" font-weight="700">✓ Shopify</text>
+        <text x="85" y="78" fill="#0b1b34" font-family="Inter" font-size="10" text-anchor="middle">Pedido recibido</text>
+        <text x="85" y="92" fill="#5a6b82" font-family="Inter" font-size="9" text-anchor="middle">04/05 10:32:15</text>
+
+        <text x="180" y="65" fill="#15803d" font-family="Inter" font-size="20">→</text>
+
+        <!-- Step 2 -->
+        <rect x="200" y="0" width="170" height="110" rx="10" fill="white" stroke="#a7d1bb"/>
+        <circle cx="285" cy="28" r="14" fill="#15803d"/>
+        <text x="285" y="33" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">2</text>
+        <text x="285" y="60" fill="#15803d" font-family="Inter" font-size="12" text-anchor="middle" font-weight="700">✓ Siigo</text>
+        <text x="285" y="78" fill="#0b1b34" font-family="Inter" font-size="10" text-anchor="middle">Cliente + factura</text>
+        <text x="285" y="92" fill="#5a6b82" font-family="Inter" font-size="9" text-anchor="middle">04/05 10:32:18</text>
+
+        <text x="380" y="65" fill="#15803d" font-family="Inter" font-size="20">→</text>
+
+        <!-- Step 3 -->
+        <rect x="400" y="0" width="170" height="110" rx="10" fill="white" stroke="#a7d1bb"/>
+        <circle cx="485" cy="28" r="14" fill="#15803d"/>
+        <text x="485" y="33" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">3</text>
+        <text x="485" y="60" fill="#15803d" font-family="Inter" font-size="12" text-anchor="middle" font-weight="700">✓ XML XSD 2.32</text>
+        <text x="485" y="78" fill="#0b1b34" font-family="Inter" font-size="10" text-anchor="middle">Generado</text>
+        <text x="485" y="92" fill="#5a6b82" font-family="Inter" font-size="9" text-anchor="middle">04/05 10:32:19</text>
+
+        <text x="580" y="65" fill="#15803d" font-family="Inter" font-size="20">→</text>
+
+        <!-- Step 4 -->
+        <rect x="600" y="0" width="170" height="110" rx="10" fill="white" stroke="#a7d1bb"/>
+        <circle cx="685" cy="28" r="14" fill="#15803d"/>
+        <text x="685" y="33" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">4</text>
+        <text x="685" y="60" fill="#15803d" font-family="Inter" font-size="12" text-anchor="middle" font-weight="700">✓ Uanataca</text>
+        <text x="685" y="78" fill="#0b1b34" font-family="Inter" font-size="10" text-anchor="middle">Firma XAdES-BES</text>
+        <text x="685" y="92" fill="#5a6b82" font-family="Inter" font-size="9" text-anchor="middle">04/05 10:32:21</text>
+
+        <text x="780" y="65" fill="#15803d" font-family="Inter" font-size="20">→</text>
+
+        <!-- Step 5 -->
+        <rect x="800" y="0" width="130" height="110" rx="10" fill="white" stroke="#a7d1bb"/>
+        <circle cx="865" cy="28" r="14" fill="#15803d"/>
+        <text x="865" y="33" fill="white" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">5</text>
+        <text x="865" y="60" fill="#15803d" font-family="Inter" font-size="12" text-anchor="middle" font-weight="700">✓ SRI</text>
+        <text x="865" y="78" fill="#0b1b34" font-family="Inter" font-size="10" text-anchor="middle">Autorizada</text>
+        <text x="865" y="92" fill="#5a6b82" font-family="Inter" font-size="9" text-anchor="middle">04/05 10:32:27</text>
+      </g>
+
+      <!-- Datos factura -->
+      <rect x="250" y="380" width="450" height="290" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="270" y="408" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">Datos de la factura</text>
+      <line x1="250" y1="422" x2="700" y2="422" stroke="#e2e5ec"/>
+
+      <text x="270" y="452" fill="#5a6b82" font-family="Inter" font-size="11">CLIENTE</text>
+      <text x="270" y="472" fill="#0b1b34" font-family="Inter" font-size="13" font-weight="600">Andrea Morales</text>
+      <text x="270" y="490" fill="#5a6b82" font-family="Inter" font-size="11">CI 0928345678 · andrea.m@gmail.com</text>
+
+      <text x="270" y="520" fill="#5a6b82" font-family="Inter" font-size="11">PRODUCTOS</text>
+      <text x="270" y="540" fill="#0b1b34" font-family="Inter" font-size="12">Camisa lino natural M · USD 68.00</text>
+      <text x="270" y="558" fill="#0b1b34" font-family="Inter" font-size="12">Pantalón recto talla 28 · USD 85.00</text>
+      <text x="270" y="576" fill="#0b1b34" font-family="Inter" font-size="12">Bufanda tejida · USD 32.00</text>
+
+      <line x1="270" y1="596" x2="680" y2="596" stroke="#e2e5ec"/>
+      <text x="270" y="618" fill="#5a6b82" font-family="Inter" font-size="12">Subtotal</text>
+      <text x="680" y="618" fill="#0b1b34" font-family="Inter" font-size="12" text-anchor="end">USD 185.00</text>
+      <text x="270" y="638" fill="#5a6b82" font-family="Inter" font-size="12">IVA 15%</text>
+      <text x="680" y="638" fill="#0b1b34" font-family="Inter" font-size="12" text-anchor="end">USD 27.75</text>
+      <text x="270" y="660" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">TOTAL</text>
+      <text x="680" y="660" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700" text-anchor="end">USD 212.75</text>
+
+      <!-- Audit trail -->
+      <rect x="720" y="380" width="460" height="290" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="740" y="408" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">Audit trail</text>
+      <line x1="720" y1="422" x2="1180" y2="422" stroke="#e2e5ec"/>
+
+      <text x="740" y="450" fill="#5a6b82" font-family="Inter" font-size="10">10:32:15.234</text>
+      <text x="828" y="450" fill="#0b1b34" font-family="Inter" font-size="11">Shopify webhook orders/create recibido</text>
+
+      <text x="740" y="472" fill="#5a6b82" font-family="Inter" font-size="10">10:32:17.112</text>
+      <text x="828" y="472" fill="#0b1b34" font-family="Inter" font-size="11">SKU mapping aplicado (3 productos)</text>
+
+      <text x="740" y="494" fill="#5a6b82" font-family="Inter" font-size="10">10:32:18.804</text>
+      <text x="828" y="494" fill="#0b1b34" font-family="Inter" font-size="11">Siigo cliente creado (ID 4821)</text>
+
+      <text x="740" y="516" fill="#5a6b82" font-family="Inter" font-size="10">10:32:19.520</text>
+      <text x="828" y="516" fill="#0b1b34" font-family="Inter" font-size="11">Siigo factura creada (ID 90234)</text>
+
+      <text x="740" y="538" fill="#5a6b82" font-family="Inter" font-size="10">10:32:19.989</text>
+      <text x="828" y="538" fill="#0b1b34" font-family="Inter" font-size="11">XML SRI XSD 2.32 generado</text>
+
+      <text x="740" y="560" fill="#5a6b82" font-family="Inter" font-size="10">10:32:21.003</text>
+      <text x="828" y="560" fill="#0b1b34" font-family="Inter" font-size="11">Uanataca XAdES-BES firma aplicada</text>
+
+      <text x="740" y="582" fill="#5a6b82" font-family="Inter" font-size="10">10:32:22.451</text>
+      <text x="828" y="582" fill="#0b1b34" font-family="Inter" font-size="11">SRI recepción: RECIBIDA</text>
+
+      <text x="740" y="604" fill="#5a6b82" font-family="Inter" font-size="10">10:32:27.198</text>
+      <text x="828" y="604" fill="#15803d" font-family="Inter" font-size="11" font-weight="600">SRI autorización: AUTORIZADA ✓</text>
+
+      <text x="740" y="630" fill="#5a6b82" font-family="Inter" font-size="10">10:32:28.002</text>
+      <text x="828" y="630" fill="#0b1b34" font-family="Inter" font-size="11">Email al cliente enviado (Resend)</text>
+
+      <rect x="740" y="648" width="420" height="20" rx="4" fill="#eef3fa"/>
+      <text x="748" y="662" fill="#264a86" font-family="Inter" font-size="10" font-weight="600">⏱ Tiempo total: 12.77 segundos · 0 intervención humana</text>
+    </svg>
+    <div class="caption">
+      <h3>Pantalla 6 · Upload factura Shopify → SRI</h3>
+      <p>Flujo completo de 5 pasos (Shopify → Siigo → XML → Uanataca → SRI) ejecutado en 12.77 segundos sin intervención humana. Audit trail completo con timestamps para cualquier demanda legal posterior. Datos de la factura + total desglose IVA mostrados como referencia.</p>
+    </div>
+  </div>
+
+  <!-- Mockup 7: Analytics revenue -->
+  <h2>7. Analytics — revenue recurrente + ahorro de tiempo</h2>
+  <div class="mock">
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect width="1200" height="700" fill="#f8fafc"/>
+
+      <!-- Sidebar -->
+      <rect x="0" y="0" width="220" height="700" fill="#1f3a68"/>
+      <text x="24" y="44" fill="white" font-family="Inter" font-size="16" font-weight="700">Contador e-Commerce</text>
+      <text x="28" y="130" fill="#c6d2e8" font-family="Inter" font-size="13">📊 Portafolio</text>
+      <text x="28" y="160" fill="#c6d2e8" font-family="Inter" font-size="13">🏪 Tiendas</text>
+      <text x="28" y="190" fill="#c6d2e8" font-family="Inter" font-size="13">📄 Facturas</text>
+      <text x="28" y="220" fill="#c6d2e8" font-family="Inter" font-size="13">⚠️ Alertas</text>
+      <rect x="12" y="240" width="196" height="36" rx="7" fill="#2a4e82"/>
+      <text x="28" y="262" fill="white" font-family="Inter" font-size="13" font-weight="600">📈 Analytics</text>
+
+      <!-- Header -->
+      <text x="250" y="50" fill="#0b1b34" font-family="Inter" font-size="22" font-weight="700">Analytics · Impacto en mi negocio</text>
+      <text x="250" y="74" fill="#5a6b82" font-family="Inter" font-size="13">Cómo Contador e-Commerce está cambiando tu práctica contable</text>
+
+      <rect x="1020" y="46" width="160" height="34" rx="6" fill="white" stroke="#e2e5ec"/>
+      <text x="1100" y="68" fill="#0b1b34" font-family="Inter" font-size="12" text-anchor="middle">Últimos 6 meses ▼</text>
+
+      <!-- Top metric cards -->
+      <rect x="250" y="100" width="290" height="130" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="272" y="128" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">REVENUE RECURRENTE TUYO</text>
+      <text x="272" y="168" fill="#0b1b34" font-family="Inter" font-size="32" font-weight="700">USD 7,200</text>
+      <text x="272" y="188" fill="#5a6b82" font-family="Inter" font-size="12">/mes · 40 tiendas × USD 180 flat</text>
+      <text x="272" y="212" fill="#15803d" font-family="Inter" font-size="12" font-weight="600">↑ USD 1,600 vs 6m atrás (+29%)</text>
+
+      <rect x="550" y="100" width="290" height="130" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="572" y="128" fill="#5a6b82" font-family="Inter" font-size="11" font-weight="600">HORAS AHORRADAS</text>
+      <text x="572" y="168" fill="#0b1b34" font-family="Inter" font-size="32" font-weight="700">142h</text>
+      <text x="572" y="188" fill="#5a6b82" font-family="Inter" font-size="12">este mes · vs digitación manual</text>
+      <text x="572" y="212" fill="#15803d" font-family="Inter" font-size="12" font-weight="600">= USD 3,550/mes valor tiempo</text>
+
+      <rect x="850" y="100" width="330" height="130" rx="10" fill="#f0f7f3" stroke="#a7d1bb"/>
+      <text x="872" y="128" fill="#15803d" font-family="Inter" font-size="11" font-weight="600">ROI CONTADOR E-COMMERCE</text>
+      <text x="872" y="168" fill="#0b1b34" font-family="Inter" font-size="32" font-weight="700">487%</text>
+      <text x="872" y="188" fill="#5a6b82" font-family="Inter" font-size="12">Pago USD 749/mes · ahorro USD 3,650</text>
+      <text x="872" y="212" fill="#15803d" font-family="Inter" font-size="12" font-weight="600">6 meses seguidos ROI &gt;400%</text>
+
+      <!-- Gráfica revenue mensual -->
+      <rect x="250" y="248" width="630" height="310" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="272" y="276" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">Revenue recurrente · Últimos 6 meses</text>
+      <text x="272" y="294" fill="#5a6b82" font-family="Inter" font-size="11">Tu MRR ha crecido de USD 5,600 a USD 7,200</text>
+
+      <!-- Line chart -->
+      <g transform="translate(272, 318)">
+        <line x1="0" y1="20" x2="580" y2="20" stroke="#f3f5f9"/>
+        <line x1="0" y1="70" x2="580" y2="70" stroke="#f3f5f9"/>
+        <line x1="0" y1="120" x2="580" y2="120" stroke="#f3f5f9"/>
+        <line x1="0" y1="170" x2="580" y2="170" stroke="#f3f5f9"/>
+        <line x1="0" y1="220" x2="580" y2="220" stroke="#cfd7e4"/>
+
+        <text x="-8" y="24" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="end">8K</text>
+        <text x="-8" y="74" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="end">7K</text>
+        <text x="-8" y="124" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="end">6K</text>
+        <text x="-8" y="174" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="end">5K</text>
+        <text x="-8" y="224" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="end">0</text>
+
+        <!-- Area chart with gradient -->
+        <defs>
+          <linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#1f3a68" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#1f3a68" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 40 150 L 140 135 L 240 118 L 340 95 L 440 78 L 540 55 L 540 220 L 40 220 Z" fill="url(#areaGrad)"/>
+        <polyline points="40,150 140,135 240,118 340,95 440,78 540,55" stroke="#1f3a68" stroke-width="3" fill="none"/>
+
+        <circle cx="40" cy="150" r="5" fill="#1f3a68"/>
+        <circle cx="140" cy="135" r="5" fill="#1f3a68"/>
+        <circle cx="240" cy="118" r="5" fill="#1f3a68"/>
+        <circle cx="340" cy="95" r="5" fill="#1f3a68"/>
+        <circle cx="440" cy="78" r="5" fill="#1f3a68"/>
+        <circle cx="540" cy="55" r="6" fill="#264a86" stroke="white" stroke-width="2"/>
+
+        <text x="540" y="38" fill="#264a86" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">USD 7.2K</text>
+
+        <text x="40" y="244" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="middle">Dic</text>
+        <text x="140" y="244" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="middle">Ene</text>
+        <text x="240" y="244" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="middle">Feb</text>
+        <text x="340" y="244" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="middle">Mar</text>
+        <text x="440" y="244" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="middle">Abr</text>
+        <text x="540" y="244" fill="#94a2b8" font-family="Inter" font-size="10" text-anchor="middle">May</text>
+      </g>
+
+      <!-- Panel lateral breakdown -->
+      <rect x="890" y="248" width="290" height="310" rx="10" fill="white" stroke="#e2e5ec"/>
+      <text x="910" y="276" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">Breakdown ahorro de tiempo</text>
+      <line x1="890" y1="290" x2="1180" y2="290" stroke="#e2e5ec"/>
+
+      <text x="910" y="318" fill="#5a6b82" font-family="Inter" font-size="11">Digitación manual evitada</text>
+      <rect x="910" y="328" width="250" height="14" rx="4" fill="#f3f5f9"/>
+      <rect x="910" y="328" width="220" height="14" rx="4" fill="#1f3a68"/>
+      <text x="910" y="360" fill="#0b1b34" font-family="Inter" font-size="12" font-weight="600">112 horas · USD 2,800</text>
+
+      <text x="910" y="392" fill="#5a6b82" font-family="Inter" font-size="11">Dashboards manuales evitados</text>
+      <rect x="910" y="402" width="250" height="14" rx="4" fill="#f3f5f9"/>
+      <rect x="910" y="402" width="105" height="14" rx="4" fill="#0f766e"/>
+      <text x="910" y="434" fill="#0b1b34" font-family="Inter" font-size="12" font-weight="600">18 horas · USD 450</text>
+
+      <text x="910" y="466" fill="#5a6b82" font-family="Inter" font-size="11">Anulaciones gestión</text>
+      <rect x="910" y="476" width="250" height="14" rx="4" fill="#f3f5f9"/>
+      <rect x="910" y="476" width="72" height="14" rx="4" fill="#b45309"/>
+      <text x="910" y="508" fill="#0b1b34" font-family="Inter" font-size="12" font-weight="600">12 horas · USD 300</text>
+
+      <line x1="910" y1="524" x2="1160" y2="524" stroke="#e2e5ec"/>
+      <text x="910" y="546" fill="#0b1b34" font-family="Inter" font-size="14" font-weight="700">Total: 142h · USD 3,550</text>
+
+      <!-- Footer callout -->
+      <rect x="250" y="578" width="930" height="80" rx="10" fill="#eef3fa" stroke="#cbd6ea"/>
+      <text x="272" y="606" fill="#264a86" font-family="Inter" font-size="14" font-weight="700">🎯 Proyección 6 meses</text>
+      <text x="272" y="628" fill="#0b1b34" font-family="Inter" font-size="12">Si mantienes ritmo de sumar 2 tiendas/mes: mes 12 llegarás a 52 tiendas = USD 9,360 revenue recurrente</text>
+      <text x="272" y="648" fill="#0b1b34" font-family="Inter" font-size="12">Crecimiento 30% anual manteniendo tiempo libre actual. El software escala contigo.</text>
+    </svg>
+    <div class="caption">
+      <h3>Pantalla 7 · Analytics · Impacto en el negocio del contador</h3>
+      <p>Métricas meta para Carlos: su revenue recurrente personal (USD 7,200 MRR), horas ahorradas por mes (142h = USD 3,550 valor), y ROI del producto (487%). Breakdown de ahorro por categoría (digitación, dashboards, anulaciones) + proyección 6 meses. Esta pantalla es el pitch de retención: Carlos ve qué tan rentable es el software y confirma renovación anual.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Vuelta 12 — Mockups Combinación D "Contador e-Commerce" · 2026-05-08</p>
+    <p style="font-size:0.85rem;">7 pantallas SVG hand-rolled · Paleta corporativa sobria (azul indigo + verde/rojo señales) · Tipografía: Inter / Geist Sans · Self-contained (sin CDN)</p>
+  </footer>
+</div>
+</body>
+</html>
